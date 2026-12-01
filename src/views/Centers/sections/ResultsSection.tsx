@@ -188,9 +188,9 @@ export default function ResultsSection({ centers }: Props) {
   return (
     <div className="mx-auto my-0 box-border grid max-w-[1200px] grid-cols-1 gap-4 px-5 pt-3.5 pb-12 lg:grid-cols-2 lg:items-start lg:gap-6">
       <MapSheet center={sel} onClose={() => setSel(null)} />
-      {/* 지도: 항상 표시(첫 센터 강조) */}
+      {/* 지도: 항상 표시. 처음에는 강조된 마커 없이 모두 비활성 상태 */}
       <MapView
-        active="서초북지부"
+        active=""
         className="h-65 rounded-[20px] border border-[#E6E6E6] md:h-85 lg:h-[620px]"
         id="ct-map"
         label="서울 주요 한우리 센터 위치 지도"
