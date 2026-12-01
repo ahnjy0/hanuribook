@@ -20,17 +20,26 @@ export default function ClassSection({ d }: { d: ElementaryCourse }) {
           {d.classDesc[1]}
         </p>
       </div>
-      <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-4">
+      {/* 차시 카드(세로형 번호 카드): 흰 바탕 + 연한 테두리, 위쪽에 큰 번호 '01'과 '차시', 아래 제목·설명
+          모바일 2열 / 태블릿·데스크톱 4열 */}
+      <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-4 lg:gap-4">
         {d.lessons.map((l, i) => (
           <li
             key={l.title}
-            className="flex flex-col gap-1.5 rounded-[18px] px-3 py-4.5 text-center text-white"
-            style={{ background: d.accent }}
+            className="flex flex-col gap-2.5 rounded-[20px] border-[1.5px] border-solid bg-white p-4 text-left lg:gap-3 lg:rounded-[24px] lg:p-6"
+            // 테두리: 강조색을 25% 정도 투명하게(#RRGGBB + 40)
+            style={{ borderColor: `${d.accent}40` }}
           >
-            <span className="text-[14px] font-semibold opacity-90 lg:text-[15px]">{i + 1}차시</span>
-            <strong className="text-[17px] lg:text-[19px]">{l.title}</strong>
-            {/* 설명: 진한 강조색 위 흰 글자(약간 투명) */}
-            <span className="text-[14px] leading-[1.5] break-keep text-white/85 lg:text-[15px]">{l.desc}</span>
+            <span className="flex items-baseline gap-1.5" style={{ color: d.accent }}>
+              <span className="text-[30px] leading-none font-extrabold tracking-[-0.03em] lg:text-[40px]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-[13px] font-bold lg:text-[15px]">차시</span>
+            </span>
+            {/* 번호와 제목 사이 짧은 구분선 */}
+            <span className="h-[2px] w-6 rounded-full" style={{ background: d.accent }} aria-hidden="true" />
+            <strong className="text-[16px] break-keep text-[#1F1F1F] lg:text-[19px]">{l.title}</strong>
+            <span className="text-[13px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{l.desc}</span>
           </li>
         ))}
       </ol>
