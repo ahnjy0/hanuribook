@@ -4,7 +4,6 @@ import Header from "@/components/common/Header/Header";
 import IntroSection from "./sections/IntroSection";
 import ProgramsSection from "./sections/ProgramsSection";
 import FeaturesSection from "./sections/FeaturesSection";
-import SelfCheckSection from "./sections/SelfCheckSection";
 import Footer from "@/components/common/Footer/Footer";
 import BottomNav from "@/components/common/BottomNav/BottomNav";
 import { useElementary } from "./useElementary";
@@ -22,7 +21,6 @@ export default function Elementary() {
           iconImg={{ src: "https://cdn.hanuribook.com/img/hanuribook/ele_logo2.png", width: 239, height: 167 }}
         />
         <FeaturesSection />
-        <SelfCheckSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">
