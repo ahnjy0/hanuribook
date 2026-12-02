@@ -6,6 +6,7 @@ import FeaturesSection from "./sections/FeaturesSection";
 import KitSection from "./sections/KitSection";
 import ClassSection from "./sections/ClassSection";
 import EffectsSection from "./sections/EffectsSection";
+import ShareSection from "@/components/common/ShareSection";
 import Footer from "@/components/common/Footer/Footer";
 import BottomNav from "@/components/common/BottomNav/BottomNav";
 
@@ -50,6 +51,7 @@ export default function Socrates() {
           labelBg="#F3F0FA"
           accent="#6A54A6"
         />
+        <ShareSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">

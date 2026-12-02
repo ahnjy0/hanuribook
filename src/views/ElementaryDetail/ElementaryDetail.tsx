@@ -6,7 +6,7 @@ import KitSection from "./sections/KitSection";
 import ClassSection from "./sections/ClassSection";
 import EffectsSection from "./sections/EffectsSection";
 import VideoSection from "./sections/VideoSection";
-import BookBannerSection from "./sections/BookBannerSection";
+import ShareSection from "@/components/common/ShareSection";
 import Footer from "@/components/common/Footer/Footer";
 import BottomNav from "@/components/common/BottomNav/BottomNav";
 import { ELEMENTARY, type ElementaryId } from "./elementaryData";
@@ -26,7 +26,7 @@ export default function ElementaryDetail({ program }: { program: ElementaryId })
         {d.videos && <VideoSection d={d} videos={d.videos} />}
         {/* 영상이 없으면 바로 위 학습 효과(배경색 띠)에 붙임 */}
         <ProgramFaqSection items={d.faqs} labelColor={d.accent} labelBg={d.soft} accent={d.accent} flush={!d.videos} />
-        <BookBannerSection d={d} />
+        <ShareSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">

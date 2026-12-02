@@ -3,6 +3,7 @@
 import Header from "@/components/common/Header/Header";
 import Footer from "@/components/common/Footer/Footer";
 import BottomNav from "@/components/common/BottomNav/BottomNav";
+import ShareSection from "@/components/common/ShareSection";
 import { PATHS } from "@/routes";
 import HeroSection from "./sections/HeroSection";
 import BlockSection from "./sections/BlockSection";
@@ -20,18 +21,8 @@ export default function SpecialDetail(props: SpecialDetailProps) {
   return (
     <div className="flex min-h-screen w-full flex-col bg-white font-pretendard tracking-[-0.02em] text-[#1F1F1F]">
       <Header active="program" sub="단기특강" crumbs={crumbs} />
-      {/* 마지막 블록이 전체 폭 색 띠(가운데 정렬 페이지의 학습 효과)면 아래 여백 없이 푸터에 바로 붙임.
-          왼쪽 정렬 페이지(문학 특강)의 학습 효과는 띠가 없어 아래 여백을 둠. 과정 소개 띠(intro)로 끝나는 페이지(역사 특강)도 띠라서 바로 붙임 */}
-      <main
-        className={`flex-[1_0_auto] ${
-          (() => {
-            const last = cur.blocks[cur.blocks.length - 1];
-            return (last?.kind === "effects" && cur.centered) || last?.kind === "intro";
-          })()
-            ? "pb-0"
-            : "pb-12 lg:pb-24"
-        }`}
-      >
+      {/* 페이지 끝은 SNS 공유 영역(자체 아래 여백 있음)이라 main 에는 아래 여백을 두지 않음 */}
+      <main className="flex-[1_0_auto]">
         {hasTabs && (
           // 과정 탭: 고른 과정은 강조색 바탕 + 흰 글자
           <div className="mx-auto box-border flex max-w-[1200px] justify-center px-5 pt-5 pb-4 lg:pt-8 lg:pb-6" role="tablist" aria-label="과정 선택">
@@ -58,6 +49,7 @@ export default function SpecialDetail(props: SpecialDetailProps) {
           // 블록에 색(theme)이 있으면 그 색으로(문학 통합 페이지의 과정별 색)
           <BlockSection key={`${cur.name}-${i}`} b={b} t={b.theme ?? t} idx={i} centered={cur.centered} />
         ))}
+        <ShareSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">

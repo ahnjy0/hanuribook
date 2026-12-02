@@ -1,5 +1,6 @@
 import Header from "@/components/common/Header/Header";
 import ProgramFaqSection from "@/components/common/ProgramFaqSection";
+import ShareSection from "@/components/common/ShareSection";
 import HeroSection from "@/components/templates/ProgramDetail/sections/HeroSection";
 import { useProgramDetail } from "@/components/templates/ProgramDetail/useProgramDetail";
 import FeaturesSection from "./sections/FeaturesSection";
@@ -29,6 +30,7 @@ export default function AdvancedDetail({ program }: { program: AdvancedId }) {
         <ClassSection d={d} />
         <EffectsSection d={d} />
         <ProgramFaqSection items={d.faqs} labelColor={d.accent} labelBg={d.soft} accent={d.accent} flush />
+        <ShareSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">

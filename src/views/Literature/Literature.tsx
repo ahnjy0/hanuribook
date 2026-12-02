@@ -1,5 +1,6 @@
 import Header from "@/components/common/Header/Header";
 import ProgramFaqSection, { type FaqItem } from "@/components/common/ProgramFaqSection";
+import ShareSection from "@/components/common/ShareSection";
 import { LIT } from "./theme";
 import HeroSection from "./sections/HeroSection";
 import FeaturesSection from "./sections/FeaturesSection";
@@ -51,6 +52,7 @@ export default function Literature() {
           labelBg={LIT.soft}
           accent={LIT.accent}
         />
+        <ShareSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">

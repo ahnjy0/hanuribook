@@ -6,7 +6,7 @@ import KitSection from "./sections/KitSection";
 import ClassSection from "./sections/ClassSection";
 import EffectsSection from "./sections/EffectsSection";
 import VideoSection from "./sections/VideoSection";
-import HangulBannerSection from "./sections/HangulBannerSection";
+import ShareSection from "@/components/common/ShareSection";
 import Footer from "@/components/common/Footer/Footer";
 import BottomNav from "@/components/common/BottomNav/BottomNav";
 import { KINDER_FAQS } from "./kinderFaqs";
@@ -23,7 +23,7 @@ export default function Kinder() {
         <EffectsSection />
         <VideoSection />
         <ProgramFaqSection items={KINDER_FAQS} labelColor="#B8326A" labelBg="#FDE7F0" accent="#B8326A" />
-        <HangulBannerSection />
+        <ShareSection />
       </main>
       <Footer />
       <div className="sticky bottom-0 z-20">
