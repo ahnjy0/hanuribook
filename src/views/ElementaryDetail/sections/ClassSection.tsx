@@ -20,7 +20,7 @@ export default function ClassSection({ d }: { d: ElementaryCourse }) {
           {d.classDesc[1]}
         </p>
       </div>
-      {/* 차시 카드(세로형 번호 카드): 흰 바탕 + 연한 테두리, 위쪽에 큰 번호 '01'과 '차시', 아래 제목·설명
+      {/* 차시 카드(세로형 번호 카드): 흰 바탕 + 연한 테두리, 위쪽에 큰 번호 '1'과 '차시', 아래 제목·설명
           모바일 2열 / 태블릿·데스크톱 4열 */}
       <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-4 lg:gap-4">
         {d.lessons.map((l, i) => (
@@ -32,7 +32,7 @@ export default function ClassSection({ d }: { d: ElementaryCourse }) {
           >
             <span className="flex items-baseline gap-1.5" style={{ color: d.accent }}>
               <span className="text-[30px] leading-none font-extrabold tracking-[-0.03em] lg:text-[40px]">
-                {String(i + 1).padStart(2, "0")}
+                {i + 1}
               </span>
               <span className="text-[13px] font-bold lg:text-[15px]">차시</span>
             </span>
