@@ -14,7 +14,7 @@ export type Stage = "kinder" | "elementary" | "middle" | "high";
 
 const TAB_DEFS: [TabKey, string][] = [
   ["regular", "정규"],
-  ["advanced", "정규 심화"],
+  ["advanced", "심화"],
   ["special", "특강"],
 ];
 
