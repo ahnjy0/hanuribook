@@ -83,13 +83,13 @@ export default function CoursesSection() {
               {/* 학년 라벨 + (있으면) 학습 기간 뱃지: 학년 라벨과 구분되게 흰 바탕 + 보라 테두리 */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <span
-                  className="rounded-[6px] px-2 py-1 text-[12px] font-bold"
+                  className="rounded-[6px] px-3 py-1.5 text-[12px] font-bold"
                   style={{ background: chip.bg, color: chip.fg }}
                 >
                   {c.grade}
                 </span>
                 {c.period && (
-                  <span className="rounded-[6px] border border-solid border-[#B9A9E0] bg-white px-2 py-[3px] text-[12px] font-bold text-[#5B4596]">
+                  <span className="rounded-[6px] border border-solid border-[#B9A9E0] bg-white px-3 py-[5px] text-[12px] font-bold text-[#5B4596]">
                     {c.period}
                   </span>
                 )}
