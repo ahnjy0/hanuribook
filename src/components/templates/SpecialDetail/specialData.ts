@@ -87,6 +87,7 @@ type SpecialBlockBody =
       cardBg?: string; // 과정 소개 띠 안 짧은 문구 카드의 바탕색(없으면 흰색) — 이때 아이콘 동그라미는 흰색
       notes?: string[]; // 과정 소개 띠 안 카드 아래 부연 설명(흰 박스 안 점 목록)
       iconBg?: boolean; // true 면 아이콘 동그라미를 아이콘색(dark)을 옅게 깐 바탕(그림자 없음), 아니면 흰 바탕 + 그림자
+      row?: boolean; // true 면 모바일부터 카드 3개를 가로 한 줄로(한국사봄 주요 특징처럼) — 좁은 칸이라 모바일은 여백 · 글자를 줄임
       // label: 'Point.1' 같은 작은 라벨 / title: 굵은 제목 / desc: 설명 / descEm: 설명 안에서 강조할 부분 / em: 강조 문장(설명 뒤)
       // icon: 짧은 문구 카드(주요 정보 띠 안)에 쓰는 아이콘 이름 — BlockSection 의 POINT_ICONS
       items: { label: string; title?: string; desc?: string; descEm?: string; em?: string; icon?: PointIcon }[];
@@ -469,6 +470,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         center: true,
         accentEm: true,
         iconBg: true,
+        // 한국사봄 주요 특징처럼 모바일에서도 카드 3개를 가로 한 줄로
+        row: true,
         items: [
           // 설명과 강조 문구를 한 줄로(강조 부분만 더 굵게)
           // icon: 카드 위 아이콘(설명에 맞춤: 단어장 · 문장 속 낱말 · 말풍선 + 연필) — 아이콘이 있으면 Point 라벨은 생략

@@ -1194,14 +1194,19 @@ export default function BlockSection({
       )}
 
       {b.kind === "points" && !nested && (
+        // b.row(다다어휘): 모바일부터 3열 가로 한 줄(한국사봄 주요 특징처럼) — 좁은 칸이라 모바일은 간격 · 안쪽 여백 · 글자를 줄임
         <ul
-          className={`m-0 mt-1.5 grid list-none grid-cols-1 gap-3 p-0 lg:gap-4 ${b.items.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
+          className={`m-0 mt-1.5 grid list-none p-0 lg:gap-4 ${
+            b.row ? "grid-cols-3 gap-2 md:gap-3" : `grid-cols-1 gap-3 ${b.items.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`
+          }`}
         >
           {b.items.map((it) => (
             <li
               key={it.label}
               // b.center: 카드 안 글 가운데 정렬(다다어휘)
-              className={`flex flex-col gap-2 rounded-[20px] border border-solid p-5 lg:gap-2.5 lg:rounded-[24px] lg:p-7 ${b.center ? "items-center text-center" : "items-start"}`}
+              className={`flex flex-col gap-2 rounded-[20px] border border-solid lg:gap-2.5 lg:rounded-[24px] lg:p-7 ${b.row ? "px-2 py-4 md:p-5" : "p-5"} ${
+                b.center ? "items-center text-center" : "items-start"
+              }`}
               // 카드 바탕: 가운데 라벨 페이지(참깨한글)는 연한 색, 그 외는 흰색
               style={{ borderColor: `${t.accent}33`, background: centered && !band ? t.soft : "#FFFFFF" }}
             >
@@ -1209,7 +1214,7 @@ export default function BlockSection({
                   b.iconBg(다다어휘 · 참깨한글)면 아이콘색을 옅게 깐 동그라미(그림자 없음), 아니면 흰 동그라미 + 그림자 */}
               {it.icon && (
                 <span
-                  className="mb-1 flex h-14 w-14 flex-none items-center justify-center self-center rounded-full lg:mb-1.5 lg:h-[72px] lg:w-[72px]"
+                  className={`mb-1 flex flex-none items-center justify-center self-center rounded-full lg:mb-1.5 lg:h-[72px] lg:w-[72px] ${b.row ? "h-12 w-12 md:h-14 md:w-14" : "h-14 w-14"}`}
                   style={
                     b.iconBg
                       ? { background: `${t.dark}1F`, color: t.dark }
@@ -1246,11 +1251,17 @@ export default function BlockSection({
               )}
               {/* 설명: descEm 부분은 더 굵게(b.accentEm 이면 강조 글자색, 아니면 같은 진한 글자) */}
               {it.desc && (
-                <p className="m-0 text-[15px] leading-[1.6] font-semibold break-keep text-[#1F1F1F] lg:text-[17px]">
+                <p
+                  className={`m-0 leading-[1.6] font-semibold break-keep text-[#1F1F1F] lg:text-[17px] ${b.row ? "text-[13px] md:text-[15px]" : "text-[15px]"}`}
+                >
                   {it.descEm && it.desc.includes(it.descEm) ? (
                     <>
                       {it.desc.slice(0, it.desc.indexOf(it.descEm))}
-                      <strong className="font-extrabold" style={b.accentEm ? { color: ink } : undefined}>
+                      {/* b.row(가로 한 줄 카드)는 칸이 좁아 강조 부분이 중간에서 끊기지 않게 다음 줄에 통째로 */}
+                      <strong
+                        className={`font-extrabold ${b.row ? "block whitespace-nowrap" : ""}`}
+                        style={b.accentEm ? { color: ink } : undefined}
+                      >
                         {it.descEm}
                       </strong>
                       {it.desc.slice(it.desc.indexOf(it.descEm) + it.descEm.length)}
