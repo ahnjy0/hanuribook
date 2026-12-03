@@ -439,6 +439,9 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         emColor: "#E03131",
         // 말풍선: 연한 노랑 두 톤을 번갈아
         bubbleBg: ["#FFF3C4", "#FFEBA6"],
+        // 역사 특강과 같이 한 장에 학부모 두 명을 좌우로(4개 고민 → 2장), 넘김 모션은 사라졌다 나타남
+        perSlide: 2,
+        fade: true,
         // 슬라이드: 질문마다 말풍선 + 그 아래 고민하는 엄마(질문 순서대로 mom_06 · 07 · 03 · 04)
         figures: [
           { src: "https://cdn.hanuribook.com/img/icon/mom_06.png", w: 1024, h: 1024 },
@@ -449,8 +452,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         items: [
           { text: "교과서를 다 읽고도 단어 뜻을 자꾸 물어봐요", em: "단어 뜻을 자꾸 물어봐요" },
           { text: "단어 뜻은 아는데, 막상 문장으로는 못 써요", em: "막상 문장으로는 못 써요" },
-          { text: "선생님이 그러는데, 수업 시간에 자꾸 멍하니 있대요", em: "수업 시간에 자꾸 멍하니" },
-          { text: "모르는 단어가 많으니 아예 공부를 질려 해요", em: "공부를 질려 해요" },
+          { text: "선생님 말씀으로는 수업 시간에 자꾸 멍하니 있대요.", em: "수업 시간에 자꾸 멍하니" },
+          { text: "모르는 단어가 많아 아예 공부할 의욕이 사라졌어요.", em: "공부할 의욕이 사라졌어요" },
         ],
         answer: {
           text: "암기식 단어장으로는 절대 해결할 수 없습니다. 문맥으로 이해하고 스스로 활용하는 진짜 어휘력, 지금, 한우리 다다어휘를 만나세요!",
@@ -540,6 +543,9 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         em: "비문학 지문",
         // 말풍선: 연한 주황 · 연한 노랑을 번갈아
         bubbleBg: ["#FFE6DA", "#FFF3C4"],
+        // 역사 특강과 같이 한 장에 학부모 두 명을 좌우로(4개 고민 → 2장), 넘김 모션은 사라졌다 나타남
+        perSlide: 2,
+        fade: true,
         // 질문 순서대로 mom_03 · 04 · 06 · 05
         figures: [
           { src: "https://cdn.hanuribook.com/img/icon/mom_03.png", w: 1024, h: 1024 },
