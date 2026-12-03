@@ -56,6 +56,18 @@
     }
   }
 
+  /* 회사소개 히어로 배경 사진: 페이지가 열리면 천천히 확대(1 → 1.1배)된 뒤 그대로 멈춤 */
+  --animate-hero-zoom: heroZoom 10s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes heroZoom {
+    from {
+      scale: 1;
+    }
+    to {
+      scale: 1.1;
+    }
+  }
+
   /* 센터찾기 '위치보기' 지도 시트: 화면 아래에서 위로 올라오기 */
   --animate-sheet-up: sheetUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 

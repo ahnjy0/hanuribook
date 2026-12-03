@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { PATHS } from "@/routes";
 import IsmsBadge from "./IsmsBadge";
 
 export default function Footer() {
@@ -6,9 +8,9 @@ export default function Footer() {
       <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-5.5 px-5 pt-8 pb-9">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <nav className="flex flex-wrap [gap:6px_18px] text-[13px]" aria-label="하단 메뉴">
-            <a className="text-[#E5E5E5] no-underline" href="#">
+            <Link className="text-[#E5E5E5] no-underline" href={PATHS.Company}>
               회사소개
-            </a>
+            </Link>
             <a className="font-bold text-[#FF9A62] no-underline" href="#">
               개인정보처리방침
             </a>

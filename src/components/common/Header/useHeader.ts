@@ -34,6 +34,12 @@ const SUB_MAP: Record<string, [string, string][]> = {
     ["온라인설명회", PATHS.Seminar],
     ["센터모집", PATHS.Franchise],
   ],
+  // 회사소개: 주 메뉴 탭은 없고(푸터에서 진입) 2뎁스만 표시 — Header active="company"
+  company: [
+    ["사업 영역", PATHS.Company],
+    ["교육 철학", PATHS.CompanyPhilosophy],
+    ["연혁", PATHS.CompanyHistory],
+  ],
 };
 
 /**

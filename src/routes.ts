@@ -38,6 +38,10 @@ export const PATHS = {
   SpecialHistory: "/special-history",
   SpecialLiterature: "/special-literature",
   SpecialSociety: "/special-society",
+  // 회사소개(푸터 '회사소개' → 2뎁스: 사업 영역 · 교육 철학 · 연혁)
+  Company: "/company",
+  CompanyPhilosophy: "/company-philosophy",
+  CompanyHistory: "/company-history",
 } as const;
 
 export type PageName = keyof typeof PATHS;
