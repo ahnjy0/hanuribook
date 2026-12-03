@@ -6,7 +6,7 @@ import SectionTitle from "./SectionTitle";
  */
 const EFFECTS: { lines: [string, string]; strong: string; icon: React.ReactNode }[] = [
   {
-    lines: ["교과 연계", "독해훈련으로"],
+    lines: ["교과 연계 독해훈련으로"],
     strong: "지필평가 대비",
     // 올라가는 막대그래프
     icon: (
@@ -18,7 +18,7 @@ const EFFECTS: { lines: [string, string]; strong: string; icon: React.ReactNode 
     ),
   },
   {
-    lines: ["필독서 탐구와", "토론으로"],
+    lines: ["필독서 탐구와 토론으로"],
     strong: "수행평가·논서술형 강화",
     // 노트(바인더)
     icon: (
@@ -30,7 +30,7 @@ const EFFECTS: { lines: [string, string]; strong: string; icon: React.ReactNode 
     ),
   },
   {
-    lines: ["문학·비문학", "독해로"],
+    lines: ["문학·비문학 독해로"],
     strong: "수능 국어 기본기 다지기",
     // 학사모
     icon: (
@@ -42,7 +42,7 @@ const EFFECTS: { lines: [string, string]; strong: string; icon: React.ReactNode 
     ),
   },
   {
-    lines: ["시사토론과", "IB 논술로"],
+    lines: ["시사토론과 IB 논술로"],
     strong: "논·구술 역량 쌓기",
     // 줄 노트 + 스프링
     icon: (
