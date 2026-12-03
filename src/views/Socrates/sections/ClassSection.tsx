@@ -2,7 +2,7 @@ import SectionTitle from "./SectionTitle";
 
 /**
  * 소크라테스 수업 내용: 월 4차시
- * 카드 = 왼쪽 위 보라 숫자 박스(N차시) + 차시명 · 핵심 문구 · 설명. 모바일 1열, 데스크톱 2열
+ * 카드 = 위 연보라 머리 띠('N차시' 배지 + 차시명, 핵심 문구) + 아래 흰 바탕 설명(전체 폭). 모바일 1열, 데스크톱 2열
  */
 const ACCENT = "#6A54A6";
 
@@ -51,21 +51,28 @@ export default function ClassSection() {
       </SectionTitle>
       <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-1 gap-2.5 p-0 lg:grid-cols-2 lg:gap-4">
         {LESSONS.map((l, i) => (
-          <li key={l.title} className="flex gap-3 rounded-[18px] bg-[#F5F5F7] p-5 lg:gap-4 lg:rounded-[22px] lg:p-8">
-            {/* 왼쪽: 차시 번호 박스('N차시' — 글자 길이에 맞춰 박스가 가로로 늘어남) */}
-            <span
-              className="flex h-8 flex-none items-center justify-center self-start rounded-[9px] px-2.5 text-[14px] font-extrabold whitespace-nowrap text-white lg:h-10 lg:rounded-[11px] lg:px-3 lg:text-[17px]"
-              style={{ background: ACCENT }}
-            >
-              {i + 1}차시
-            </span>
-            {/* 오른쪽: 차시명 + 핵심 문구 + 설명(+ 보충 안내) */}
-            <div className="flex min-w-0 flex-col gap-1">
-              <strong className="text-[17px] font-extrabold text-[#1F1F1F] lg:text-[20px]">{l.title}</strong>
-              <p className="m-0 text-[14px] leading-[1.5] font-bold break-keep lg:text-[17px]" style={{ color: ACCENT }}>
+          <li
+            key={l.title}
+            className="flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-solid border-[#E4DDF3] bg-white lg:rounded-[22px]"
+          >
+            {/* 위: 연보라 머리 띠 — 'N차시' 배지 + 차시명 한 줄, 아래에 핵심 문구 */}
+            <div className="flex flex-col gap-2 bg-[#F3F0FA] px-5 pt-4.5 pb-4 lg:gap-2.5 lg:px-7 lg:pt-6 lg:pb-5">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="inline-flex h-7 flex-none items-center rounded-full px-3 text-[13px] font-extrabold whitespace-nowrap text-white lg:h-8 lg:px-3.5 lg:text-[15px]"
+                  style={{ background: ACCENT }}
+                >
+                  {i + 1}차시
+                </span>
+                <strong className="text-[18px] font-extrabold text-[#1F1F1F] lg:text-[21px]">{l.title}</strong>
+              </div>
+              <p className="m-0 text-[15px] leading-[1.5] font-bold break-keep lg:text-[17px]" style={{ color: ACCENT }}>
                 {l.head}
               </p>
-              <p className="m-0 text-[14px] leading-[1.55] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
+            </div>
+            {/* 아래: 흰 바탕 설명(카드 전체 폭) + 보충 안내 */}
+            <div className="flex flex-1 flex-col gap-2 px-5 pt-4 pb-5 lg:px-7 lg:pt-5 lg:pb-7">
+              <p className="m-0 text-[14px] leading-[1.65] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
               {l.note && <p className="m-0 text-[12px] text-[#6B6B6B] lg:text-[13px]">{l.note}</p>}
             </div>
           </li>
