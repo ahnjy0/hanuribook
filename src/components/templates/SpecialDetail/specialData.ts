@@ -554,7 +554,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           { src: "https://cdn.hanuribook.com/img/icon/mom_05.png", w: 1024, h: 1024 },
         ],
         items: [
-          { text: "비문학 지문의 서술형평가에 약해요!" },
+          { text: "비문학 지문의 서술형 평가에 약한 편이에요!" },
           { text: "문학은 좋아하는데 비문학은 싫어해요!" },
           { text: "다른 분야보다 사회, 과학, 경제 분야를 특히 힘들어해요." },
           { text: "고학년이 되면서 어려워지는 평가가 걱정돼요!" },
