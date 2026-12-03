@@ -52,13 +52,12 @@ export default function ClassSection() {
       <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-1 gap-2.5 p-0 lg:grid-cols-2 lg:gap-4">
         {LESSONS.map((l, i) => (
           <li key={l.title} className="flex gap-3 rounded-[18px] bg-[#F5F5F7] p-5 lg:gap-4 lg:rounded-[22px] lg:p-8">
-            {/* 왼쪽: 차시 번호 박스(초등정규 '프로그램의 특징' 숫자 박스와 같은 모양) */}
+            {/* 왼쪽: 차시 번호 박스('N차시' — 글자 길이에 맞춰 박스가 가로로 늘어남) */}
             <span
-              className="flex h-8 w-8 flex-none items-center justify-center rounded-[9px] text-[15px] font-extrabold text-white lg:h-10 lg:w-10 lg:rounded-[11px] lg:text-[18px]"
+              className="flex h-8 flex-none items-center justify-center self-start rounded-[9px] px-2.5 text-[14px] font-extrabold whitespace-nowrap text-white lg:h-10 lg:rounded-[11px] lg:px-3 lg:text-[17px]"
               style={{ background: ACCENT }}
-              aria-label={`${i + 1}차시`}
             >
-              {i + 1}
+              {i + 1}차시
             </span>
             {/* 오른쪽: 차시명 + 핵심 문구 + 설명(+ 보충 안내) */}
             <div className="flex min-w-0 flex-col gap-1">

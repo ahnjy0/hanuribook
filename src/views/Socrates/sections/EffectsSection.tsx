@@ -1,10 +1,11 @@
 import SectionTitle from "./SectionTitle";
 
 /**
- * 소크라테스 학습 효과: 보라 배경 띠 + 연보라 카드 4개(흰 동그라미 아이콘 + 진한 설명 두 줄 + 진한 보라 효과 문구)
+ * 소크라테스 학습 효과: 보라 배경 띠 + 연보라 카드 4개(흰 동그라미 아이콘 + 진한 설명 + 진한 보라 효과 문구)
  * 모바일 2열, 데스크톱 4열
  */
-const EFFECTS: { lines: [string, string]; strong: string; icon: React.ReactNode }[] = [
+// lines: 설명 문구 — 한 줄 또는 여러 줄(줄마다 한 칸)
+const EFFECTS: { lines: string[]; strong: string; icon: React.ReactNode }[] = [
   {
     lines: ["교과 연계 독해훈련으로"],
     strong: "지필평가 대비",
@@ -95,10 +96,11 @@ export default function EffectsSection() {
                   {e.icon}
                 </svg>
               </span>
-              {/* 설명 두 줄(진한 글자) → 효과(진한 보라, 크게 굵게) */}
+              {/* 설명(진한 글자, 줄 수 자유) → 효과(진한 보라, 크게 굵게) */}
               <p className="m-0 flex flex-col items-center text-[14px] leading-[1.45] font-semibold break-keep text-[#1F1F1F] lg:text-[16px]">
-                <span>{e.lines[0]}</span>
-                <span>{e.lines[1]}</span>
+                {e.lines.map((ln) => (
+                  <span key={ln}>{ln}</span>
+                ))}
                 <strong className="mt-1.5 text-[16px] font-extrabold text-[#45366F] lg:mt-2 lg:text-[19px]">{e.strong}</strong>
               </p>
             </li>
