@@ -49,7 +49,9 @@ export default function HeroSection({ p, kit }: Props) {
       <dl
         // 스타일: 흰 박스 안에 줄을 위에서 아래로(세로 정렬), 구분선 없이 줄 간격으로 구분.
         // 항목명은 강조색 연한 바탕의 알약 라벨(같은 너비) → 내용과 한눈에 구분
-        className={`m-0 box-border grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5 ${cls}`}
+        // 테두리: 과정 강조색 25%(#RRGGBB + 40) — 연한 히어로 바탕 위에서 박스 경계가 또렷하게
+        className={`m-0 box-border grid-cols-1 gap-2.5 rounded-[18px] border-[1.5px] border-solid bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5 ${cls}`}
+        style={{ borderColor: `${kit?.accent ?? "#6B6B6B"}40` }}
       >
         {rows.map(([k, v]) => (
           <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
