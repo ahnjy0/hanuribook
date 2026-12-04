@@ -14,7 +14,7 @@ import { HISTORY } from "./historyData";
  */
 const BOOK_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_edu.jpg",
-  cls: "bg-[length:auto_110%] bg-[left_bottom] [mask-image:linear-gradient(to_right,#000_220px,transparent_440px)] md:[mask-image:linear-gradient(to_right,#000_260px,transparent_480px)] lg:[mask-image:linear-gradient(to_right,#000_360px,transparent_660px)]",
+  cls: "bg-[length:auto_110%] bg-[left_bottom] [mask-image:linear-gradient(to_right,#000_220px,transparent_440px)] md:[mask-image:linear-gradient(to_right,#000_260px,transparent_480px)] lg:bg-[left_100px_bottom] lg:[mask-image:linear-gradient(to_right,transparent_100px,#000_180px,#000_460px,transparent_760px)]",
   flip: true,
 };
 

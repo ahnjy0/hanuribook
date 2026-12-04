@@ -14,12 +14,12 @@ export default function Footer() {
             <a className="font-bold text-[#FF9A62] no-underline" href="#">
               개인정보처리방침
             </a>
-            <a className="text-[#E5E5E5] no-underline" href="#">
+            <Link className="text-[#E5E5E5] no-underline" href={PATHS.Inquiry}>
               고객문의
-            </a>
-            <a className="font-bold text-white no-underline" href="#">
+            </Link>
+            <Link className="font-bold text-white no-underline" href={PATHS.Partnership}>
               제휴 문의
-            </a>
+            </Link>
           </nav>
           <IsmsBadge />
         </div>

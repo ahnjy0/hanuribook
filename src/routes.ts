@@ -42,6 +42,10 @@ export const PATHS = {
   Company: "/company",
   CompanyPhilosophy: "/company-philosophy",
   CompanyHistory: "/company-history",
+  // 고객센터(2뎁스: 자주 묻는 질문 · 고객 문의 · 제휴 문의 — 푸터 '고객문의' · '제휴 문의'에서 진입)
+  Faq: "/faq",
+  Inquiry: "/inquiry",
+  Partnership: "/partnership",
 } as const;
 
 export type PageName = keyof typeof PATHS;

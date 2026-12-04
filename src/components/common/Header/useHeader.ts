@@ -40,6 +40,12 @@ const SUB_MAP: Record<string, [string, string][]> = {
     ["교육 철학", PATHS.CompanyPhilosophy],
     ["연혁", PATHS.CompanyHistory],
   ],
+  // 고객센터: 주 메뉴 탭은 없고(푸터에서 진입) 2뎁스만 표시 — Header active="support"
+  support: [
+    ["자주 묻는 질문", PATHS.Faq],
+    ["고객 문의", PATHS.Inquiry],
+    ["제휴 문의", PATHS.Partnership],
+  ],
 };
 
 /**

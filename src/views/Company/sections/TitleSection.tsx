@@ -13,11 +13,13 @@ export type HeroBg = { src: string; cls: string; flip?: boolean };
  *   그 공간 오른쪽에 들어오게(가로 23% · 세로 32% 지점) — 글 뒤는 하늘
  * - 태블릿: 모바일과 같은 방식(글 아래 빈 공간을 조금 더) — 사진 130% · 왼쪽 · 세로 38% 지점
  * - 데스크톱: 사진을 화면 폭의 125%로 깔고 왼쪽 · 위에서 49% 지점 → 회사 로고 전체가 글 오른쪽(가운데 높이)에
- * - 넓은 화면(1536px~): 로고 위가 잘리지 않게 115% · 50% 지점, 히어로 높이도 조금 늘림
+ * - 큰 데스크톱(1280px~): 사진을 작게 — 히어로 높이의 240% 크기로 오른쪽에 맞추고(세로 49% 지점, 1536px~ 50%)
+ *   화면 오른쪽 끝에서 100px 안쪽에 맞춰(조금 왼쪽으로 — 1280~1439px 는 글과 겹치지 않게 40px) 로고 · '한우리' 글자가 글 오른쪽에 오게
+ *   사진 양쪽 끝은 마스크로 남색 바탕에 서서히 스며들게(오른쪽 끝 100 → 180px, 왼쪽 끝 720 → 1060px, 1536px~ 800 → 1180px)
  */
 export const BUILDING_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_building.jpg",
-  cls: "bg-[length:200%_auto] bg-[23%_32%] md:bg-[length:130%_auto] md:bg-[0%_38%] lg:bg-[length:125%_auto] lg:bg-[left_49%] 2xl:bg-[length:115%_auto] 2xl:bg-[left_50%]",
+  cls: "bg-[length:200%_auto] bg-[23%_32%] md:bg-[length:130%_auto] md:bg-[0%_38%] lg:bg-[length:125%_auto] lg:bg-[left_49%] xl:bg-[length:auto_240%] xl:bg-[right_40px_top_49%] xl:[mask-image:linear-gradient(to_left,transparent_40px,#000_120px,#000_660px,transparent_1000px)] min-[1440px]:bg-[right_100px_top_49%] min-[1440px]:[mask-image:linear-gradient(to_left,transparent_100px,#000_180px,#000_720px,transparent_1060px)] 2xl:bg-[right_100px_top_50%] 2xl:[mask-image:linear-gradient(to_left,transparent_100px,#000_180px,#000_800px,transparent_1180px)]",
 };
 
 /**

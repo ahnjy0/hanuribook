@@ -6,15 +6,15 @@ import { NAVY } from "./useCompany";
 
 /**
  * 아이 사진 배경: 책장 앞에서 책을 꺼내는 아이(아이는 오른쪽, 알록달록한 책장은 왼쪽)
- * 얼굴이 나오지 않게: 사진을 히어로 높이의 150%(모바일은 더 작게 120%)로 깔고 위쪽에 맞춤 → 책장 + 책을 꺼내는 손 · 팔 위주로 보임
+ * 얼굴이 나오지 않게: 사진을 히어로 높이의 150%(모바일은 더 작게 100%)로 깔고 위쪽에 맞춤 → 책장 + 책을 꺼내는 손 · 팔 위주로 보임
  * 가로 위치: 사진 오른쪽 32%(얼굴이 있는 부분)를 화면 오른쪽 밖으로 밀어(right -Npx) 손 · 책이 화면 오른쪽 끝에 오게
  *   (히어로 높이가 화면별로 고정이라 사진 크기도 고정 → px 값 = 사진 폭 × 32%:
- *    모바일 228 · 태블릿 291 · 데스크톱 279 · 넓은 화면 314)
+ *    모바일 190 · 태블릿 291 · 데스크톱 279 · 넓은 화면 314)
  * 사진 왼쪽(글 쪽)은 마스크로 서서히 투명하게 → 남색 바탕에 자연스럽게 스며듦
  */
 const EDU_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_child.jpg",
-  cls: "bg-[length:auto_120%] bg-[right_-228px_top] md:bg-[length:auto_150%] md:bg-[right_-291px_top] lg:bg-[right_-279px_top] 2xl:bg-[right_-314px_top] [mask-image:linear-gradient(to_left,#000_300px,transparent_560px)] md:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)] lg:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)]",
+  cls: "bg-[length:auto_100%] bg-[right_-190px_top] md:bg-[length:auto_150%] md:bg-[right_-291px_top] lg:bg-[right_-179px_top] 2xl:bg-[right_-214px_top] [mask-image:linear-gradient(to_left,#000_200px,transparent_400px)] md:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)] lg:[mask-image:linear-gradient(to_left,transparent_100px,#000_180px,#000_440px,transparent_720px)]",
 };
 
 // 한우리의 다섯 가지 약속
