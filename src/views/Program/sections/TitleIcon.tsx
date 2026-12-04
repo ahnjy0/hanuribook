@@ -58,10 +58,12 @@ const PATHS: Record<TitleIconKind, React.ReactNode> = {
   ),
 };
 
-export default function TitleIcon({ kind }: { kind: TitleIconKind }) {
+/** color: 타일 바탕색(기본 주황 — 회사소개 사업 영역은 남색) */
+export default function TitleIcon({ kind, color = "#F26522" }: { kind: TitleIconKind; color?: string }) {
   return (
     <span
-      className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-[12px] bg-[#F26522] lg:h-11 lg:w-11 lg:rounded-[14px]"
+      className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-[12px] lg:h-11 lg:w-11 lg:rounded-[14px]"
+      style={{ background: color }}
       aria-hidden="true"
     >
       <svg

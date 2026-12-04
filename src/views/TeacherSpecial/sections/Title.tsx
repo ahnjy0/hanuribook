@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import TitleIcon, { type TitleIconKind } from "@/views/Program/sections/TitleIcon";
 
 /** 섹션 제목: 지도교사 입문과정 · 프로그램 소개와 같은 왼쪽 정렬 + 주황 타일 아이콘 */
-export default function Title({ id, icon, children }: { id: string; icon: TitleIconKind; children: ReactNode }) {
+export default function Title({ id, icon, color, children }: { id: string; icon: TitleIconKind; color?: string; children: ReactNode }) {
   return (
     <h2 className="m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep lg:gap-3 lg:text-[30px]" id={id}>
-      <TitleIcon kind={icon} />
+      <TitleIcon kind={icon} color={color} />
       {children}
     </h2>
   );

@@ -1,5 +1,13 @@
 /** 회사소개 > 사업 영역 페이지 데이터 */
 
+/**
+ * 사업 영역 본문 색: 한우리 이념 카드와 같은 짙은 남색 계열
+ * NAVY = 주요 색(제목 타일 · 강조 글자 · 버튼), NAVY_2 = 보조(사장 · 부사장), CARD = 연한 남색 카드
+ */
+export const NAVY = "#14234A";
+export const NAVY_2 = "#2B3F73";
+export const NAVY_CARD = "rounded-[18px] border border-solid border-[#DDE2EE] bg-[#F2F4F9]";
+
 // 경영 이념: Vision · Mission · Shared Value — lead(보통 글자) + em(굵은 강조) + tail(보통 글자)
 const VALUES = [
   { name: "Vision", lead: "2030 세계에서 가장 존경 받는", em: "독서문화 창조기업", tail: "이 된다" },

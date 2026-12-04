@@ -1,12 +1,16 @@
-import Title, { CARD, Section } from "@/views/TeacherSpecial/sections/Title";
-import type { CompanyVals } from "../useCompany";
+import Title, { Section } from "@/views/TeacherSpecial/sections/Title";
+import { NAVY, NAVY_CARD, type CompanyVals } from "../useCompany";
 
 type Props = Pick<CompanyVals, "divisions">;
 
 /** 연결선 색 · 직급 박스 */
 const LINE = "bg-[#C9C9C9]";
+// 직급 박스 공통(크기 제외): 크기는 WIDE(대표이사 · 사장) / NARROW(부사장 — 오른쪽 한 칸 안에 들어가게)로 따로 줌
+// (같은 요소에 min-w · px 를 겹쳐 쓰면 어느 값이 이길지 CSS 순서에 달려 있어 부사장 박스가 칸 밖으로 넘쳤음)
 const NODE =
-  "relative z-10 inline-flex h-10 min-w-[84px] items-center justify-center rounded-[10px] px-4 text-[15px] font-extrabold text-white lg:h-12 lg:min-w-[120px] lg:text-[18px]";
+  "relative z-10 inline-flex h-9 items-center justify-center rounded-[10px] text-[13px] font-extrabold whitespace-nowrap text-white md:h-10 md:text-[15px] lg:h-12 lg:min-w-[120px] lg:text-[18px]";
+const WIDE = "min-w-[72px] px-3 md:min-w-[84px] md:px-4";
+const NARROW = "max-w-full px-2.5 md:px-3";
 
 /**
  * 조직도: 대표이사 → 사장(왼쪽 세 칸 가운데) ─ 부사장(오른쪽 칸)
@@ -20,15 +24,15 @@ export default function OrgSection({ divisions }: Props) {
   return (
     // 한우리선생님 페이지와 같은 섹션 틀 · 왼쪽 정렬 제목(주황 타일 아이콘) — 조직도는 연한 살구색 판 안에
     <Section id="co-org">
-      <Title id="co-org" icon="how">
+      <Title id="co-org" icon="how" color={NAVY}>
         조직도
       </Title>
-      <div className={`${CARD} box-border px-1.5 py-6 lg:px-10 lg:py-10`}>
+      <div className={`${NAVY_CARD} box-border px-1.5 py-6 lg:px-10 lg:py-10`}>
         <div className="mx-auto flex max-w-[900px] flex-col">
           {/* 대표이사 → 사장 */}
           <div className="grid grid-cols-4">
             <div className="col-span-3 flex flex-col items-center">
-              <span className={`${NODE} bg-[#D9360F]`}>대표이사</span>
+              <span className={`${NODE} ${WIDE} bg-[#14234A]`}>대표이사</span>
               <span className={`h-4 w-px lg:h-6 ${LINE}`} aria-hidden="true" />
             </div>
           </div>
@@ -36,11 +40,11 @@ export default function OrgSection({ divisions }: Props) {
           <div className="grid grid-cols-4 items-center">
             <div className="relative col-span-3 flex justify-center">
               <span className={`absolute top-1/2 right-0 left-1/2 h-px ${LINE}`} aria-hidden="true" />
-              <span className={`${NODE} bg-[#F26522]`}>사장</span>
+              <span className={`${NODE} ${WIDE} bg-[#2B3F73]`}>사장</span>
             </div>
             <div className="relative flex justify-center">
               <span className={`absolute top-1/2 right-1/2 left-0 h-px ${LINE}`} aria-hidden="true" />
-              <span className={`${NODE} min-w-0 bg-[#F26522] px-3 lg:min-w-[120px]`}>부사장</span>
+              <span className={`${NODE} ${NARROW} bg-[#2B3F73]`}>부사장</span>
             </div>
           </div>
           {/* 사장 · 부사장 아래로 내려가는 세로선 */}
@@ -69,7 +73,7 @@ export default function OrgSection({ divisions }: Props) {
             {[...left, right].map((d) => (
               <li key={d.name} className="flex px-0.5 lg:px-2">
                 <div className="flex w-full flex-col overflow-hidden rounded-[10px] border border-solid border-[#E4E4E4] bg-white lg:rounded-[14px]">
-                  <strong className="bg-[#FFEDE0] px-1 py-2 text-center text-[11px] leading-[1.3] font-extrabold tracking-[-0.04em] break-keep text-[#C2410C] lg:py-3 lg:text-[16px] lg:tracking-[-0.02em]">
+                  <strong className="bg-[#E6EAF3] px-1 py-2 text-center text-[11px] leading-[1.3] font-extrabold tracking-[-0.04em] break-keep text-[#14234A] lg:py-3 lg:text-[16px] lg:tracking-[-0.02em]">
                     {d.name}
                   </strong>
                   <ul className="m-0 flex list-none flex-col gap-1.5 px-1.5 py-2.5 text-[11px] leading-[1.35] tracking-[-0.03em] break-keep text-[#333333] lg:gap-2 lg:px-4 lg:py-4 lg:text-[15px] lg:tracking-normal">

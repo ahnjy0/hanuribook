@@ -1,6 +1,6 @@
 import Header from "@/components/common/Header/Header";
 import Footer from "@/components/common/Footer/Footer";
-import TitleSection from "./sections/TitleSection";
+import TitleSection, { BUILDING_BG } from "./sections/TitleSection";
 import ValuesSection from "./sections/ValuesSection";
 import OrgSection from "./sections/OrgSection";
 import NoticeSection from "./sections/NoticeSection";
@@ -25,8 +25,9 @@ export default function Company() {
               <span className="text-[#D94E0F]">대표 브랜드</span> 한우리
             </>
           }
-          desc="한우리는 독서논술 교육 곧 인성, 창의력, 사고력 교육의 중요성을 깨닫고 독자적인 교육방법을 꾸준히 연구, 개발해 왔습니다."
-          bg="https://cdn.hanuribook.com/img/hanuribook/company_building.jpg"
+          desc={["한우리는 독서논술 교육 곧 인성, 창의력, 사고력 교육의 중요성을 깨닫고", "독자적인 교육방법을 꾸준히 연구, 개발해 왔습니다."]}
+          descMobile={["한우리는 독서논술 교육 곧 인성, 창의력,", "사고력 교육의 중요성을 깨닫고", "독자적인 교육방법을 꾸준히", "연구, 개발해 왔습니다."]}
+          bg={BUILDING_BG}
         />
         <ValuesSection values={values} />
         <OrgSection divisions={divisions} />

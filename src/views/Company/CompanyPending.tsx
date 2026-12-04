@@ -3,8 +3,8 @@ import Footer from "@/components/common/Footer/Footer";
 import { CARD, Section } from "@/views/TeacherSpecial/sections/Title";
 import TitleSection from "./sections/TitleSection";
 
-/** 회사소개 > 교육 철학 · 연혁: 한우리선생님과 같은 레이아웃(히어로 + 섹션), 내용을 받기 전까지 '준비 중' 안내 */
-export default function CompanyPending({ sub }: { sub: "교육 철학" | "연혁" }) {
+/** 회사소개 > 연혁: 한우리선생님과 같은 레이아웃(히어로 + 섹션), 내용을 받기 전까지 '준비 중' 안내 */
+export default function CompanyPending({ sub }: { sub: "연혁" }) {
   return (
     <div className="flex min-h-screen w-full flex-col bg-white font-pretendard tracking-[-0.03em] text-[#1F1F1F]">
       <Header active="company" sub={sub} crumbs={`회사소개 > ${sub}`} />
