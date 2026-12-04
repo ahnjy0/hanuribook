@@ -17,7 +17,7 @@ export default function Footer() {
             <Link className="text-[#E5E5E5] no-underline" href={PATHS.Inquiry}>
               고객문의
             </Link>
-            <Link className="font-bold text-white no-underline" href={PATHS.Partnership}>
+            <Link className="text-[#E5E5E5] no-underline" href={PATHS.Partnership}>
               제휴 문의
             </Link>
           </nav>

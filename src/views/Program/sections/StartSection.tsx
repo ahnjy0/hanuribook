@@ -58,12 +58,28 @@ export default function StartSection() {
       <p className="m-0 rounded-[12px] bg-[#FFF7F1] p-3 text-center text-[13px] font-semibold text-[#C2410C]">
         ★ 한우리 수업은 독서력을 진단한 후 진행됩니다.
       </p>
-      <Link
-        className="flex h-14 items-center justify-center rounded-[14px] lg:w-[360px] lg:self-center bg-[#F26522] text-[17px] font-bold text-white no-underline"
-        href="/consult"
-      >
-        상담 신청
-      </Link>
+      {/* 상담 신청 배너: 한우리선생님 페이지 마지막 배너와 같은 주황 그라데이션 카드 + 흰 글자, 오른쪽 흰 버튼
+          모바일: 글 → 버튼 위아래(왼쪽 정렬) / 데스크톱: 글(왼쪽) · 버튼(오른쪽) 한 줄 */}
+      <div className="relative mt-2 flex flex-col items-start gap-5 overflow-hidden rounded-[24px] bg-[linear-gradient(120deg,#F68B3C_0%,#F26522_55%,#E8541E_100%)] px-6 py-8 text-white lg:mt-4 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-11">
+        <span className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-white/10 lg:h-64 lg:w-64" aria-hidden="true" />
+        <span className="pointer-events-none absolute -bottom-20 left-[35%] h-40 w-40 rounded-full bg-white/10" aria-hidden="true" />
+        <div className="relative flex flex-col gap-1.5 lg:gap-2">
+          <p className="m-0 text-[15px] font-bold break-keep text-white/85 lg:text-[18px]">독서력 진단부터 선생님 배정까지, 상담은 무료입니다</p>
+          <strong className="text-[23px] leading-[1.4] font-extrabold break-keep lg:text-[32px]">
+            우리 아이에게 맞는 수업,
+            <br className="lg:hidden" /> 지금 상담받아 보세요
+          </strong>
+        </div>
+        <Link
+          className="relative flex h-13 flex-none items-center justify-center gap-1.5 rounded-full bg-white px-7 text-[16px] font-extrabold text-[#C2410C] no-underline shadow-[0_6px_16px_rgba(0,0,0,0.12)] lg:h-14 lg:px-9 lg:text-[17px]"
+          href="/consult"
+        >
+          상담 신청하기
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </Link>
+      </div>
     </section>
   );
 }

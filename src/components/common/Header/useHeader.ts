@@ -97,6 +97,9 @@ const MENU_GROUPS = [
   { label: "수업상담", href: PATHS.Consult, items: [] },
   { label: "센터찾기", href: PATHS.Centers, items: [] },
   { label: "한우리선생님", href: PATHS.Teacher, items: toItems(SUB_MAP.teacher) },
+  // 주 메뉴 탭은 없지만 전체 메뉴에서는 바로 갈 수 있게
+  { label: "회사소개", href: PATHS.Company, items: toItems(SUB_MAP.company) },
+  { label: "고객센터", href: PATHS.Faq, items: toItems(SUB_MAP.support) },
 ].map((g) => ({ ...g, hasItems: g.items.length > 0 }));
 
 export function useHeader(props: HeaderProps) {

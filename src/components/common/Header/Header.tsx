@@ -97,8 +97,8 @@ export default function Header(props: HeaderProps) {
                 </svg>
               </button>
             </div>
-            {/* 메뉴 묶음: 모바일 위아래 / 데스크톱 4열 */}
-            <div className="mx-auto box-border grid w-full max-w-[1200px] flex-auto grid-cols-1 content-start gap-0 px-5 py-3 lg:grid-cols-4 lg:gap-8 lg:py-8">
+            {/* 메뉴 묶음: 모바일 위아래 / 데스크톱 6열 한 줄(프로그램 · 수업상담 · 센터찾기 · 한우리선생님 · 회사소개 · 고객센터) */}
+            <div className="mx-auto box-border grid w-full max-w-[1200px] flex-auto grid-cols-1 content-start gap-0 px-5 py-3 lg:grid-cols-6 lg:gap-6 lg:py-8">
               {menuGroups.map((g, i) => (
                 <div key={i} className="flex flex-col gap-2 border-0 border-b border-solid border-[#F3F3F3] py-4 last:border-b-0 lg:border-b-0 lg:py-0">
                   <SmartLink
