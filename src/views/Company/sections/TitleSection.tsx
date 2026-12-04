@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 
 /**
  * 사진 배경 설정(페이지마다 사진 구도가 달라 위치 · 크기 · 여백을 따로 줌)
- * - cls: 사진 크기 · 위치 · 확대 기준점(origin) 클래스
+ * - cls: 사진 크기 · 위치 클래스
  * - flip: true 면 사진을 좌우로 뒤집음(밝은 부분을 글 반대쪽으로 보낼 때)
  */
 export type HeroBg = { src: string; cls: string; flip?: boolean };
@@ -14,11 +14,10 @@ export type HeroBg = { src: string; cls: string; flip?: boolean };
  * - 태블릿: 모바일과 같은 방식(글 아래 빈 공간을 조금 더) — 사진 130% · 왼쪽 · 세로 38% 지점
  * - 데스크톱: 사진을 화면 폭의 125%로 깔고 왼쪽 · 위에서 49% 지점 → 회사 로고 전체가 글 오른쪽(가운데 높이)에
  * - 넓은 화면(1536px~): 로고 위가 잘리지 않게 115% · 50% 지점, 히어로 높이도 조금 늘림
- * 확대 모션 기준점은 로고 쪽(모바일 · 태블릿: 오른쪽 아래, 데스크톱: 오른쪽 가운데) — 로고가 화면 밖으로 밀려나지 않게
  */
 export const BUILDING_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_building.jpg",
-  cls: "origin-[65%_75%] bg-[length:200%_auto] bg-[23%_32%] lg:origin-[62%_50%] md:bg-[length:130%_auto] md:bg-[0%_38%] lg:bg-[length:125%_auto] lg:bg-[left_49%] 2xl:bg-[length:115%_auto] 2xl:bg-[left_50%]",
+  cls: "bg-[length:200%_auto] bg-[23%_32%] md:bg-[length:130%_auto] md:bg-[0%_38%] lg:bg-[length:125%_auto] lg:bg-[left_49%] 2xl:bg-[length:115%_auto] 2xl:bg-[left_50%]",
 };
 
 /**
@@ -53,25 +52,27 @@ export default function TitleSection({
     >
       {bg && (
         <>
-          {/* 바깥 판: 좌우 뒤집기(flip) 전용 — 확대 모션(scale)과 따로 두어 서로 덮어쓰지 않게 */}
+          {/* 바깥 판: 좌우 뒤집기(flip) 전용 */}
           <div className="pointer-events-none absolute inset-0" style={bg.flip ? { transform: "scaleX(-1)" } : undefined} aria-hidden="true">
-            {/* 사진: 페이지가 열리면 10초 동안 천천히 확대(1 → 1.1배, globals.css heroZoom). 동작 줄이기 설정 시 없음 */}
+            {/* 사진(움직임 없음): 반투명(40%) — 남색 바탕에 은은하게 스며들게 */}
             <div
-              className={`absolute inset-0 animate-hero-zoom bg-no-repeat motion-reduce:animate-none ${bg.cls}`}
+              className={`absolute inset-0 bg-no-repeat opacity-40 ${bg.cls}`}
               style={{ backgroundImage: `url(${bg.src})` }}
             />
           </div>
-          {/* 사진 위 짙은 남색막(더 진한 남색 #0E1A38, 60%): 히어로 전체를 어두운 남색 톤으로 맞추고 글이 잘 읽히게 */}
-          <div className="pointer-events-none absolute inset-0 bg-[rgba(14,26,56,0.6)]" aria-hidden="true" />
+          {/* 사진 위 짙은 남색막(#0E1A38, 45% — 사진이 반투명이라 막은 조금 옅게): 남색 톤을 맞추고 글이 잘 읽히게 */}
+          <div className="pointer-events-none absolute inset-0 bg-[rgba(14,26,56,0.45)]" aria-hidden="true" />
         </>
       )}
       <div
         className={`relative mx-auto my-0 box-border grid max-w-[1200px] grid-cols-1 items-center gap-6 px-5 lg:gap-10 ${aside ? "lg:grid-cols-2" : ""}`}
       >
         <div className="flex flex-col items-start gap-3 text-left lg:gap-4">
+          {/* 글 모션: 페이지가 열리면 제목 → 주황 선(0.15초 뒤) → 설명글(0.3초 뒤) 순서로 아래에서 떠오르며 나타남(card-rise)
+              동작 줄이기 설정 시 없음 */}
           {/* 제목: 크게(28 → 44px) · 촘촘한 줄 간격 · 흰 글자 + 밝은 주황 강조(span), 사진 위에서도 또렷하게 옅은 그림자 */}
           <h1
-            className="m-0 text-[28px] leading-[1.3] font-extrabold tracking-[-0.03em] break-keep text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] md:text-[34px] lg:text-[44px] lg:leading-[1.25] [&_span]:text-[#FFB27A]"
+            className="m-0 animate-card-rise text-[28px] leading-[1.3] font-extrabold tracking-[-0.03em] break-keep text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] md:text-[34px] lg:text-[44px] lg:leading-[1.25] motion-reduce:animate-none [&_span]:text-[#FFB27A]"
             id={id}
           >
             {title}
@@ -79,7 +80,10 @@ export default function TitleSection({
           {desc && (
             <>
               {/* 제목과 설명글 사이 짧은 주황 선 */}
-              <span className="mt-1 h-[3px] w-10 rounded-full bg-[#FF9A62] lg:mt-2 lg:w-12" aria-hidden="true" />
+              <span
+                className="mt-1 h-[3px] w-10 animate-card-rise rounded-full bg-[#FF9A62] [animation-delay:150ms] motion-reduce:animate-none lg:mt-2 lg:w-12"
+                aria-hidden="true"
+              />
               {/* 설명글: 줄 단위로 직접 나눔 — 모바일은 descMobile(짧은 줄), 태블릿 이상은 desc(의미 단위 줄)
                   두 문단 중 화면에 맞는 하나만 보임(다른 하나는 display:none 이라 화면 읽기에서도 한 번만 읽힘)
                   글자는 보통 굵기의 옅은 흰색(제목보다 한 단계 약하게) + 옅은 그림자 */}
@@ -91,7 +95,7 @@ export default function TitleSection({
               ).map(([lines, hide]) => (
                 <p
                   key={hide}
-                  className={`m-0 text-[15px] leading-[1.75] font-normal tracking-[-0.02em] break-keep text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] lg:text-[18px] lg:leading-[1.75] ${hide}`}
+                  className={`m-0 animate-card-rise text-[15px] leading-[1.75] font-normal tracking-[-0.02em] break-keep text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] [animation-delay:300ms] motion-reduce:animate-none lg:text-[18px] lg:leading-[1.75] ${hide}`}
                 >
                   {lines.map((line, i) => (
                     <Fragment key={line}>

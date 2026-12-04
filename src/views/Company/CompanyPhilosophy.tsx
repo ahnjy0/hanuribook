@@ -11,11 +11,10 @@ import { NAVY } from "./useCompany";
  *   (히어로 높이가 화면별로 고정이라 사진 크기도 고정 → px 값 = 사진 폭 × 32%:
  *    모바일 228 · 태블릿 291 · 데스크톱 279 · 넓은 화면 314)
  * 사진 왼쪽(글 쪽)은 마스크로 서서히 투명하게 → 남색 바탕에 자연스럽게 스며듦
- * 확대 기준점은 손 · 책 쪽(가로 60% · 위 15%)
  */
 const EDU_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_child.jpg",
-  cls: "origin-[60%_15%] bg-[length:auto_120%] bg-[right_-228px_top] md:bg-[length:auto_150%] md:bg-[right_-291px_top] lg:bg-[right_-279px_top] 2xl:bg-[right_-314px_top] [mask-image:linear-gradient(to_left,#000_300px,transparent_560px)] md:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)] lg:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)]",
+  cls: "bg-[length:auto_120%] bg-[right_-228px_top] md:bg-[length:auto_150%] md:bg-[right_-291px_top] lg:bg-[right_-279px_top] 2xl:bg-[right_-314px_top] [mask-image:linear-gradient(to_left,#000_300px,transparent_560px)] md:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)] lg:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)]",
 };
 
 // 한우리의 다섯 가지 약속
@@ -66,40 +65,29 @@ export default function CompanyPhilosophy() {
             한우리는 약속합니다
           </Title>
           <p className="m-0 text-[15px] leading-[1.8] break-keep text-[#333333] lg:text-[17px]">
-            <b className="font-extrabold text-[#E6450F]">책</b>은 인류가 쌓아 올린 지식과 지혜의 보고이며,{" "}
-            <b className="font-extrabold text-[#E6450F]">독서</b>는 나 자신과 세상을 이해하는 최선의 통로입니다.
+            책은 인류가 쌓아 올린 지식과 지혜의 보고이며,{" "}
+            독서는 나 자신과 세상을 이해하는 최선의 통로입니다.
             <br className="max-md:hidden" /> 한우리는 책이 지닌 가치와 독서가 지닌 힘을 믿으며 어린이와 청소년의 독서 교육에 힘쓰고자
             다음과 같이 약속합니다.
           </p>
           {/* 약속 카드(번호 카드 격자): 큰 주황 번호(01~05) + '첫째' 라벨 → 짧은 남색 선 → 약속 문장
-              모바일 1열 · 태블릿 2열 · 데스크톱 3열. 마지막(다섯째) 카드는 남색 바탕으로 강조 */}
+              모바일 1열 · 태블릿 2열 · 데스크톱 3열. 다섯 카드 모두 같은 모양(흰 바탕 + 연한 남색 테두리) */}
           <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-            {PROMISES.map((p, i) => {
-              const last = i === PROMISES.length - 1;
-              return (
-                <li
-                  key={p.no}
-                  className={`flex flex-col gap-3 rounded-[20px] border border-solid p-5 lg:gap-4 lg:rounded-[24px] lg:p-7 ${
-                    last ? "border-[#14234A] bg-[#14234A]" : "border-[#DDE2EE] bg-white"
-                  }`}
-                >
-                  <span className="flex items-baseline gap-2">
-                    <span
-                      className={`text-[34px] leading-none font-extrabold tracking-[-0.03em] lg:text-[44px] ${last ? "text-[#FFB27A]" : "text-[#F26522]"}`}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className={`text-[15px] font-extrabold lg:text-[17px] ${last ? "text-white" : "text-[#14234A]"}`}>{p.no}</span>
+            {PROMISES.map((p, i) => (
+              <li
+                key={p.no}
+                className="flex flex-col gap-3 rounded-[20px] border border-solid border-[#DDE2EE] bg-white p-5 lg:gap-4 lg:rounded-[24px] lg:p-7"
+              >
+                <span className="flex items-baseline gap-2">
+                  <span className="text-[34px] leading-none font-extrabold tracking-[-0.03em] text-[#F26522] lg:text-[44px]">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className={`h-[3px] w-8 rounded-full ${last ? "bg-white/40" : "bg-[#14234A]"}`} aria-hidden="true" />
-                  <p
-                    className={`m-0 text-[14px] leading-[1.7] break-keep lg:text-[17px] ${last ? "text-[#E8ECF5]" : "text-[#333333]"}`}
-                  >
-                    {p.text}
-                  </p>
-                </li>
-              );
-            })}
+                  <span className="text-[15px] font-extrabold text-[#14234A] lg:text-[17px]">{p.no}</span>
+                </span>
+                <span className="h-[3px] w-8 rounded-full bg-[#14234A]" aria-hidden="true" />
+                <p className="m-0 text-[14px] leading-[1.7] break-keep text-[#333333] lg:text-[17px]">{p.text}</p>
+              </li>
+            ))}
           </ol>
         </Section>
       </main>
