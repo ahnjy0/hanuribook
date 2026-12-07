@@ -3,6 +3,7 @@ import HeroSection from "./sections/HeroSection";
 import InfoSection from "./sections/InfoSection";
 import InquirySection from "./sections/InquirySection";
 import Footer from "@/components/common/Footer/Footer";
+import BottomNav from "@/components/common/BottomNav/BottomNav";
 
 /**
  * 센터모집: 온라인 설명회와 같은 레이아웃
@@ -20,6 +21,10 @@ export default function Franchise() {
         </div>
       </main>
       <Footer />
+      {/* 하단 고정 배너: 수업상담 등과 같은 BottomNav — 센터찾기 없이 '센터 개설 상담' 버튼 하나, 누르면 오른쪽 개설 문의서로 이동 */}
+      <div className="sticky bottom-0 z-20">
+        <BottomNav label="센터 개설 상담" ctaHref="#f-form" ctaOnly />
+      </div>
     </div>
   );
 }
