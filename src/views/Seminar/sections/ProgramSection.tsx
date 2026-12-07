@@ -2,51 +2,11 @@ import type { ReactNode } from "react";
 import TitleIcon, { type TitleIconKind } from "@/views/Program/sections/TitleIcon";
 
 /** 설명회 안내 카드 — hi: 주황 강조(일시) */
-const INFO: { k: string; v: string; sub?: string; hi?: boolean; icon: ReactNode }[] = [
-  {
-    k: "일시",
-    v: "26년 11월 25일(수) 오전 10시",
-    sub: "(약 1시간)",
-    hi: true,
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 7.5V12l3 2" />
-      </>
-    ),
-  },
-  {
-    k: "신청기간",
-    v: "26년 10월 22일(목) ~ 11월 24일(화)",
-    sub: "(17시 까지)",
-    icon: (
-      <>
-        <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
-        <path d="M3.5 10h17M8 3v4M16 3v4" />
-      </>
-    ),
-  },
-  {
-    k: "장소",
-    v: "온라인 실시간 진행(Zoom)",
-    icon: (
-      <>
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path d="M8 20h8M12 16v4" />
-        <path d="m10 8 4 2-4 2z" />
-      </>
-    ),
-  },
-  {
-    k: "대상",
-    v: "한우리 교사 활동에 관심 있는 누구나",
-    icon: (
-      <>
-        <circle cx="12" cy="7.5" r="3.5" />
-        <path d="M5 20.5a7 7 0 0 1 14 0" />
-      </>
-    ),
-  },
+const INFO: { k: string; v: string; sub?: string; hi?: boolean }[] = [
+  { k: "일시", v: "26년 11월 25일(수) 오전 10시", sub: "(약 1시간)", hi: true },
+  { k: "신청기간", v: "26년 10월 22일(목) ~ 11월 24일(화)", sub: "(17시 까지)" },
+  { k: "장소", v: "온라인 실시간 진행(Zoom)" },
+  { k: "대상", v: "한우리 교사 활동에 관심 있는 누구나" },
 ];
 
 /** 진행순서 */
@@ -105,7 +65,7 @@ function SubTitle({ id, children }: { id: string; children: ReactNode }) {
 
 /**
  * 설명회 안내(Seminar 에서 데스크톱은 신청서 왼쪽에 나란히)
- * - 정보: 한 상자 안 줄 목록(작은 아이콘 + 항목명 + 내용), 일시는 주황 굵게
+ * - 정보: 한 상자 안 줄 목록(항목명 + 내용, 아이콘 없음), 일시는 굵게
  * - 진행 순서: 번호 + 글 2열 목록
  * - 참가자 혜택: 작은 카드 2개(배지 + 그림 + 이름)
  */
@@ -121,12 +81,8 @@ export function InfoSection() {
         <dl className="m-0 flex flex-col gap-3">
           {INFO.map((it) => (
             <div key={it.k} className="flex items-start gap-2.5">
-              <dt className="flex w-[92px] flex-none items-center gap-1.5 text-[14px] font-bold text-[#C2410C] lg:w-[104px] lg:text-[15px]">
-                <svg className="h-[18px] w-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="#F26522" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {it.icon}
-                </svg>
-                {it.k}
-              </dt>
+              {/* 항목명: 아이콘 없이 주황 굵은 글만 */}
+              <dt className="w-[68px] flex-none text-[14px] leading-[1.5] font-bold text-[#C2410C] lg:w-[76px] lg:text-[15px]">{it.k}</dt>
               <dd className={`m-0 text-[14px] leading-[1.5] break-keep lg:text-[15px] ${it.hi ? "font-extrabold text-[#1F1F1F]" : "text-[#333333]"}`}>
                 {it.v}
                 {it.sub && <span className="ml-0.5 text-[12px] font-normal text-[#777777] lg:text-[13px]">{it.sub}</span>}
