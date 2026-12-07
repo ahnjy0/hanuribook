@@ -20,7 +20,9 @@ export default function CourseListSection({ items }: Props) {
           <li key={c.id} className="flex">
             <article
               className="flex flex-auto flex-col overflow-hidden rounded-[22px] text-[#1F1F1F] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_8px_18px_rgba(0,0,0,0.10)] motion-reduce:transition-none lg:rounded-[28px]"
-              style={{ border: `1.5px solid ${c.line}`, background: c.tint }}
+              // 테두리: 여섯 카드 모두 단기특강 공통 버튼색(상세보기 버튼과 같은 진한 베이지)으로 통일.
+              // 투명도는 초등심화 전체 페이지 카드 테두리(강조색 약 25%)와 같게 — 끝의 40 = 25%
+              style={{ border: "1.5px solid #8C6E4A40", background: c.tint }}
             >
               <div className="flex flex-col gap-2.5 px-5 pt-5 pb-4.5 lg:gap-3.5 lg:px-7 lg:pt-7 lg:pb-6">
                 {/* 라벨: 분야(맨 앞, 진한 특강색으로 채운 알약 + 흰 굵은 글자) → 대상(흰 알약 + 특강색 글자) */}
