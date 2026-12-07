@@ -100,21 +100,32 @@ export default function InquirySection() {
         <TitleIcon kind="start" />
         센터 개설 문의
       </h2>
-      {/* 전화 문의: 권역별 번호 */}
-      <div className="overflow-hidden rounded-[18px] border border-solid border-[#EEEEEE] bg-white">
-        <p className="m-0 bg-[#F26522] py-2.5 text-center text-[16px] font-extrabold text-white lg:text-[17px]">센터 개설 전화 문의</p>
-        <dl className="m-0 grid grid-cols-3">
-          {PHONES.map(([k, v], i) => (
-            <div key={k} className={`flex flex-col items-center gap-1 px-1 py-3 text-center ${i > 0 ? "border-0 border-l border-solid border-[#EEEEEE]" : ""}`}>
-              <dt className="text-[12px] font-bold break-keep text-[#333333] lg:text-[13px]">{k}</dt>
-              <dd className="m-0">
-                <a className="text-[13px] font-bold text-[#C2410C] no-underline lg:text-[15px]" href={`tel:${v.replace(/-/g, "")}`}>
+      {/* 전화 문의: 작은 제목 + 권역별 전화 버튼 3개(연한 살구색 둥근 칸 — 권역명 위, 작은 수화기 + 번호 아래, 누르면 전화 연결) */}
+      <div className="flex flex-col gap-2.5">
+        <p className="m-0 text-[16px] font-extrabold text-[#1F1F1F] lg:text-[17px]" id="f-tel-h">
+          센터 개설 전화 문의
+        </p>
+        <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 lg:gap-2.5" aria-labelledby="f-tel-h">
+          {PHONES.map(([k, v]) => (
+            <li key={k} className="flex">
+              <a
+                className="box-border flex flex-auto flex-col items-center justify-center gap-1.5 rounded-[16px] border border-solid border-[#FBD5BE] bg-[#FFF1E8] px-1 py-3.5 text-center no-underline transition-colors duration-300 hover:border-[#F26522] hover:bg-[#FFE4D3] motion-reduce:transition-none lg:py-4"
+                href={`tel:${v.replace(/-/g, "")}`}
+                aria-label={`${k} 전화 문의 ${v}`}
+              >
+                <span className="text-[12px] leading-[1.4] font-bold break-keep text-[#555555] lg:text-[13px]">{k}</span>
+                {/* 번호 앞 작은 수화기(모바일은 칸이 좁아 아이콘 · 글자를 조금 작게 해 한 줄에 들어가게) */}
+                <span className="flex items-center gap-0.5 text-[12px] font-extrabold tracking-[-0.03em] whitespace-nowrap text-[#C2410C] lg:gap-1 lg:text-[16px] lg:tracking-[-0.02em]">
+                  {/* 통통한 수화기: 채운 모양에 같은 색 굵은 선(둥근 이음)을 덧입혀 끝을 동글동글하게 */}
+                  <svg className="h-[12px] w-[12px] flex-none lg:h-[17px] lg:w-[17px]" aria-hidden="true" viewBox="0 0 24 24" fill="#E6450F" stroke="#E6450F" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
+                    <path d="M7.4 10.6a13.6 13.6 0 0 0 6 6l1.9-1.9a1.4 1.4 0 0 1 1.4-.34c1 .33 2.1.5 3.2.5.5 0 .9.4.9.9v2.9c0 .5-.4.9-.9.9C11.4 19.6 4.4 12.6 4.4 4.1c0-.5.4-.9.9-.9h2.9c.5 0 .9.4.9.9 0 1.1.17 2.2.5 3.2a1.4 1.4 0 0 1-.34 1.4z" />
+                  </svg>
                   {v}
-                </a>
-              </dd>
-            </div>
+                </span>
+              </a>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
       {done ? (
         <div className="flex flex-col items-center gap-3.5 rounded-[24px] border border-[#EEEEEE] bg-white px-6 py-9 text-center" role="status">
