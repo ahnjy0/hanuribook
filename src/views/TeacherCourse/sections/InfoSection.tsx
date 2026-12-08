@@ -1,48 +1,18 @@
 import type { ReactNode } from "react";
 import TitleIcon, { type TitleIconKind } from "@/views/Program/sections/TitleIcon";
 
-/** 과정 안내 — 내용 안 \n 은 줄바꿈, note: 카드 아래 ※ 안내 */
-const GUIDE: { k: string; v: string; note?: string; icon: ReactNode }[] = [
-  {
-    k: "수강 형태",
-    v: "온라인 + 줌 화상 수업 혼합",
-    // 모니터 + 화상 카메라
-    icon: (
-      <>
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path d="M8 20h8M12 16v4" />
-        <path d="m10 8 4 2-4 2z" />
-      </>
-    ),
-  },
-  {
-    k: "교육비",
-    v: "없음",
-    // 지갑
-    icon: (
-      <>
-        <rect x="3" y="6" width="18" height="13" rx="2" />
-        <path d="M3 10h18M16 14.5h2" />
-      </>
-    ),
-  },
+/** 과정 안내 — 내용 안 \n 은 줄을 나눠 점(·) 목록으로, note: 아래 ※ 안내 */
+const GUIDE: { k: string; v: string; note?: string }[] = [
+  { k: "수강 형태", v: "온라인(필수) + 화상(선택)" },
+  { k: "교육비", v: "없음" },
   {
     k: "지원 자격",
-    // 자격증(배지)
-    icon: (
-      <>
-        <circle cx="12" cy="9" r="5" />
-        <path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7" />
-      </>
-    ),
     v: "한우리 독서지도사 · 논술지도사 양성과정 수료자 또는 자격시험 합격자\n관련 학과졸업(예정)및 동등학력 소지자 또는 그에 준하는 교사 경력자",
     note: "한우리 지도교사로 활동하다가 그만둔 지 2년 이상 경과하였을 시 입문과정을 재이수해야 합니다.",
   },
   {
     k: "교육 내용",
     v: "규정, 한우리 교재 프로그램 구성, 선배교사의 수업 노하우 등\n한우리 지도교사로 활동하기 위한 기본교육",
-    // 펼친 책
-    icon: <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />,
   },
 ];
 
@@ -93,35 +63,45 @@ function Note({ children }: { children: ReactNode }) {
 /**
  * 본문: 프로그램 소개 페이지와 같은 구성
  * - 섹션마다 왼쪽 정렬 타일 아이콘 제목 + 연한 살구색 카드(#FFF7F1 · 테두리 #FBE7DA)
- * - 과정 안내(항목 카드 2열) → 교육 일정 안내(표) → 입문과정 신청 버튼
+ * - 과정 안내(한 상자 줄 목록) → 진행 절차 → 교육 일정 안내(표) → 입문과정 신청 버튼
  */
 export default function InfoSection() {
   return (
     <>
-      {/* 과정 안내: 항목마다 카드(모바일 1열 · 데스크톱 2열) */}
+      {/* 과정 안내: 온라인 설명회 '설명회 안내'처럼 한 상자 안 줄 목록(항목명 | 내용, 아이콘 없음, 줄 사이 연한 구분선) */}
       {/* 첫 섹션: 바로 위 타이틀과 가깝게(위 여백 축소) */}
       <section className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-8 lg:gap-5 lg:pt-14" aria-labelledby="tc-guide">
         <Title id="tc-guide" icon="guide">
           과정 안내
         </Title>
-        <dl className="m-0 grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-          {GUIDE.map((g) => (
-            <div key={g.k} className="flex flex-col gap-2 rounded-[18px] border border-solid border-[#FBE7DA] bg-[#FFF7F1] p-5 lg:p-6">
-              {/* 항목명 앞 아이콘: 흰 동그라미 안 주황 선 아이콘 */}
-              <dt className="flex items-center gap-2.5 text-[16px] font-extrabold text-[#C2410C] lg:text-[18px]">
-                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white lg:h-10 lg:w-10" aria-hidden="true">
-                  <svg className="h-5 w-5 lg:h-[22px] lg:w-[22px]" viewBox="0 0 24 24" fill="none" stroke="#F26522" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                    {g.icon}
-                  </svg>
-                </span>
-                {g.k}
-              </dt>
-              <dd className="m-0 flex flex-col gap-2">
-                <span className="text-[14px] leading-[1.7] break-keep whitespace-pre-line text-[#333333] lg:text-[16px]">{g.v}</span>
-                {g.note && <span className="text-[13px] leading-[1.6] break-keep text-[#C2410C] lg:text-[14px]">※ {g.note}</span>}
-              </dd>
-            </div>
-          ))}
+        <dl className="m-0 flex flex-col rounded-[20px] border border-solid border-[#FBE7DA] bg-[#FFF7F1] px-5 py-1 lg:rounded-[24px] lg:px-8 lg:py-2">
+          {GUIDE.map((g, i) => {
+            const lines = g.v.split("\n");
+            return (
+              <div
+                key={g.k}
+                className={`flex flex-col gap-1.5 py-4 lg:flex-row lg:gap-6 lg:py-5 ${i > 0 ? "border-0 border-t border-solid border-[#F6DCCB]" : ""}`}
+              >
+                <dt className="flex-none text-[15px] leading-[1.6] font-extrabold text-[#C2410C] lg:w-[120px] lg:text-[17px]">{g.k}</dt>
+                <dd className="m-0 flex min-w-0 flex-col gap-1.5">
+                  {/* 여러 줄이면 점(·) 목록, 한 줄이면 그대로 */}
+                  {lines.length > 1 ? (
+                    <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                      {lines.map((l) => (
+                        <li key={l} className="flex gap-1.5 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[16px]">
+                          <span className="flex-none text-[#F26522]" aria-hidden="true">·</span>
+                          {l}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span className="text-[14px] leading-[1.6] font-semibold break-keep text-[#1F1F1F] lg:text-[16px]">{g.v}</span>
+                  )}
+                  {g.note && <span className="text-[13px] leading-[1.6] break-keep text-[#C2410C] lg:text-[14px]">※ {g.note}</span>}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
         <Note>
           문의 02)6276-2512, 4~5
