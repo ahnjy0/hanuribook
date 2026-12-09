@@ -79,22 +79,22 @@ export default function CourseExplorerSection({ tabs }: Props) {
                 style={{ background: c.tint }}
               >
                 <span
-                  // 분야 아이콘: 초등정규(색 채운 네모 + 흰 아이콘)와 구분되게 흰 동그라미 + 과정색 아이콘 + 과정색 테두리 링
-                  className="absolute top-4 right-4 flex h-14 w-14 items-center justify-center rounded-full bg-white [&_svg]:h-[28px] [&_svg]:w-[28px] lg:top-6 lg:right-6 lg:h-[72px] lg:w-[72px] lg:[&_svg]:h-9 lg:[&_svg]:w-9"
-                  style={{ boxShadow: `0 0 0 4px ${c.line}, 0 6px 14px rgba(0,0,0,0.08)` }}
+                  // 분야 아이콘: 흰 동그라미·그림자 없이 과정색 아이콘을 크게, 반투명(12%)으로 깔아 카드 배경 이미지처럼.
+                  // 오른쪽 위 모서리 밖으로 밀어 절반 정도만 보이게(나머지는 카드 밖으로 잘림), 글자(라벨·제목)는 relative로 아이콘 위에 올림
+                  className="pointer-events-none absolute -top-7 -right-10 flex items-center justify-center opacity-[0.12] [&_svg]:h-[104px] [&_svg]:w-[104px] lg:-top-10 lg:-right-14 lg:[&_svg]:h-[150px] lg:[&_svg]:w-[150px]"
                   aria-hidden="true"
                 >
                   <CourseIcon id={c.id} color={c.badge} />
                 </span>
                 {/* 학년 라벨: 초등정규와 같은 크기·여백(모바일 13px·데스크톱 16px) */}
                 <span
-                  className="inline-flex items-center self-start rounded-full bg-white px-3.5 py-1.5 text-[13px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
+                  className="relative inline-flex items-center self-start rounded-full bg-white px-3.5 py-1.5 text-[13px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
                   style={{ color: c.badge }}
                 >
                   {c.grade}
                 </span>
                 {/* 제목: 프로그램 구분 + 과정명 */}
-                <h2 className="m-0 flex flex-col text-[#1F1F1F]">
+                <h2 className="relative m-0 flex flex-col text-[#1F1F1F]">
                   <span className="text-[14px] font-bold lg:text-[17px]" style={{ color: c.badge }}>
                     {c.series}
                   </span>

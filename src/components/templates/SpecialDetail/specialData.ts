@@ -255,9 +255,21 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         kind: "bubbles",
         title: "우리 아이 첫 한글 공부,\n어떻게 시작할지 고민이시죠?",
         em: "첫 한글",
-        // 걱정하는 엄마 아이콘(1024×1024 투명 PNG, 인물이 가운데 작게 있어 동그란 틀 안에서 확대해 보여 줌)
+        // 다다어휘 고민 섹션과 같은 모션: 한 장에 엄마 두 명을 좌우로(4개 고민 → 2장), 사라졌다 나타나며 자동으로 넘어감
+        perSlide: 2,
+        fade: true,
+        // 말풍선: 기본 반투명 색(강조색 25% · 진한색 12%)을 흰 바탕 위에 섞은 것과 같은 불투명 색 —
+        // 반투명이면 꼬리(마름모)가 말풍선과 겹친 부분이 진해 보여 경계가 생기므로 불투명으로 통일
+        bubbleBg: ["#FFF1C6", "#FBECE9"],
+        // 슬라이드: 말풍선 + 그 아래 고민하는 엄마(질문 순서대로 mom_01 · 02 · 03 · 04)
+        figures: [
+          { src: "https://cdn.hanuribook.com/img/icon/mom_01.png", w: 1024, h: 1024 },
+          { src: "https://cdn.hanuribook.com/img/icon/mom_02.png", w: 1024, h: 1024 },
+          { src: "https://cdn.hanuribook.com/img/icon/mom_03.png", w: 1024, h: 1024 },
+          { src: "https://cdn.hanuribook.com/img/icon/mom_04.png", w: 1024, h: 1024 },
+        ],
         items: [
-          { text: "아이가 재미있게 접할 수 있었으면 좋겠어요!", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_01.png", w: 1024, h: 1024 } },
+          { text: "아이가 한글을 재미있게 접할 수 있었으면 좋겠어요!", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_01.png", w: 1024, h: 1024 } },
           { text: "책을 읽으면서 자연스럽게 익힐 수 있나요?", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_02.png", w: 1024, h: 1024 } },
           { text: "스스로 읽고 쓰는 단계까지 갔으면 좋겠어요!", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_03.png", w: 1024, h: 1024 } },
           { text: "선생님이 직접 밀착 지도하는 수업 없을까요?", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_04.png", w: 1024, h: 1024 } },

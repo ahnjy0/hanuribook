@@ -28,7 +28,7 @@ export default function AdvancedDetail({ program }: { program: AdvancedId }) {
         {/* 교재 구성 섹션: 히어로에 교재 구성을 보여 주는 과정(heroKit, 예: 과학탐탐)은 중복이라 생략 */}
         {!d.heroKit && <KitSection d={d} />}
         <ClassSection d={d} />
-        <EffectsSection d={d} />
+        <EffectsSection d={d} program={program} />
         <ProgramFaqSection items={d.faqs} labelColor={d.accent} labelBg={d.soft} accent={d.accent} flush />
         <ShareSection />
       </main>

@@ -1,12 +1,34 @@
 import SectionLabel from "@/components/common/SectionLabel";
-import type { AdvancedCourse } from "../advancedData";
+import { CourseIcon } from "@/views/Advanced/sections/CourseExplorerSection";
+import type { AdvancedCourse, AdvancedId } from "../advancedData";
 import DescLines from "./DescLines";
 
+/** 상세 과정 id → 초등심화 전체 카드의 분야 아이콘 id(과학=플라스크, 한국사=기와지붕, 지리=지도, 세계사=지구본) */
+const ICON_ID: Record<AdvancedId, string> = { science: "sci", history: "kh", geo: "geo", world: "wh" };
+
 /** 학습 효과: 연한 과정색 띠 + 알약 모양 효과 카드 */
-export default function EffectsSection({ d }: { d: AdvancedCourse }) {
+export default function EffectsSection({ d, program }: { d: AdvancedCourse; program: AdvancedId }) {
   return (
-    <section className="relative mt-13 px-0 py-10 lg:mt-24 lg:pt-16 lg:pb-20" style={{ background: d.soft }} aria-labelledby="s-eff">
-      <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4 px-5 lg:gap-7">
+    <section
+      className="relative mt-13 overflow-hidden px-0 py-10 lg:mt-24 lg:pt-16 lg:pb-20"
+      style={{ background: d.soft }}
+      aria-labelledby="s-eff"
+    >
+      {/* 배경 아이콘(모바일·태블릿): 초등심화 전체 카드 배경과 같은 분야 아이콘을 띠 오른쪽 아래 모서리에 크게, 흐리게(12%) 깔고 절반 정도만 보이게 */}
+      <span
+        className="pointer-events-none absolute -right-14 -bottom-14 opacity-[0.12] lg:hidden [&_svg]:h-[180px] [&_svg]:w-[180px]"
+        aria-hidden="true"
+      >
+        <CourseIcon id={ICON_ID[program]} color={d.accent} />
+      </span>
+      <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4 px-5 lg:gap-7">
+        {/* 배경 아이콘(데스크톱): 화면 끝이 아니라 본문 영역(1200px) 오른쪽 아래에. 아래쪽 일부는 띠 아래 경계에서 잘림 */}
+        <span
+          className="pointer-events-none absolute right-5 -bottom-[130px] hidden opacity-[0.12] lg:block [&_svg]:h-[240px] [&_svg]:w-[240px]"
+          aria-hidden="true"
+        >
+          <CourseIcon id={ICON_ID[program]} color={d.accent} />
+        </span>
         <div className="text-center">
           <SectionLabel color={d.accent} bg="#FFFFFF">
             학습 효과
@@ -20,7 +42,7 @@ export default function EffectsSection({ d }: { d: AdvancedCourse }) {
           </p>
         </div>
         {/* 효과 카드 3개: 알약 모양(양끝 둥근) 카드 + 왼쪽 동그라미 번호(01~03) + 오른쪽 설명. 한 줄에 하나씩 */}
-        <ol className="mx-auto my-0 flex w-full max-w-[900px] list-none flex-col gap-2.5 p-0 lg:gap-3.5">
+        <ol className="relative mx-auto my-0 flex w-full max-w-[900px] list-none flex-col gap-2.5 p-0 lg:gap-3.5">
           {d.effects.map((lines, i) => (
             <li key={lines[0]} className="flex items-center gap-3.5 rounded-full bg-white py-3 pr-6 pl-3 lg:gap-6 lg:py-3.5 lg:pr-10 lg:pl-3.5">
               <span
