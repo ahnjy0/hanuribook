@@ -53,8 +53,8 @@ const EXPLORE = { title: "독서 탐색", desc: ["다양한 방법으로 필독�
 
 export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
   science: {
-    accent: "#1F7A4C",
-    accent2: "#3C9D6B",
+    accent: "#105533", // 주요색: 기존 #1F7A4C → 두 단계 진하게
+    accent2: "#237A4E", // 밝은 강조색도 주요색에 맞춰 진하게(기존 #3C9D6B)
     soft: "#E6F4EA",
     strong: "#14532D",
     heroKit: true,
@@ -183,10 +183,12 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
   },
 
   geo: {
-    accent: "#2F5AA8",
-    accent2: "#4F7BC7",
-    soft: "#E8F1FB",
-    strong: "#1E3A70",
+    // 로고(세계 문화 · 지리) 색에 맞춤: 주요색 = 로고 '세계 문화'의 코랄을 진하게(흰 글자 대비 확보),
+    // 밝은 강조 = 로고 코랄, 연한 배경 = 코랄의 아주 연한 톤, 포인트(핵심 문구) = 로고 '지리'의 갈색
+    accent: "#C94A42",
+    accent2: "#EC7468",
+    soft: "#FDEEEA",
+    strong: "#6B3A1E",
     heroKit: true,
     featTitle: ["세계 주요 나라 지리, 정치, 경제,", "사회, 문화 이해"],
     features: [

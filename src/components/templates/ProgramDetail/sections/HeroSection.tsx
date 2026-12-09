@@ -71,11 +71,20 @@ export default function HeroSection({ p, kit }: Props) {
   return (
     <section
       // 초등심화 상세: 유아정규 히어로처럼 아래 좌우 모서리 둥글게
-      className={adv ? "overflow-hidden rounded-b-[32px]" : undefined}
+      className={adv ? "relative overflow-hidden rounded-b-[32px]" : undefined}
       style={{ background: p.tint }}
       aria-labelledby="d-h"
     >
-      <div className={`mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-9 pb-10 lg:pt-16 lg:pb-20" : "pt-5 pb-8"}`}>
+      {/* 배경 장식 이미지(과정별, 있을 때만, 예: 과학탐탐): 반복 없이 위쪽 가운데 한 장, 로고·제목 둘레에 장식이 오도록
+          - 모바일: 화면 너비의 88% / 데스크톱: 너비 860px */}
+      {p.heroBg && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-4 h-full bg-no-repeat select-none [background-position:center_top] [background-size:88%_auto] lg:top-6 lg:[background-size:860px_auto]"
+          style={{ backgroundImage: `url(${p.heroBg})` }}
+          aria-hidden="true"
+        />
+      )}
+      <div className={`relative mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-9 pb-10 lg:pt-16 lg:pb-20" : "pt-5 pb-8"}`}>
         {!adv && (
         <SmartLink
           className="inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] font-semibold text-[#333333] no-underline"
