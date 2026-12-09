@@ -19,7 +19,7 @@ const GROUPS: Record<GroupKey, { sub: string; back: string }> = {
 
 const PROGRAMS: {
   id: ProgramId; group: GroupKey; href: string; title: string; grade: string; focus: string;
-  tint: string; img: string; src?: string; label?: string; info?: [string, string][]; sloganSub?: string; slogan: string; tags: string; long: string; points: string[]; steps: string[];
+  tint: string; img: string; src?: string; logo?: { src: string; w: number; h: number }; label?: string; info?: [string, string][]; sloganSub?: string; slogan: string; tags: string; long: string; points: string[]; steps: string[];
 }[] = [
   { id: "vocab", group: "elementary", href: PATHS.DetailVocab, title: "어휘리더", grade: "초등 1·2학년", focus: "★ 어휘력·기초 문해력", tint: "#FFF4EC", img: "그림책을 읽으며 어휘 카드를 고르는 아이",
     slogan: "책 읽기의 즐거움과 교과 기초 어휘·표현력 다지기", tags: "#그림책  #교과기초어휘  #초등입학적응",
@@ -35,6 +35,8 @@ const PROGRAMS: {
     points: ["뉴스·광고 등 미디어를 비판적으로 읽어요", "근거를 들어 주장하는 찬반 토론에 익숙해져요", "중학교 서술형·수행평가를 미리 준비해요"], steps: ["비문학 독해", "미디어 읽기", "찬반 토론", "논술 쓰기"] },
   { id: "science", group: "advanced", href: PATHS.DetailScience, title: "과학탐탐", grade: "초등 3학년", focus: "", tint: "#E9F6EE", img: "실험 관찰 노트를 쓰는 아이", src: "https://cdn.hanuribook.com/img/hanuribook/advance_01.png",
     label: "과학 독서 프로그램",
+    // 히어로 타이틀 로고(글자 제목 대신)
+    logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_01.png", w: 540, h: 280 },
     info: [["대상", "초등 3학년"], ["학습 기간", "12개월"]],
     // 유아정규식 타이틀: 보조 문구(sloganSub) + 핵심 문구(slogan)
     sloganSub: "", slogan: "과학 기초 탐구 역량 기르기", tags: "",
@@ -42,18 +44,21 @@ const PROGRAMS: {
     points: ["교과서 핵심 과학 개념을 책으로 먼저 이해해요", "관찰·실험 과정을 논리적인 글로 표현해요", "과학 관련 시사 이슈를 토론해요"], steps: ["개념 도서 읽기", "탐구 활동", "실험 관찰 기록", "탐구 보고서 쓰기"] },
   { id: "history", group: "advanced", href: PATHS.DetailHistory, title: "똑똑 한국사", grade: "초등 4학년", focus: "", tint: "#FFF3E3", img: "역사책과 유물 사진 카드",
     label: "한우리 통합사회 1",
+    logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_02.png", w: 419, h: 301 },
     info: [["대상", "초등 4학년"], ["학습 기간", "12개월 (인물편 9개월, 통사편 3개월)"]],
     sloganSub: "", slogan: "올바른 역사관 확립하기", tags: "",
     long: "",
     points: ["5·6학년 사회 역사 단원을 미리 이해해요", "인물과 사건을 시대 흐름으로 연결해요", "역사 인물 가상 인터뷰로 생각을 넓혀요"], steps: ["시대 개관 읽기", "인물 탐구", "사건 토론", "역사 논술 쓰기"] },
   { id: "geo", group: "advanced", href: PATHS.DetailGeo, title: "세계 문화 · 지리", grade: "초등 5학년", focus: "", tint: "#EAF3FC", img: "세계 지도와 여러 나라 문화 카드",
     label: "한우리 통합사회 2",
+    logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_03.png", w: 852, h: 429 },
     info: [["대상", "초등 5학년"], ["학습 기간", "12개월"]],
     sloganSub: "", slogan: "올바른 세계 시민 의식 기르기", tags: "",
     long: "",
     points: ["대륙·나라별 자연환경과 생활을 이해해요", "지도 읽기와 문화 비교 활동을 해요", "세계시민의 관점으로 토론해요"], steps: ["대륙 탐험 읽기", "지도 활동", "문화 비교", "여행기·소개문 쓰기"] },
   { id: "world", group: "advanced", href: PATHS.DetailWorld, title: "세계사", grade: "초등 6학년", focus: "", tint: "#F2EEFA", img: "세계사 연표와 고대 문명 그림",
     label: "한우리 통합사회 3",
+    logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_04.png", w: 881, h: 385 },
     info: [["대상", "초등 6학년"], ["학습 기간", "12개월 (주제편 9개월, 통사편 3개월)"]],
     sloganSub: "", slogan: "올바른 세계관 확립하기", tags: "",
     long: "",

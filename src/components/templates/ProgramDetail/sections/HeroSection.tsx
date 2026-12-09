@@ -131,8 +131,20 @@ export default function HeroSection({ p, kit }: Props) {
               {center ? (
                 // 유아정규 히어로와 같은 타이틀 스타일: 큰 제목(36/56px) → 보조 문구(작고 중간 굵기) + 핵심 문구(크고 굵게)
                 <>
-                  <h1 className="mx-0 mt-1 mb-1 animate-pop-in text-[36px] leading-[1.2] font-extrabold tracking-[-0.03em] motion-reduce:animate-none lg:mt-2 lg:mb-2 lg:text-[56px]" id="d-h">
-                    {p.title}
+                  <h1 className={`mx-0 mt-1 mb-1 animate-pop-in ${p.logo ? "mix-blend-multiply" : ""} text-[36px] leading-[1.2] font-extrabold tracking-[-0.03em] motion-reduce:animate-none lg:mt-2 lg:mb-2 lg:text-[56px]`} id="d-h">
+                    {/* 로고 이미지가 있으면 글자 제목 대신 로고(초등심화 4과정). 높이 고정(모바일 64px · 데스크톱 96px), 너비는 비율대로.
+                        흰 바탕이 있는 로고(과학탐탐)도 배경색에 묻히도록 제목(h1)에 multiply 합성 — 모션(transform)이 h1에 있어 img가 아닌 h1에 줌 */}
+                    {p.logo ? (
+                      <img
+                        className="mx-auto block h-16 w-auto lg:h-24"
+                        src={p.logo.src}
+                        width={p.logo.w}
+                        height={p.logo.h}
+                        alt={p.title}
+                      />
+                    ) : (
+                      p.title
+                    )}
                   </h1>
                   <p className="m-0 flex flex-col items-center gap-0.5 break-keep lg:gap-1">
                     {p.sloganSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.sloganSub}</span>}
