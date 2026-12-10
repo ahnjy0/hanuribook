@@ -94,7 +94,7 @@ export default function CourseExplorerSection({ tabs }: Props) {
                   {c.grade}
                 </span>
                 {/* 제목: 프로그램 구분 + 과정명 */}
-                <h2 className="relative m-0 flex flex-col text-[#1F1F1F]">
+                <h2 className="relative m-0 flex flex-col font-pretendard tracking-[-0.02em] text-[#1F1F1F]">
                   <span className="text-[15px] font-bold lg:text-[17px]" style={{ color: c.badge }}>
                     {c.series}
                   </span>

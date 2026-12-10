@@ -41,7 +41,7 @@ export default function CourseListSection({ items }: Props) {
                   </span>
                 </div>
                 {/* 데스크톱 3열이라 카드 폭이 좁아 제목은 26px(초등심화 2열 카드는 32px) */}
-                <h2 className="m-0 text-[23px] leading-[1.25] font-extrabold tracking-[-0.01em] break-keep text-[#1F1F1F] lg:text-[26px]">
+                <h2 className="m-0 font-pretendard text-[23px] leading-[1.25] font-extrabold tracking-[-0.03em] break-keep text-[#1F1F1F] lg:text-[26px]">
                   {c.title}
                 </h2>
               </div>
