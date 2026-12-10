@@ -26,9 +26,9 @@ const BOOKS: Book[] = [
         풍부한 상상력 기르기
       </>
     ),
-    src: "https://cdn.hanuribook.com/img/hanuribook/level1_01.png",
-    w: 274,
-    h: 371,
+    src: "https://cdn.hanuribook.com/img/cover/level1_01.jpg",
+    w: 400,
+    h: 533,
   },
   {
     title: "꿈꾸는 새싹 2",
@@ -42,9 +42,9 @@ const BOOKS: Book[] = [
         생각하기의 기본 다지기
       </>
     ),
-    src: "https://cdn.hanuribook.com/img/hanuribook/level1_02.png",
-    w: 262,
-    h: 346,
+    src: "https://cdn.hanuribook.com/img/cover/level1_02.jpg",
+    w: 400,
+    h: 533,
   },
 ];
 
@@ -55,11 +55,10 @@ export default function HeroSection() {
       aria-labelledby="k-hero"
     >
       {/* 배경 장식 이미지(투명 PNG 색종이·별 무늬): 분홍 그라데이션 위에 반복 없이 한 장, 투명도 40%
-          - 모바일·태블릿: 화면 너비의 150%로 위쪽 가운데에 둠(세로로 긴 섹션에 cover를 쓰면 이미지가 너무 커져
-            가운데 빈 부분만 보이므로, 너비 기준으로 맞춰 별·색종이가 보이게 함)
-          - 데스크톱: 섹션 전체를 덮도록 가운데 맞춤(cover) */}
+          - 모바일·태블릿: 화면 너비의 95%로 위쪽 가운데에 둠(너비 기준으로 맞춰 별·색종이가 보이게 함)
+          - 데스크톱: 너비 900px로 위쪽 가운데(예전 cover보다 작게 — 무늬 크기 축소) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[url(https://cdn.hanuribook.com/img/hanuribook/kinder_hero.png)] bg-top bg-no-repeat [background-size:150%_auto] opacity-40 select-none lg:bg-cover lg:bg-center"
+        className="pointer-events-none absolute inset-0 bg-[url(https://cdn.hanuribook.com/img/hanuribook/kinder_hero.png)] bg-top bg-no-repeat [background-size:95%_auto] opacity-40 select-none lg:[background-size:900px_auto]"
         aria-hidden="true"
       />
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
