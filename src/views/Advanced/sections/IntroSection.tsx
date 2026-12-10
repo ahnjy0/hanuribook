@@ -5,7 +5,10 @@ export default function IntroSection() {
       aria-labelledby="a-h"
     >
       <h1 className="m-0 text-[24px] leading-[1.35] font-extrabold lg:text-[30px]" id="a-h">
-        맞춤형 통합 사회 학습에
+        {/* 핵심어 포인트 칼라: 단기특강 전체 타이틀과 같은 스타일 */}
+        {"맞춤형 "}
+        <span className="text-[#D94E0F]">통합 사회 학습</span>
+        에
         <br />
         체계적 독서토론논술까지!
       </h1>
