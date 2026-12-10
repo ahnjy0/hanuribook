@@ -703,7 +703,7 @@ export default function BlockSection({
               <span className="text-[15px] font-extrabold lg:text-[22px]">{b.tag}</span>
               {b.tagSub && <span className="text-[15px] font-semibold opacity-90 lg:text-[15px]">{b.tagSub}</span>}
             </span>
-            <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-0.04em] break-keep lg:text-[52px]" style={{ color: ink }} id={id}>
+            <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-0.02em] break-keep lg:text-[52px]" style={{ color: ink }} id={id}>
               {b.logo ? (
                 <img
                   className={`block w-auto max-w-full ${b.logoCls ?? "h-20 lg:h-28"}`}

@@ -75,7 +75,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
         {p.eyebrow && <p className="m-0 text-[15px] leading-[1.5] font-bold break-keep text-[#333333] lg:text-[19px]">{p.eyebrow}</p>}
         {/* 제목: 로고 이미지가 있으면 로고(대체 글 = 과정명), 없으면 글자. 모션: 통통 튀듯 나타남(pop-in) */}
         <h1
-          className="m-0 animate-pop-in text-[36px] leading-[1.15] font-extrabold tracking-[-0.04em] break-keep motion-reduce:animate-none lg:text-[60px]"
+          className="m-0 animate-pop-in text-[36px] leading-[1.15] font-extrabold tracking-[-0.02em] break-keep motion-reduce:animate-none lg:text-[60px]"
           style={{ color: t.dark }}
           id="sp-h"
         >

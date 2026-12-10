@@ -90,7 +90,7 @@ export default function IsmsBadge() {
             </svg>
           </button>
 
-          <h2 id="isms-title" className="m-0 pr-10 text-[19px] leading-[1.4] font-extrabold tracking-[-0.03em] break-keep">
+          <h2 id="isms-title" className="m-0 pr-10 text-[19px] leading-[1.4] font-extrabold tracking-[-0.01em] break-keep">
             한우리열린교육 정보보호 관리체계 인증 획득
           </h2>
 

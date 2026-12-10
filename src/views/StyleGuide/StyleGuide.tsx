@@ -10,7 +10,7 @@ export default function StyleGuide() {
       <header className="flex items-end justify-between border-b-2 border-b-[#1F1F1F] pb-6">
         <div>
           <p className="m-0 text-[14px] font-bold text-[#C2410C]">HANURI DESIGN SYSTEM v1.0</p>
-          <h1 className="mx-0 mt-1.5 mb-0 text-[44px] font-extrabold tracking-[-0.04em]">
+          <h1 className="mx-0 mt-1.5 mb-0 text-[44px] font-extrabold tracking-[-0.02em]">
             한우리독서토론논술 스타일가이드
           </h1>
         </div>

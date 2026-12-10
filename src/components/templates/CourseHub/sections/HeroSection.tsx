@@ -10,7 +10,7 @@ export default function HeroSection({ g }: Props) {
           {g.eyebrow}
         </span>
         <h1
-          className="m-0 text-[26px] leading-[1.35] font-extrabold tracking-[-0.04em] whitespace-pre-line lg:text-[38px]"
+          className="m-0 text-[26px] leading-[1.35] font-extrabold tracking-[-0.02em] whitespace-pre-line lg:text-[38px]"
           id="hub-h"
         >
           {g.title}

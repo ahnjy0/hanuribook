@@ -160,7 +160,7 @@ export default function HeroSection({ p, kit }: Props) {
                 </>
               ) : (
                 <>
-                  <h1 className="m-0 animate-pop-in text-[32px] font-extrabold tracking-[-0.04em] motion-reduce:animate-none lg:text-[42px]" id="d-h">
+                  <h1 className="m-0 animate-pop-in text-[32px] font-extrabold tracking-[-0.02em] motion-reduce:animate-none lg:text-[42px]" id="d-h">
                     {p.title}
                   </h1>
                   <p className="m-0 text-[18px] leading-[1.45] font-bold text-[#D94E0F]">{p.slogan}</p>

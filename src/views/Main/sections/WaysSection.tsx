@@ -18,7 +18,7 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="reveal m-0 flex items-center gap-2.5 text-[21px] font-extrabold tracking-[-0.01em] text-[#D94E0F] before:h-1 before:w-6 before:flex-none before:rounded-[2px] before:bg-[#F26522] before:content-[''] lg:gap-3 lg:text-[28px] lg:before:w-8"
+              className="reveal m-0 flex items-center gap-2.5 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] before:h-1 before:w-6 before:flex-none before:rounded-[2px] before:bg-[#F26522] before:content-[''] lg:gap-3 lg:text-[28px] lg:before:w-8"
               id="w-read"
             >
               한우리의 읽기
@@ -64,7 +64,7 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="reveal m-0 flex items-center gap-2.5 text-[21px] font-extrabold tracking-[-0.01em] text-[#D94E0F] before:h-1 before:w-6 before:flex-none before:rounded-[2px] before:bg-[#F26522] before:content-[''] lg:gap-3 lg:text-[28px] lg:before:w-8"
+              className="reveal m-0 flex items-center gap-2.5 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] before:h-1 before:w-6 before:flex-none before:rounded-[2px] before:bg-[#F26522] before:content-[''] lg:gap-3 lg:text-[28px] lg:before:w-8"
               id="w-write"
             >
               한우리의 쓰기
@@ -109,7 +109,7 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="reveal m-0 flex items-center gap-2.5 text-[21px] font-extrabold tracking-[-0.01em] text-[#D94E0F] before:h-1 before:w-6 before:flex-none before:rounded-[2px] before:bg-[#F26522] before:content-[''] lg:gap-3 lg:text-[28px] lg:before:w-8"
+              className="reveal m-0 flex items-center gap-2.5 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] before:h-1 before:w-6 before:flex-none before:rounded-[2px] before:bg-[#F26522] before:content-[''] lg:gap-3 lg:text-[28px] lg:before:w-8"
               id="w-speak"
             >
               한우리의 말하기

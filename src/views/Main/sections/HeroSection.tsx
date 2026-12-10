@@ -22,12 +22,13 @@ export default function HeroSection() {
       <div className="mx-auto my-0 box-border grid max-w-[1200px] grid-cols-1 items-center gap-7 px-5 pt-10 pb-[calc(53vw_-_12px)] md:pb-44 lg:min-h-[500px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:py-14">
         <div className="flex flex-col gap-4.5">
           <h1
-            className="m-0 text-[28px] leading-[1.3] font-extrabold tracking-[-0.04em] lg:text-[44px]"
+            className="m-0 text-[28px] leading-[1.3] font-extrabold tracking-[-0.02em] lg:text-[44px]"
             id="hero-title"
           >
+            {/* \ubc14\ub00c\ub294 \ub2e8\uc5b4(\uc77d\uae30\u00b7\ub9d0\ud558\uae30\u00b7\uc4f0\uae30)\ub9cc Pretendard, \uc544\ub798 \ubb38\uad6c\ub294 \uc0ac\uc774\ud2b8 \uc81c\ubaa9 \uc11c\uccb4(\ud559\uad50\uc548\uc2ec \uc54c\ub9bc\uc7a5) */}
             <RotatingWords
               words={["\uc77d\uae30", "\ub9d0\ud558\uae30", "\uc4f0\uae30"]}
-              className="text-[38px] leading-[1.2] text-[#FFE6A8] lg:text-[60px]"
+              className="font-pretendard text-[38px] leading-[1.2] tracking-[-0.04em] text-[#FFE6A8] lg:text-[60px]"
             />
             <br />
             능력은

@@ -74,7 +74,7 @@ export default function TitleSection({
               동작 줄이기 설정 시 없음 */}
           {/* 제목: 크게(28 → 44px) · 촘촘한 줄 간격 · 흰 글자 + 밝은 주황 강조(span), 사진 위에서도 또렷하게 옅은 그림자 */}
           <h1
-            className="m-0 animate-card-rise text-[28px] leading-[1.3] font-extrabold tracking-[-0.03em] break-keep text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] md:text-[34px] lg:text-[44px] lg:leading-[1.25] motion-reduce:animate-none [&_span]:text-[#FFB27A]"
+            className="m-0 animate-card-rise text-[28px] leading-[1.3] font-extrabold tracking-[-0.01em] break-keep text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] md:text-[34px] lg:text-[44px] lg:leading-[1.25] motion-reduce:animate-none [&_span]:text-[#FFB27A]"
             id={id}
           >
             {title}

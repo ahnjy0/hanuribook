@@ -21,11 +21,13 @@
   font-display: swap;
 }
 
-/* 사이트 전체 타이틀(h1·h2) 서체: 학교안심 알림장 */
+/* 사이트 전체 타이틀(h1·h2) 서체: 학교안심 알림장
+   자간: 페이지 기본(-0.02em)보다 한 단계 넓게 0. 제목에 따로 tracking-[…] 을 준 곳은 그 값이 우선 */
 @layer base {
   h1,
   h2 {
     font-family: var(--font-allimjang);
+    letter-spacing: 0;
   }
 }
 
