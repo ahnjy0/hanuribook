@@ -41,8 +41,6 @@ type Props = {
   last?: boolean;
   /** 바로 위 섹션도 배경색 띠일 때 위 여백 없이 붙임 */
   flush?: boolean;
-  /** 큰 제목을 기본 서체(Pretendard)로 — 프로그램 페이지가 아닌 곳(교사 모집 등)에서 사용 */
-  plainTitle?: boolean;
 };
 
 /**
@@ -56,7 +54,6 @@ export default function ProgramFaqSection({
   accent = "#C2410C",
   last = false,
   flush = false,
-  plainTitle = false,
 }: Props) {
   return (
     // 옅은 회색 배경을 화면 너비 전체로 깔고, 안쪽 내용만 본문 너비(1200px)로 맞춤
@@ -69,7 +66,7 @@ export default function ProgramFaqSection({
         <SectionLabel color={labelColor} bg={labelBg}>
           FAQ
         </SectionLabel>
-        <h2 className={`mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px] ${plainTitle ? "" : "font-allimjang"}`} id="prog-faq">
+        <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="prog-faq">
           자주 묻는 질문
         </h2>
       </div>

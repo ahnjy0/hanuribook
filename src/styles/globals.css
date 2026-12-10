@@ -21,6 +21,14 @@
   font-display: swap;
 }
 
+/* 사이트 전체 타이틀(h1·h2) 서체: 학교안심 알림장 */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-allimjang);
+  }
+}
+
 @theme {
   --font-pretendard: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
   /* 프로그램 페이지 섹션 큰 제목(주요 특징·교재 구성·수업 내용·학습 효과·FAQ 등): 학교안심 알림장 */
