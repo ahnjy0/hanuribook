@@ -18,7 +18,7 @@ export default function Elementary() {
         {/* 카드 오른쪽 위: '생각하는 나무' 로고 이미지(239×167) */}
         <ProgramsSection
           progs={progs}
-          iconImg={{ src: "https://cdn.hanuribook.com/img/hanuribook/ele_logo2.png", width: 239, height: 167 }}
+          iconImg={{ src: "https://cdn.hanuribook.com/img/logo/ele_thinktree.png", width: 239, height: 167 }}
         />
         <FeaturesSection />
       </main>

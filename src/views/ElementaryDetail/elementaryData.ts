@@ -156,8 +156,8 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     sloganSub: "듣기 · 말하기 · 읽기 · 쓰기의 기초는 어휘력",
     slogan: "풍부한 어휘력 기르기",
     books: [
-      { title: "어휘리더 1", grade: "초등 1학년", goal: "다양한 어휘력 기르기", src: "https://cdn.hanuribook.com/img/hanuribook/level2_01.png", w: 259, h: 340 },
-      { title: "어휘리더 2", grade: "초등 2학년", goal: "발표력 키우기", src: "https://cdn.hanuribook.com/img/hanuribook/level2_02.png", w: 257, h: 342 },
+      { title: "어휘리더 1", grade: "초등 1학년", goal: "다양한 어휘력 기르기", src: "https://cdn.hanuribook.com/img/cover/level2_01.jpg", w: 400, h: 533 },
+      { title: "어휘리더 2", grade: "초등 2학년", goal: "발표력 키우기", src: "https://cdn.hanuribook.com/img/cover/level2_02.jpg", w: 400, h: 533 },
     ],
     goalTitle: "교과 학습 대비 필수 어휘 익히기",
     goals: [
@@ -166,7 +166,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
       "교과 관련 도서를 읽고 배경지식 확장하기",
       "통합 주제를 탐색하고 자기 생각 발표하기",
     ],
-    kitImg: { src: "https://cdn.hanuribook.com/img/program/level2_set_3.png", w: 900, h: 354 },
+    kitImg: { src: "https://cdn.hanuribook.com/img/cover/level2_set.png", w: 900, h: 354 },
     kit: KIT,
     classTitle: "읽기와 쓰기, 경험과 이해",
     classDesc: CLASS_DESC,
