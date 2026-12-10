@@ -6,7 +6,7 @@ export default function FeaturesSection() {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-12 pb-12 lg:gap-5 lg:pt-24 lg:pb-24"
       aria-labelledby="e-feat"
     >
-      <h2 className="m-0 flex items-center gap-2 text-[20px] font-extrabold lg:text-[30px]" id="e-feat">
+      <h2 className="m-0 flex items-center gap-2 font-pretendard text-[20px] font-extrabold tracking-[-0.02em] lg:text-[30px]" id="e-feat">
         <span className="h-2 w-2 rounded-[50%] bg-[#F26522]" aria-hidden="true" />
         프로그램의 특징
       </h2>
