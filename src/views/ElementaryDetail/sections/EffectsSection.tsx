@@ -9,7 +9,7 @@ export default function EffectsSection({ d }: { d: ElementaryCourse }) {
           <SectionLabel color={d.accent} bg="#FFFFFF">
             학습 효과
           </SectionLabel>
-          <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-eff">
+          <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-eff">
             {typeof d.effTitle === "string" ? (
               d.effTitle
             ) : (

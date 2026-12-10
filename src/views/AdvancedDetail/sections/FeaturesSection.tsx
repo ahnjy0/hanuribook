@@ -78,7 +78,7 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
           프로그램 특징
         </SectionLabel>
         {d.featTitle ? (
-          <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-feat">
+          <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-feat">
             {/* 모바일·태블릿: 두 줄 / 데스크톱: 한 줄 */}
             {d.featTitle[0]}
             {d.featTitle[1] && (

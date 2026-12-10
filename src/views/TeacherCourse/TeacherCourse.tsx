@@ -13,7 +13,7 @@ export default function TeacherCourse() {
       <main className="flex-[1_0_auto]">
         <HeroSection />
         <InfoSection />
-        <ProgramFaqSection items={TEACHER_FAQS} last />
+        <ProgramFaqSection items={TEACHER_FAQS} last plainTitle />
       </main>
       <Footer />
     </div>

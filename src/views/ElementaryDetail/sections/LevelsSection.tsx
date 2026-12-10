@@ -13,7 +13,7 @@ export default function LevelsSection({ d }: { d: ElementaryCourse }) {
         <SectionLabel color={d.accent} bg={d.soft}>
           주요 특징
         </SectionLabel>
-        <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-levels">
+        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-levels">
           {typeof d.goalTitle === "string" ? (
             d.goalTitle
           ) : (

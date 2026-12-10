@@ -11,7 +11,7 @@ export default function KitSection({ d }: { d: ElementaryCourse }) {
         <SectionLabel color={d.accent} bg={d.soft}>
           교재 구성
         </SectionLabel>
-        <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="v-kit">
+        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="v-kit">
           매월 바뀌는 필독서와 교재
         </h2>
         <p className="m-0 text-[15px] leading-[1.6] text-[#333333] lg:text-[18px]">

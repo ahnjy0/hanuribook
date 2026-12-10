@@ -40,7 +40,7 @@ export default function LevelsSection() {
     >
       <div className="text-center">
         <SectionLabel>주요 특징</SectionLabel>
-        <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-levels">
+        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-levels">
           누리과정·초등교과 연계 학습
         </h2>
       </div>

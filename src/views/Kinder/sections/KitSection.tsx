@@ -9,7 +9,7 @@ export default function KitSection() {
       <div className="text-center">
         <SectionLabel>교재 구성</SectionLabel>
         <h2
-          className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]"
+          className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]"
           id="k-kit"
         >
           매월 바뀌는 필독서와 교재

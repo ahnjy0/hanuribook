@@ -11,7 +11,7 @@ export default function ClassSection({ d }: { d: ElementaryCourse }) {
         <SectionLabel color={d.accent} bg={d.soft}>
           수업 내용
         </SectionLabel>
-        <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-class">
+        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-class">
           {d.classTitle}
         </h2>
         <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">

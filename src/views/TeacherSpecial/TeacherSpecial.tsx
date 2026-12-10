@@ -21,7 +21,7 @@ export default function TeacherSpecial() {
         <StepsSection />
         <PromiseSection />
         <ApplySection />
-        <ProgramFaqSection items={TEACHER_FAQS} last />
+        <ProgramFaqSection items={TEACHER_FAQS} last plainTitle />
       </main>
       <Footer />
     </div>

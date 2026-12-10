@@ -499,7 +499,7 @@ export default function BlockSection({
           </SectionLabel>
           {b.eyebrow && <p className="m-0 -mb-2 text-[15px] font-bold break-keep text-white/90 lg:-mb-3 lg:text-[19px]">{b.eyebrow}</p>}
           {b.title ? (
-            <h2 className="m-0 text-[26px] font-extrabold break-keep text-white lg:text-[38px]" id={id}>
+            <h2 className="font-allimjang m-0 text-[26px] font-extrabold break-keep text-white lg:text-[38px]" id={id}>
               {lines(b.title)}
             </h2>
           ) : (
@@ -857,7 +857,7 @@ export default function BlockSection({
         </SectionLabel>
         {/* 라벨 아래 큰 제목(있을 때): 줄마다 나눔, 첫 줄은 강조 글자색 */}
         {b.heading && (
-          <h2 className="m-0 text-center text-[22px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[32px]">
+          <h2 className="font-allimjang m-0 text-center text-[22px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[32px]">
             {b.heading.split("\n").map((l, li) => (
               <span key={li} className="block" style={li === 0 && b.heading!.includes("\n") ? { color: ink } : undefined}>
                 {l}
@@ -1003,7 +1003,7 @@ export default function BlockSection({
           style={nested ? undefined : { background: t.soft }}
         >
           {b.title && (
-            <h2 className="m-0 text-center text-[18px] font-extrabold break-keep lg:text-[24px]" id={id}>
+            <h2 className="font-allimjang m-0 text-center text-[18px] font-extrabold break-keep lg:text-[24px]" id={id}>
               {at < 0 || !b.em ? (
                 b.title
               ) : (
@@ -1092,7 +1092,7 @@ export default function BlockSection({
           </SectionLabel>
           {/* 라벨 아래 큰 제목(points.heading): 첫 줄은 작은 검은 글자, 마지막 줄은 크고 강조 글자색 */}
           {b.kind === "points" && b.heading && (
-            <h2 className="m-0 mt-1 flex flex-col items-center font-extrabold break-keep">
+            <h2 className="font-allimjang m-0 mt-1 flex flex-col items-center font-extrabold break-keep">
               {b.heading.split("\n").map((l, li, arr) =>
                 li === arr.length - 1 && arr.length > 1 ? (
                   <span key={li} className="text-[24px] leading-[1.35] lg:text-[36px]" style={{ color: ink }}>

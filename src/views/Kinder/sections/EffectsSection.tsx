@@ -17,7 +17,7 @@ export default function EffectsSection() {
       <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4 px-5 lg:gap-7">
         <div className="text-center">
           <SectionLabel bg="#FFFFFF">학습 효과</SectionLabel>
-          <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-eff">
+          <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-eff">
             독서 습관, 초등 학업 준비
           </h2>
           <p className="m-0 text-[15px] leading-[1.6] text-[#333333] lg:text-[18px]">

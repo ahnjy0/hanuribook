@@ -33,7 +33,7 @@ export default function EffectsSection({ d, program }: { d: AdvancedCourse; prog
           <SectionLabel color={d.accent} bg="#FFFFFF">
             학습 효과
           </SectionLabel>
-          <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-eff">
+          <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-eff">
             {d.effTitle}
           </h2>
           <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">

@@ -18,7 +18,7 @@ export default function ClassSection() {
       <div className="relative pt-16 text-center lg:py-6">
         <CharacterDeco n={2} side="left" />
         <SectionLabel>수업 내용</SectionLabel>
-        <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-class">
+        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-class">
           듣기와 표현, 놀이와 상상
         </h2>
         <p className="m-0 text-[15px] leading-[1.6] text-[#333333] lg:text-[18px]">

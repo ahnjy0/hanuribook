@@ -57,7 +57,7 @@ export default function FeaturesSection() {
           <SectionLabel color="#C2410C" bg="#FFFFFF">
             프로그램 특징
           </SectionLabel>
-          <h1 className="mx-0 mt-1.5 mb-0 text-[24px] font-extrabold lg:text-[30px]" id="feat">
+          <h1 className="font-allimjang mx-0 mt-1.5 mb-0 text-[24px] font-extrabold lg:text-[30px]" id="feat">
             읽기·독서·토론·논술로
             <br />
             문해력을 탄탄하게!
