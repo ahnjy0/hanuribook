@@ -34,7 +34,7 @@ export default function HeroSection({ p, kit }: Props) {
                 <li key={it.name} className="inline">
                   {j > 0 && " "}
                   {it.name}
-                  {it.sub && <span className="ml-1 text-[12px] font-normal text-[#6B6B6B] lg:text-[13px]">({it.sub})</span>}
+                  {it.sub && <span className="ml-1 text-[15px] font-normal text-[#6B6B6B] lg:text-[15px]">({it.sub})</span>}
                   {j < kit.items.length - 1 && ","}
                 </li>
               ))}
@@ -57,13 +57,13 @@ export default function HeroSection({ p, kit }: Props) {
           <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
             {/* 항목명(대상 · 학습 기간 · 교재 구성): 알약 라벨 — 강조색 글자 + 강조색 10% 바탕(과정 라벨과 같은 톤), 굵게, 고정 너비 가운데 */}
             <dt
-              className="box-border inline-flex w-[78px] flex-none items-center justify-center rounded-full py-1 text-[13px] leading-[1.5] font-bold lg:w-[88px] lg:text-[14px]"
+              className="box-border inline-flex w-[78px] flex-none items-center justify-center rounded-full py-1 text-[15px] leading-[1.5] font-bold lg:w-[88px] lg:text-[15px]"
               style={{ color: kit?.accent ?? "#6B6B6B", background: `${kit?.accent ?? "#6B6B6B"}1A` }}
             >
               {k}
             </dt>
             {/* 내용(초등 3학년 · 12개월 · 교재 구성): 강조 없이 보통 굵기 — 세 줄 모두 같은 글자 모양 */}
-            <dd className="m-0 min-w-0 text-[14px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{v}</dd>
+            <dd className="m-0 min-w-0 text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{v}</dd>
           </div>
         ))}
       </dl>
@@ -71,23 +71,14 @@ export default function HeroSection({ p, kit }: Props) {
   return (
     <section
       // 초등심화 상세: 유아정규 히어로처럼 아래 좌우 모서리 둥글게
-      className={adv ? "relative overflow-hidden rounded-b-[32px]" : undefined}
+      className={adv ? "overflow-hidden rounded-b-[32px]" : undefined}
       style={{ background: p.tint }}
       aria-labelledby="d-h"
     >
-      {/* 배경 장식 이미지(과정별, 있을 때만, 예: 과학탐탐): 반복 없이 위쪽 가운데 한 장, 로고·제목 둘레에 장식이 오도록
-          - 모바일: 화면 너비의 88% / 데스크톱: 너비 860px */}
-      {p.heroBg && (
-        <div
-          className="pointer-events-none absolute inset-x-0 top-4 h-full bg-no-repeat select-none [background-position:center_top] [background-size:88%_auto] lg:top-6 lg:[background-size:860px_auto]"
-          style={{ backgroundImage: `url(${p.heroBg})` }}
-          aria-hidden="true"
-        />
-      )}
-      <div className={`relative mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-9 pb-10 lg:pt-16 lg:pb-20" : "pt-5 pb-8"}`}>
+      <div className={`mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-9 pb-10 lg:pt-16 lg:pb-20" : "pt-5 pb-8"}`}>
         {!adv && (
         <SmartLink
-          className="inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] font-semibold text-[#333333] no-underline"
+          className="inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-semibold text-[#333333] no-underline"
           href={p.back}
         >
           <svg
@@ -116,13 +107,13 @@ export default function HeroSection({ p, kit }: Props) {
                   {p.grade}
                 </SectionLabel>
               ) : (
-                <span className="rounded-[6px] bg-white px-2.5 py-1 text-[13px] font-bold text-[#C2410C]">
+                <span className="rounded-[6px] bg-white px-2.5 py-1 text-[15px] font-bold text-[#C2410C]">
                   {p.grade}
                 </span>
               )}
               {/* 분야 문구(focus): 비어 있으면 표시하지 않음(예: 과학탐탐) */}
               {p.focus && (
-                <span className={`text-[13px] font-semibold text-[#333333] ${adv ? "lg:mb-2.5" : ""}`}>{p.focus}</span>
+                <span className={`text-[15px] font-semibold text-[#333333] ${adv ? "lg:mb-2.5" : ""}`}>{p.focus}</span>
               )}
             </div>
             )}
@@ -183,7 +174,7 @@ export default function HeroSection({ p, kit }: Props) {
                 {p.long && <p className="m-0 text-[15px] leading-[1.7] text-[#222222]">{p.long}</p>}
                 {/* 태그: "  "(공백 두 칸)으로 나눠 각각 따로 표시 — 띄어쓰기가 있는 태그(예: #탐구 역량)도 구분되게. 비어 있으면 표시 안 함 */}
                 {p.tags && (
-                <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[13px] font-semibold text-[#333333]">
+                <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[15px] font-semibold text-[#333333]">
                   {p.tags.split(/\s{2,}/).map((t) => (
                     <li key={t}>{t}</li>
                   ))}
@@ -220,7 +211,7 @@ export default function HeroSection({ p, kit }: Props) {
               </div>
             </div>
           ) : (
-            <div className="flex h-50 items-center justify-center rounded-[24px] border border-dashed border-[#D9C9BC] bg-white text-center text-[13px] text-[#6B5A4C] lg:h-80">{`[이미지] ${p.img}`}</div>
+            <div className="flex h-50 items-center justify-center rounded-[24px] border border-dashed border-[#D9C9BC] bg-white text-center text-[15px] text-[#6B5A4C] lg:h-80">{`[이미지] ${p.img}`}</div>
           )}
           {/* 수업 정보 — 모바일·태블릿: 교재 이미지 아래
               가운데 정렬(과학탐탐): 교재 이미지처럼 아래에서 떠오르며 나타남(card-rise) — 이미지(0.15초) 다음 0.3초 뒤 차례로. 동작 줄이기 설정 시 없음 */}

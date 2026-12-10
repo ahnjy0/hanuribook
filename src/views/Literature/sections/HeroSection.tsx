@@ -13,7 +13,7 @@ const INFO: [string, React.ReactNode][] = [
     "교재 구성",
     <>
       교재 1권, 필독서 1권 + 교재 내 별지
-      <span className="ml-1 text-[12px] font-normal text-[#6B6B6B] lg:text-[13px]">(수능형 문제 및 수행평가 활동지 등)</span>
+      <span className="ml-1 text-[15px] font-normal text-[#6B6B6B] lg:text-[15px]">(수능형 문제 및 수행평가 활동지 등)</span>
     </>,
   ],
 ];
@@ -60,12 +60,12 @@ export default function HeroSection() {
           {INFO.map(([k, v]) => (
             <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
               <dt
-                className="box-border inline-flex w-[78px] flex-none items-center justify-center rounded-full py-1 text-[13px] leading-[1.5] font-bold lg:w-[88px] lg:text-[14px]"
+                className="box-border inline-flex w-[78px] flex-none items-center justify-center rounded-full py-1 text-[15px] leading-[1.5] font-bold lg:w-[88px] lg:text-[15px]"
                 style={{ color: LIT.accent, background: `${LIT.accent}1A` }}
               >
                 {k}
               </dt>
-              <dd className="m-0 min-w-0 text-[14px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{v}</dd>
+              <dd className="m-0 min-w-0 text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{v}</dd>
             </div>
           ))}
         </dl>

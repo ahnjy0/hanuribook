@@ -34,7 +34,7 @@ export default function VideoSection({ d, videos }: { d: ElementaryCourse; video
                 key={v.key}
                 type="button"
                 id={`v-vid-tab-${v.key}`}
-                className={`h-11.5 cursor-pointer border-0 font-[family-name:inherit] text-[14px] ${
+                className={`h-11.5 cursor-pointer border-0 font-[family-name:inherit] text-[15px] ${
                   on ? "font-bold text-white" : "bg-[#F7F7F8] font-semibold text-[#333333]"
                 }`}
                 style={on ? { background: d.accent } : undefined}
@@ -78,7 +78,7 @@ export default function VideoSection({ d, videos }: { d: ElementaryCourse; video
                   </svg>
                 </button>
               ) : (
-                <span className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-[#6B6B6B] lg:text-[15px]">
+                <span className="rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-[#6B6B6B] lg:text-[15px]">
                   영상 준비 중입니다
                 </span>
               )}

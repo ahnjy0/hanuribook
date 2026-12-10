@@ -90,7 +90,7 @@ export default function FeaturesSection() {
                 </svg>
               </span>
               <div className="flex min-w-0 flex-col gap-1 lg:gap-1.5">
-                <span className="text-[13px] font-extrabold tracking-[0.04em] lg:text-[15px]" style={{ color: LIT.accent }}>
+                <span className="text-[15px] font-extrabold tracking-[0.04em] lg:text-[15px]" style={{ color: LIT.accent }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <p className="m-0 text-[15px] leading-[1.6] font-semibold break-keep text-[#1F1F1F] lg:text-[17px]">{it.text}</p>

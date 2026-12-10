@@ -10,7 +10,7 @@ const FEATURES: Feature[] = [
     desc: (
       <>
         학년별 교과 주제를 이해하여
-        <br />
+        <br className="hidden lg:inline" />
         학습 역량을 향상시킬 수 있습니다.
       </>
     ),
@@ -21,7 +21,7 @@ const FEATURES: Feature[] = [
     desc: (
       <>
         최신 서술형 및 수행평가 유형을 반영하여
-        <br />
+        <br className="hidden lg:inline" />
         빠르게 대비할 수 있습니다.
       </>
     ),
@@ -32,7 +32,7 @@ const FEATURES: Feature[] = [
     desc: (
       <>
         매달 새롭게 개정되는 교재로
-        <br />
+        <br className="hidden lg:inline" />
         다양한 독서를 할 수 있습니다.
       </>
     ),
@@ -86,7 +86,7 @@ export default function FeaturesSection() {
               />
               <div>
                 <strong className="text-[16px] text-[#C2410C]">{f.title}</strong>
-                <p className="m-0 text-[14px] leading-[1.6] text-[#222222] md:text-[15px] md:leading-[1.7] lg:text-[16px]">
+                <p className="m-0 text-[15px] leading-[1.6] text-[#222222] md:text-[15px] md:leading-[1.7] lg:text-[16px]">
                   {f.desc}
                 </p>
               </div>

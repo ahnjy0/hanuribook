@@ -97,7 +97,7 @@ export default function FeaturesSection() {
                 </span>
                 <div className="flex min-w-0 flex-col gap-1">
                   <span
-                    className="self-start rounded-full px-2.5 py-0.5 text-[12px] leading-[1.5] font-bold lg:text-[13px]"
+                    className="self-start rounded-full px-2.5 py-0.5 text-[15px] leading-[1.5] font-bold lg:text-[15px]"
                     style={{ background: SOFT, color: ACCENT }}
                   >
                     {it.area}
@@ -107,7 +107,7 @@ export default function FeaturesSection() {
                   </strong>
                 </div>
               </div>
-              <p className="m-0 text-[14px] leading-[1.7] break-keep text-[#444444] lg:text-[16px]">{it.text}</p>
+              <p className="m-0 text-[15px] leading-[1.7] break-keep text-[#444444] lg:text-[16px]">{it.text}</p>
             </li>
           ))}
         </ul>

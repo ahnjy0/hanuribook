@@ -59,7 +59,7 @@ export default function ClassSection() {
             <div className="flex flex-col gap-2 bg-[#F3F0FA] px-5 pt-4.5 pb-4 lg:gap-2.5 lg:px-7 lg:pt-6 lg:pb-5">
               <div className="flex items-center gap-2.5">
                 <span
-                  className="inline-flex h-7 flex-none items-center rounded-full px-3 text-[13px] font-extrabold whitespace-nowrap text-white lg:h-8 lg:px-3.5 lg:text-[15px]"
+                  className="inline-flex h-7 flex-none items-center rounded-full px-3 text-[15px] font-extrabold whitespace-nowrap text-white lg:h-8 lg:px-3.5 lg:text-[15px]"
                   style={{ background: ACCENT }}
                 >
                   {i + 1}차시
@@ -72,8 +72,8 @@ export default function ClassSection() {
             </div>
             {/* 아래: 흰 바탕 설명(카드 전체 폭) + 보충 안내 */}
             <div className="flex flex-1 flex-col gap-2 px-5 pt-4 pb-5 lg:px-7 lg:pt-5 lg:pb-7">
-              <p className="m-0 text-[14px] leading-[1.65] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
-              {l.note && <p className="m-0 text-[12px] text-[#6B6B6B] lg:text-[13px]">{l.note}</p>}
+              <p className="m-0 text-[15px] leading-[1.65] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
+              {l.note && <p className="m-0 text-[15px] text-[#6B6B6B] lg:text-[15px]">{l.note}</p>}
             </div>
           </li>
         ))}

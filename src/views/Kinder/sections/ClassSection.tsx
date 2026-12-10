@@ -21,7 +21,7 @@ export default function ClassSection() {
         <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-class">
           듣기와 표현, 놀이와 상상
         </h2>
-        <p className="m-0 text-[14px] leading-[1.6] text-[#333333] lg:text-[18px]">
+        <p className="m-0 text-[15px] leading-[1.6] text-[#333333] lg:text-[18px]">
           그림책 깊이 읽기, 언어 활동, 인성 교육 활동, 듣기 활동,
           <br />
           주제 통합 활동을 체계적으로 진행합니다.
@@ -37,11 +37,11 @@ export default function ClassSection() {
           >
             <span className="flex items-baseline gap-1.5 text-[#D63F7C]">
               <span className="text-[30px] leading-none font-extrabold tracking-[-0.03em] lg:text-[40px]">{i + 1}</span>
-              <span className="text-[13px] font-bold lg:text-[15px]">차시</span>
+              <span className="text-[15px] font-bold lg:text-[15px]">차시</span>
             </span>
             <span className="h-[2px] w-6 rounded-full bg-[#D63F7C]" aria-hidden="true" />
             <strong className="text-[16px] break-keep text-[#1F1F1F] lg:text-[19px]">{l.title}</strong>
-            <span className="text-[13px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{l.desc}</span>
+            <span className="text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{l.desc}</span>
           </li>
         ))}
       </ol>

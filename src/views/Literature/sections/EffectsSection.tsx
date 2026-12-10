@@ -44,7 +44,7 @@ export default function EffectsSection() {
               </span>
               <div className="flex min-w-0 flex-col gap-1.5">
                 <strong className="text-[17px] leading-[1.35] font-extrabold break-keep text-[#FFD66B] lg:text-[19px]">{e.title}</strong>
-                <p className="m-0 text-[14px] leading-[1.6] break-keep text-white/85 lg:text-[16px]">{e.desc}</p>
+                <p className="m-0 text-[15px] leading-[1.6] break-keep text-white/85 lg:text-[16px]">{e.desc}</p>
               </div>
             </li>
           ))}

@@ -11,7 +11,7 @@ export default function StartSection() {
         <TitleIcon kind="start" />
         한우리 수업, 어떻게 시작하나요?
       </h2>
-      <p className="m-0 text-[14px] leading-[1.7] text-[#333333]">
+      <p className="m-0 text-[15px] leading-[1.7] text-[#333333]">
         한우리 수업을 시작하고 싶다면 고민하지 말고 상담 받아 보세요. 한우리 선생님이 친절하게 상담해 드립니다.
       </p>
       <ol className="m-0 grid list-none grid-cols-3 gap-2 p-0 md:gap-4">
@@ -24,7 +24,7 @@ export default function StartSection() {
             alt=""
             loading="lazy"
           />
-          <span className="block text-[12px] font-bold text-[#C2410C]">STEP 01</span>
+          <span className="block text-[15px] font-bold text-[#C2410C]">STEP 01</span>
           <strong className="text-[16px]">상담 신청</strong>
           
         </li>
@@ -37,7 +37,7 @@ export default function StartSection() {
             alt=""
             loading="lazy"
           />
-          <span className="block text-[12px] font-bold text-[#C2410C]">STEP 02</span>
+          <span className="block text-[15px] font-bold text-[#C2410C]">STEP 02</span>
           <strong className="text-[16px]">선생님 배정</strong>
           
         </li>
@@ -50,12 +50,12 @@ export default function StartSection() {
             alt=""
             loading="lazy"
           />
-          <span className="block text-[12px] font-bold text-[#C2410C]">STEP 03</span>
+          <span className="block text-[15px] font-bold text-[#C2410C]">STEP 03</span>
           <strong className="text-[16px]">수업 진행</strong>
           
         </li>
       </ol>
-      <p className="m-0 rounded-[12px] bg-[#FFF7F1] p-3 text-center text-[13px] font-semibold text-[#C2410C]">
+      <p className="m-0 rounded-[12px] bg-[#FFF7F1] p-3 text-center text-[15px] font-semibold text-[#C2410C]">
         ★ 한우리 수업은 독서력을 진단한 후 진행됩니다.
       </p>
       {/* 상담 신청 배너: 한우리선생님 페이지 마지막 배너와 같은 주황 그라데이션 카드 + 흰 글자, 오른쪽 흰 버튼

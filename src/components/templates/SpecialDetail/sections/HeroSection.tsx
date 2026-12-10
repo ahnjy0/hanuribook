@@ -66,7 +66,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
         ) : (
           // 대상 태그: 강조색 바탕 + 강조색 위 글자색
           <span
-            className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] leading-[1.5] font-extrabold lg:px-4.5 lg:py-2 lg:text-[16px]"
+            className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[15px] leading-[1.5] font-extrabold lg:px-4.5 lg:py-2 lg:text-[16px]"
             style={p.tagTone ? { background: p.tagTone.bg, color: p.tagTone.fg } : { background: t.accent, color: onAccentOf(t) }}
           >
             {p.tag}
@@ -91,7 +91,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             p.title
           )}
         </h1>
-        {p.titleSub && <p className="m-0 -mt-1 text-[14px] font-semibold break-keep text-[#555555] lg:text-[17px]">{p.titleSub}</p>}
+        {p.titleSub && <p className="m-0 -mt-1 text-[15px] font-semibold break-keep text-[#555555] lg:text-[17px]">{p.titleSub}</p>}
         {/* 핵심 문구: 굵은 진한 글자(밑줄 없음) */}
         <p className="m-0 text-[18px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[26px]">{p.slogan}</p>
         {p.badges && (
@@ -99,7 +99,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             {p.badges.map((b) => (
               <li
                 key={b}
-                className="rounded-full border-[1.5px] border-solid bg-white px-3 py-1 text-[12px] font-bold lg:px-4 lg:py-1.5 lg:text-[14px]"
+                className="rounded-full border-[1.5px] border-solid bg-white px-3 py-1 text-[15px] font-bold lg:px-4 lg:py-1.5 lg:text-[15px]"
                 style={{ borderColor: t.accent, color: inkOf(t) }}
               >
                 ★ {b}
@@ -155,12 +155,12 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
                     {c.info.map(([k, v]) => (
                       // 긴 값(교재 구성 등)은 데스크톱에서도 라벨 아래 줄에(라벨이 세로로 꺾이지 않게)
                       <div key={k} className={`flex flex-col items-center gap-0.5 ${v.length > 14 ? "" : "lg:flex-row lg:justify-center lg:gap-2"}`}>
-                        <dt className="flex-none text-[12px] font-bold whitespace-nowrap lg:text-[15px]" style={{ color: c.color }}>
+                        <dt className="flex-none text-[15px] font-bold whitespace-nowrap lg:text-[15px]" style={{ color: c.color }}>
                           {k}
                         </dt>
                         <dd
                           className={`m-0 max-w-full text-center font-extrabold break-keep [overflow-wrap:anywhere] text-[#1F1F1F] ${
-                            v.length > 14 ? "text-[13px] leading-[1.5] lg:text-[16px]" : "text-[15px] lg:text-[18px]"
+                            v.length > 14 ? "text-[15px] leading-[1.5] lg:text-[16px]" : "text-[15px] lg:text-[18px]"
                           }`}
                         >
                           {v}
@@ -207,7 +207,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
                   </svg>
                 </span>
                 <div className="flex min-w-0 flex-col">
-                  <dt className="text-[12px] leading-[1.4] font-bold lg:text-[14px]" style={{ color: inkOf(t) }}>
+                  <dt className="text-[15px] leading-[1.4] font-bold lg:text-[15px]" style={{ color: inkOf(t) }}>
                     {k}
                   </dt>
                   <dd className="m-0 text-[17px] leading-[1.3] font-extrabold break-keep text-[#1F1F1F] lg:text-[22px]">{v}</dd>
@@ -221,14 +221,14 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
           {p.info.map(([k, v]) => (
             <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
               <dt
-                className="box-border inline-flex w-[84px] flex-none items-center justify-center rounded-full py-1 text-[13px] leading-[1.5] font-bold lg:w-[96px] lg:text-[14px]"
+                className="box-border inline-flex w-[84px] flex-none items-center justify-center rounded-full py-1 text-[15px] leading-[1.5] font-bold lg:w-[96px] lg:text-[15px]"
                 style={{ color: inkOf(t), background: `${t.accent}26` }}
               >
                 {k}
               </dt>
-              <dd className="m-0 flex min-w-0 flex-col text-[14px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">
+              <dd className="m-0 flex min-w-0 flex-col text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">
                 {v.split("\n").map((line, i) => (
-                  <span key={i} className={i > 0 ? "text-[12px] text-[#6B6B6B] lg:text-[13px]" : undefined}>
+                  <span key={i} className={i > 0 ? "text-[15px] text-[#6B6B6B] lg:text-[15px]" : undefined}>
                     {line}
                   </span>
                 ))}

@@ -36,7 +36,7 @@ export default function EffectsSection({ d, program }: { d: AdvancedCourse; prog
           <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-eff">
             {d.effTitle}
           </h2>
-          <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
+          <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
             {/* 배열로 묶은 줄은 데스크톱에서 한 줄로(예: 똑똑 한국사) */}
             <DescLines lines={d.effDesc} />
           </p>
@@ -53,7 +53,7 @@ export default function EffectsSection({ d, program }: { d: AdvancedCourse; prog
                 {String(i + 1).padStart(2, "0")}
               </span>
               {/* 모바일: 두 줄 / 데스크톱: 한 줄로 이어서 */}
-              <p className="m-0 text-[14px] leading-[1.55] font-bold break-keep text-[#1F1F1F] lg:text-[18px]">
+              <p className="m-0 text-[15px] leading-[1.55] font-bold break-keep text-[#1F1F1F] lg:text-[18px]">
                 {lines.map((l, j) => (
                   <span key={l} className="block lg:inline">
                     {j > 0 && <span className="hidden lg:inline"> </span>}

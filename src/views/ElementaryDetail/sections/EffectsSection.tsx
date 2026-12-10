@@ -21,7 +21,7 @@ export default function EffectsSection({ d }: { d: ElementaryCourse }) {
               </>
             )}
           </h2>
-          <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
+          <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
             {d.effDesc[0]}
             <br />
             {d.effDesc[1]}
@@ -32,12 +32,12 @@ export default function EffectsSection({ d }: { d: ElementaryCourse }) {
             <li key={e.title} className="flex items-center gap-3.5 rounded-[20px] bg-white px-4 py-3.5">
               {/* 네모 안에 항목명(두 줄): 예) 어휘력 / 키우기 */}
               <span
-                className="flex h-[72px] w-[72px] flex-none items-center justify-center rounded-[14px] px-1.5 text-center text-[14px] leading-[1.25] font-extrabold break-keep text-white lg:h-20 lg:w-20 lg:text-[16px]"
+                className="flex h-[72px] w-[72px] flex-none items-center justify-center rounded-[14px] px-1.5 text-center text-[15px] leading-[1.25] font-extrabold break-keep text-white lg:h-20 lg:w-20 lg:text-[16px]"
                 style={{ background: d.accent }}
               >
                 {e.title}
               </span>
-              <span className="text-[14px] leading-[1.5] break-keep text-[#333333] lg:text-[16px]">{e.desc}</span>
+              <span className="text-[15px] leading-[1.5] break-keep text-[#333333] lg:text-[16px]">{e.desc}</span>
             </li>
           ))}
         </ul>

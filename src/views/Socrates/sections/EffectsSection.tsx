@@ -97,7 +97,7 @@ export default function EffectsSection() {
                 </svg>
               </span>
               {/* 설명(진한 글자, 줄 수 자유) → 효과(진한 보라, 크게 굵게) */}
-              <p className="m-0 flex flex-col items-center text-[14px] leading-[1.45] font-semibold break-keep text-[#1F1F1F] lg:text-[16px]">
+              <p className="m-0 flex flex-col items-center text-[15px] leading-[1.45] font-semibold break-keep text-[#1F1F1F] lg:text-[16px]">
                 {e.lines.map((ln) => (
                   <span key={ln}>{ln}</span>
                 ))}

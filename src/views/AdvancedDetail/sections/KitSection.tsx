@@ -15,7 +15,7 @@ export default function KitSection({ d }: { d: AdvancedCourse }) {
         <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-kit">
           {d.kitTitle}
         </h2>
-        <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
+        <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
           {d.kitDesc[0]}
           <br />
           {d.kitDesc[1]}
@@ -47,7 +47,7 @@ export default function KitSection({ d }: { d: AdvancedCourse }) {
                 <span className="mt-1.75 h-2 w-2 flex-none rounded-[50%]" style={{ background: d.accent }} aria-hidden="true" />
                 <div>
                   <strong className="text-[15px] lg:text-[18px]">{it.name}</strong>
-                  {it.sub && <p className="mx-0 mt-0.5 mb-0 text-[14px] text-[#555555] lg:text-[16px]">{it.sub}</p>}
+                  {it.sub && <p className="mx-0 mt-0.5 mb-0 text-[15px] text-[#555555] lg:text-[16px]">{it.sub}</p>}
                 </div>
               </li>
             ))}

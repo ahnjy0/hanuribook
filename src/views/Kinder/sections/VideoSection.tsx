@@ -35,7 +35,7 @@ export default function VideoSection() {
                 key={v.key}
                 type="button"
                 id={`k-vid-tab-${v.key}`}
-                className={`h-11.5 cursor-pointer border-0 font-[family-name:inherit] text-[14px] ${
+                className={`h-11.5 cursor-pointer border-0 font-[family-name:inherit] text-[15px] ${
                   on ? "bg-[#D63F7C] font-bold text-white" : "bg-[#F7F7F8] font-semibold text-[#333333]"
                 }`}
                 role="tab"

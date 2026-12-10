@@ -93,7 +93,7 @@ export default function ProgramFaqSection({
                 <path d="M12 5v14M5 12h14" />
               </svg>
             </summary>
-            <div className="flex gap-3 px-4.5 pt-0 pb-4.5 text-[14px] leading-[1.7] break-keep text-[#333333] lg:px-6 lg:pb-5.5 lg:text-[17px]">
+            <div className="flex gap-3 px-4.5 pt-0 pb-4.5 text-[15px] leading-[1.7] break-keep text-[#333333] lg:px-6 lg:pb-5.5 lg:text-[17px]">
               <span className="flex-none font-extrabold text-[#8A8A8A]" aria-hidden="true">
                 A.
               </span>

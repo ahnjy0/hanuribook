@@ -14,7 +14,7 @@ export default function KitSection({ d }: { d: ElementaryCourse }) {
         <h2 className="mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="v-kit">
           매월 바뀌는 필독서와 교재
         </h2>
-        <p className="m-0 text-[14px] leading-[1.6] text-[#333333] lg:text-[18px]">
+        <p className="m-0 text-[15px] leading-[1.6] text-[#333333] lg:text-[18px]">
           교과 연계와 최신 평가 유형 반영을 위해
           <br />
           매월 새로운 교재와 엄선된 필독서로 수업합니다.
@@ -50,7 +50,7 @@ export default function KitSection({ d }: { d: ElementaryCourse }) {
                 />
                 <div>
                   <strong className="text-[15px] lg:text-[18px]">{it.name}</strong>
-                  {it.sub && <p className="mx-0 mt-0.5 mb-0 text-[14px] text-[#555555] lg:text-[16px]">{it.sub}</p>}
+                  {it.sub && <p className="mx-0 mt-0.5 mb-0 text-[15px] text-[#555555] lg:text-[16px]">{it.sub}</p>}
                 </div>
               </li>
             ))}
@@ -60,7 +60,7 @@ export default function KitSection({ d }: { d: ElementaryCourse }) {
       {/* 교재 구성 안내 문구(있는 과정만, 예: 논리리더): 이미지·목록 아래 연한 과정색 띠 */}
       {d.kitNote && (
         <p
-          className="m-0 flex items-start gap-2 rounded-[14px] px-4 py-3 text-[14px] leading-[1.6] font-semibold break-keep text-[#333333] lg:items-center lg:justify-center lg:px-6 lg:py-4 lg:text-[16px]"
+          className="m-0 flex items-start gap-2 rounded-[14px] px-4 py-3 text-[15px] leading-[1.6] font-semibold break-keep text-[#333333] lg:items-center lg:justify-center lg:px-6 lg:py-4 lg:text-[16px]"
           style={{ background: d.soft }}
         >
           <span className="flex-none font-extrabold" style={{ color: d.accent }} aria-hidden="true">

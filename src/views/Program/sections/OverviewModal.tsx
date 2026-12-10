@@ -123,11 +123,11 @@ function CurriculumChart() {
         {HEADS.map((h) => (
           <div
             key={h.lines[0]}
-            className="flex flex-col items-center justify-center px-0.5 py-2.5 text-[11px] leading-[1.35] break-keep text-[#333333] sm:text-[14px] lg:text-[14px]"
+            className="flex flex-col items-center justify-center px-0.5 py-2.5 text-[15px] leading-[1.35] break-keep text-[#333333] sm:text-[15px] lg:text-[15px]"
             style={area([1, 2], h.c)}
           >
             {h.lines.map((l, i) => (
-              <span key={l} className={i === 2 ? "text-[10px] sm:text-[12px] lg:text-[12px]" : undefined}>
+              <span key={l} className={i === 2 ? "text-[15px] sm:text-[15px] lg:text-[15px]" : undefined}>
                 {l}
               </span>
             ))}
@@ -149,7 +149,7 @@ function CurriculumChart() {
         {GRADES.map(([r, g]) => (
           <div
             key={g}
-            className="flex items-center justify-center bg-[#DCDCDC] text-[12px] text-[#333333] sm:text-[15px] lg:text-[15px]"
+            className="flex items-center justify-center bg-[#DCDCDC] text-[15px] text-[#333333] sm:text-[15px] lg:text-[15px]"
             style={area([r, r + 1], [2, 3])}
           >
             {g}
@@ -164,8 +164,8 @@ function CurriculumChart() {
             // 칸 색: 프로그램 색을 흰색과 섞어 조금 흐리게(75%)
             style={{ ...area(b.r, b.c), background: `color-mix(in srgb, ${b.bg} 75%, #FFFFFF)`, color: b.fg ?? "#FFFFFF" }}
           >
-            {b.sub && <span className="text-[9px] text-black/55 sm:text-[11px] lg:text-[11px]">{b.sub}</span>}
-            <span className={`font-bold ${b.c[0] >= 5 ? "text-[10px] sm:text-[12px] lg:text-[12px]" : "text-[12px] sm:text-[15px] lg:text-[15px]"}`}>
+            {b.sub && <span className="text-[15px] text-black/55 sm:text-[15px] lg:text-[15px]">{b.sub}</span>}
+            <span className={`font-bold ${b.c[0] >= 5 ? "text-[15px] sm:text-[15px] lg:text-[15px]" : "text-[15px] sm:text-[15px] lg:text-[15px]"}`}>
               {b.label.split("\n").map((l, i) => (
                 <span key={i} className="block">
                   {l}

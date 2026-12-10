@@ -9,7 +9,7 @@ export default function IntroSection() {
         <br />
         체계적 독서토론논술까지!
       </h1>
-      <p className="m-0 text-[14px] leading-[1.7] text-[#333333]">
+      <p className="m-0 text-[15px] leading-[1.7] text-[#333333]">
         과학·역사·지리 분야의 책을 깊이 읽고 탐구하며, 교과서 너머의 배경지식과 융합적 사고력을 키웁니다.
       </p>
     </section>

@@ -83,13 +83,13 @@ export default function CoursesSection() {
               {/* 학년 라벨 + (있으면) 학습 기간 뱃지: 학년 라벨과 구분되게 흰 바탕 + 보라 테두리 */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <span
-                  className="rounded-[6px] px-3 py-1.5 text-[12px] font-bold"
+                  className="rounded-[6px] px-3 py-1.5 text-[15px] font-bold"
                   style={{ background: chip.bg, color: chip.fg }}
                 >
                   {c.grade}
                 </span>
                 {c.period && (
-                  <span className="rounded-[6px] border border-solid border-[#B9A9E0] bg-white px-3 py-[5px] text-[12px] font-bold text-[#5B4596]">
+                  <span className="rounded-[6px] border border-solid border-[#B9A9E0] bg-white px-3 py-[5px] text-[15px] font-bold text-[#5B4596]">
                     {c.period}
                   </span>
                 )}
@@ -102,13 +102,13 @@ export default function CoursesSection() {
               {/* 설명글(과정 목표): 진한 글자 + 굵게 강조 */}
               <p className="m-0 text-[15px] leading-[1.55] font-bold text-[#1F1F1F] lg:text-[17px]">{c.goal}</p>
               {c.desc && (
-                <p className="m-0 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[14px] leading-[1.6] break-keep text-[#222222]">
+                <p className="m-0 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[15px] leading-[1.6] break-keep text-[#222222]">
                   {c.desc}
                 </p>
               )}
               {c.points && (
                 // 정보 박스 항목: 앞에 체크 아이콘(중등 페이지 보라)
-                <ul className="m-0 flex list-none flex-col gap-2 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[14px] text-[#222222]">
+                <ul className="m-0 flex list-none flex-col gap-2 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[15px] text-[#222222]">
                   {c.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2 leading-[1.5]">
                       <CheckIcon color="#6A54A6" />

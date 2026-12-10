@@ -20,7 +20,7 @@ export default function ClassSection({ d }: { d: AdvancedCourse }) {
         <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-class">
           {d.classTitle}
         </h2>
-        <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
+        <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
           {/* 소개 문구: 줄마다 줄바꿈. 배열로 묶은 줄은 모바일에서만 나누고 데스크톱에서는 한 줄로 이어 씀 */}
           <DescLines lines={d.classDesc} />
         </p>
@@ -45,7 +45,7 @@ export default function ClassSection({ d }: { d: AdvancedCourse }) {
                 <strong className="font-extrabold">{l.title}</strong>
               </div>
               <p
-                className={`m-0 flex flex-auto flex-col items-center justify-center px-2 py-4 text-center text-[14px] leading-[1.55] break-keep lg:py-6 lg:text-[16px] ${hi ? "font-bold" : "text-[#333333]"}`}
+                className={`m-0 flex flex-auto flex-col items-center justify-center px-2 py-4 text-center text-[15px] leading-[1.55] break-keep lg:py-6 lg:text-[16px] ${hi ? "font-bold" : "text-[#333333]"}`}
                 style={hi ? { color: d.strong } : undefined}
               >
                 {l.desc.map((t) => (
@@ -90,7 +90,7 @@ export default function ClassSection({ d }: { d: AdvancedCourse }) {
                 >
                   {s.title}
                 </div>
-                <ul className="m-0 flex flex-auto list-none flex-col justify-center gap-1.5 px-4 py-3.5 text-[14px] leading-[1.6] break-keep text-[#333333] lg:justify-start lg:px-4 lg:py-5 lg:text-[15px]">
+                <ul className="m-0 flex flex-auto list-none flex-col justify-center gap-1.5 px-4 py-3.5 text-[15px] leading-[1.6] break-keep text-[#333333] lg:justify-start lg:px-4 lg:py-5 lg:text-[15px]">
                   {s.desc.map((t) => (
                     <li key={t} className="flex gap-1.5">
                       <span className="flex-none" style={{ color: d.accent }} aria-hidden="true">

@@ -95,7 +95,7 @@ export default function ProgramsSection({ progs, cols = 3, iconImg }: Props) {
                 )}
                 {/* 학년 라벨: 공통 섹션 라벨(SectionLabel)과 같은 크기·여백(모바일 13px·데스크톱 16px), 카드 왼쪽 정렬 */}
                 <span
-                  className="inline-flex items-center self-start rounded-full bg-white px-3.5 py-1.5 text-[13px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
+                  className="inline-flex items-center self-start rounded-full bg-white px-3.5 py-1.5 text-[15px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
                   style={{ color: ACCENT }}
                 >
                   {p.grade}
@@ -104,7 +104,7 @@ export default function ProgramsSection({ progs, cols = 3, iconImg }: Props) {
                 <h3 className="m-0 flex flex-col text-[#1F1F1F]">
                   {/* 브랜드명: 비어 있으면 표시하지 않음(예: 중고등정규 전체) */}
                   {p.brand && (
-                    <span className="text-[14px] font-bold lg:text-[17px]" style={{ color: ACCENT }}>
+                    <span className="text-[15px] font-bold lg:text-[17px]" style={{ color: ACCENT }}>
                       {p.brand}
                     </span>
                   )}
@@ -128,7 +128,7 @@ export default function ProgramsSection({ progs, cols = 3, iconImg }: Props) {
                 </p>
                 {/* 상세보기 버튼: 초등심화와 같은 작은 알약 버튼(페이지 강조색 + 흰 글자) */}
                 <SmartLink
-                  className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full px-5 text-[14px] font-bold text-white no-underline lg:h-11 lg:px-6 lg:text-[15px]"
+                  className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full px-5 text-[15px] font-bold text-white no-underline lg:h-11 lg:px-6 lg:text-[15px]"
                   style={{ background: ACCENT }}
                   href={p.href}
                 >{`${p.short} 상세보기 ›`}</SmartLink>

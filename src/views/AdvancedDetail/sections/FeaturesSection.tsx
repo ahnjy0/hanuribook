@@ -118,12 +118,12 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
               {ICONS[f.icon]}
             </span>
             <div className="flex flex-col gap-1 md:items-center lg:gap-2">
-              <span className="text-[13px] font-extrabold tracking-[0.04em] lg:text-[15px]" style={{ color: d.accent }}>
+              <span className="text-[15px] font-extrabold tracking-[0.04em] lg:text-[15px]" style={{ color: d.accent }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               {/* 보조 문구(있을 때): 작고 보통 굵기의 회색 → 아래 핵심 문구를 강조 */}
               {f.sub && (
-                <span className="text-[14px] leading-[1.45] font-medium break-keep text-[#555555] lg:text-[16px]">{f.sub}</span>
+                <span className="text-[15px] leading-[1.45] font-medium break-keep text-[#555555] lg:text-[16px]">{f.sub}</span>
               )}
               <strong className="text-[17px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[21px]">
                 {f.text}

@@ -68,8 +68,8 @@ export default function HeroSection() {
         <h1 className="m-0" id="k-hero">
           {/* 교재 로고(타이틀) 모션: 페이지가 열릴 때 통통 튀듯 나타남(pop-in) → 이어서 교재 카드가 떠오름 */}
           <img
-            className="mx-auto block h-24 w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-44"
-            src="https://cdn.hanuribook.com/img/hanuribook/level1_logo.png"
+            className="mx-auto block h-20 w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-36"
+            src="https://cdn.hanuribook.com/img/logo/level1.png"
             width={256}
             height={169}
             alt="꿈꾸는 새싹"
@@ -115,13 +115,13 @@ export default function HeroSection() {
               </div>
               <div className="flex flex-1 flex-col items-center px-0.5 pt-4 pb-2 lg:px-3 lg:pt-5 lg:pb-3">
                 <strong className="text-[17px] text-[#1F1F1F] lg:text-[22px]">{b.title}</strong>
-                <span className="mt-0.5 text-[14px] font-bold lg:text-[18px]" style={{ color: b.accent }}>
+                <span className="mt-0.5 text-[15px] font-bold lg:text-[18px]" style={{ color: b.accent }}>
                   {`${b.age} 권장`}
                 </span>
                 <span className="my-3 h-px w-full bg-[#EEEEEE] lg:my-4" aria-hidden="true" />
                 {/* 모바일: 좌우 여백을 줄이고(카드 안쪽 여백까지 활용) 자간을 살짝 좁혀 한 줄이 중간에 끊기지 않게 함.
                     그래도 좁은 화면에서 넘치면 단어 단위로만 줄바꿈(break-keep) */}
-                <span className="-mx-1.5 block text-[13px] leading-[1.55] tracking-[-0.04em] break-keep text-[#333333] lg:mx-0 lg:text-[17px] lg:tracking-normal">
+                <span className="-mx-1.5 block text-[15px] leading-[1.55] tracking-[-0.04em] break-keep text-[#333333] lg:mx-0 lg:text-[17px] lg:tracking-normal">
                   {b.desc}
                 </span>
               </div>

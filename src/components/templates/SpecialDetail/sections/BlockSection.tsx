@@ -508,7 +508,7 @@ export default function BlockSection({
               {b.label}
             </h2>
           )}
-          {b.desc && <p className="m-0 text-[14px] leading-[1.6] break-keep text-white/90 lg:text-[18px]">{lines(b.desc)}</p>}
+          {b.desc && <p className="m-0 text-[15px] leading-[1.6] break-keep text-white/90 lg:text-[18px]">{lines(b.desc)}</p>}
         </div>
         )}
         {/* 카드: 초등심화 과학탐탐 '프로그램 특징' 카드와 같은 모양
@@ -571,7 +571,7 @@ export default function BlockSection({
               <div className="flex flex-col gap-1 md:items-center lg:gap-2">
                 {/* 번호: 항목에 아이콘을 따로 지정하면(제목에 맞춘 아이콘) 생략 */}
                 {!it.icon && (
-                  <span className="text-[13px] font-extrabold tracking-[0.04em] lg:text-[15px]" style={{ color: ink }}>
+                  <span className="text-[15px] font-extrabold tracking-[0.04em] lg:text-[15px]" style={{ color: ink }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 )}
@@ -620,12 +620,12 @@ export default function BlockSection({
             >
               {/* 학년 라벨 + 학습 기간 뱃지(흰 바탕 + 과정색 테두리) */}
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-[6px] px-2 py-1 text-[12px] font-bold lg:text-[13px]" style={{ background: c.chip.bg, color: c.chip.fg }}>
+                <span className="rounded-[6px] px-2 py-1 text-[15px] font-bold lg:text-[15px]" style={{ background: c.chip.bg, color: c.chip.fg }}>
                   {c.grade}
                 </span>
                 {c.period && (
                   <span
-                    className="rounded-[6px] border border-solid bg-white px-2 py-[3px] text-[12px] font-bold lg:text-[13px]"
+                    className="rounded-[6px] border border-solid bg-white px-2 py-[3px] text-[15px] font-bold lg:text-[15px]"
                     style={{ borderColor: `${c.color}80`, color: c.color }}
                   >
                     {c.period}
@@ -644,7 +644,7 @@ export default function BlockSection({
               <p className="m-0 text-[15px] leading-[1.55] font-bold break-keep text-[#1F1F1F] lg:text-[17px]">{c.goal}</p>
               {c.points && (
                 // 체크 목록(과정색 체크)
-                <ul className="m-0 flex list-none flex-col gap-2 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[14px] text-[#222222] lg:text-[15px]">
+                <ul className="m-0 flex list-none flex-col gap-2 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[15px] text-[#222222] lg:text-[15px]">
                   {c.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2 leading-[1.5]">
                       <CheckIcon color={c.color} />
@@ -658,12 +658,12 @@ export default function BlockSection({
                 <dl className="m-0 flex flex-col gap-2 rounded-[14px] bg-[#F7F7F8] p-3.5">
                   {c.info.map(([k, v]) => (
                     <div key={k} className="flex gap-3">
-                      <dt className="w-[72px] flex-none text-[13px] leading-[1.5] font-bold lg:w-[80px] lg:text-[14px]" style={{ color: c.color }}>
+                      <dt className="w-[72px] flex-none text-[15px] leading-[1.5] font-bold lg:w-[80px] lg:text-[15px]" style={{ color: c.color }}>
                         {k}
                       </dt>
-                      <dd className="m-0 flex min-w-0 flex-col text-[13px] leading-[1.5] break-keep text-[#222222] lg:text-[14px]">
+                      <dd className="m-0 flex min-w-0 flex-col text-[15px] leading-[1.5] break-keep text-[#222222] lg:text-[15px]">
                         {v.split("\n").map((line, i) => (
-                          <span key={i} className={i > 0 ? "text-[12px] text-[#6B6B6B] lg:text-[13px]" : undefined}>
+                          <span key={i} className={i > 0 ? "text-[15px] text-[#6B6B6B] lg:text-[15px]" : undefined}>
                             {line}
                           </span>
                         ))}
@@ -691,7 +691,7 @@ export default function BlockSection({
         aria-labelledby={id}
       >
         <div className="mx-auto box-border flex max-w-[1200px] flex-col items-center gap-3 px-5 text-center lg:gap-4">
-          {b.eyebrow && <p className="m-0 text-[14px] leading-[1.5] font-bold break-keep text-[#333333] lg:text-[18px]">{b.eyebrow}</p>}
+          {b.eyebrow && <p className="m-0 text-[15px] leading-[1.5] font-bold break-keep text-[#333333] lg:text-[18px]">{b.eyebrow}</p>}
           {/* 대상(연령) 박스 + 과정명 한 줄: 박스가 과정명 왼쪽. 과정명은 로고 이미지가 있으면 로고(대체 글 = 과정명), 없으면 글자 */}
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:gap-x-4">
             {/* 연령 박스: 과정색 네모(오른쪽 아래 모서리만 각지게, 나머지 둥글게) 안 흰 굵은 연령(+ 아래 작은 보충, 예: (중2~3)) */}
@@ -701,7 +701,7 @@ export default function BlockSection({
               style={{ background: t.accent, color: onA }}
             >
               <span className="text-[15px] font-extrabold lg:text-[22px]">{b.tag}</span>
-              {b.tagSub && <span className="text-[11px] font-semibold opacity-90 lg:text-[15px]">{b.tagSub}</span>}
+              {b.tagSub && <span className="text-[15px] font-semibold opacity-90 lg:text-[15px]">{b.tagSub}</span>}
             </span>
             <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-0.04em] break-keep lg:text-[52px]" style={{ color: ink }} id={id}>
               {b.logo ? (
@@ -718,11 +718,11 @@ export default function BlockSection({
               )}
             </h2>
           </div>
-          {b.titleSub && <p className="m-0 -mt-1 text-[14px] font-semibold break-keep text-[#555555] lg:text-[17px]">{b.titleSub}</p>}
+          {b.titleSub && <p className="m-0 -mt-1 text-[15px] font-semibold break-keep text-[#555555] lg:text-[17px]">{b.titleSub}</p>}
           <p className="m-0 text-[17px] leading-[1.45] font-extrabold break-keep text-[#1F1F1F] lg:text-[24px]">{b.slogan}</p>
           {/* 소개글(있을 때): 핵심 문구 아래 보통 굵기 */}
           {b.desc && (
-            <p className="m-0 max-w-[720px] text-center text-[14px] leading-[1.65] break-keep text-[#444444] lg:text-[17px]">{b.desc}</p>
+            <p className="m-0 max-w-[720px] text-center text-[15px] leading-[1.65] break-keep text-[#444444] lg:text-[17px]">{b.desc}</p>
           )}
           {b.badges && (
             // 뱃지: 크게 강조 — 강조색으로 채운 알약 + 흰 굵은 글자
@@ -743,14 +743,14 @@ export default function BlockSection({
             {b.info.map(([k, v]) => (
               <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
                 <dt
-                  className="box-border inline-flex w-[84px] flex-none items-center justify-center rounded-full py-1 text-[13px] leading-[1.5] font-bold lg:w-[96px] lg:text-[14px]"
+                  className="box-border inline-flex w-[84px] flex-none items-center justify-center rounded-full py-1 text-[15px] leading-[1.5] font-bold lg:w-[96px] lg:text-[15px]"
                   style={{ color: ink, background: `${t.accent}26` }}
                 >
                   {k}
                 </dt>
-                <dd className="m-0 flex min-w-0 flex-col text-[14px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">
+                <dd className="m-0 flex min-w-0 flex-col text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">
                   {v.split("\n").map((line, i) => (
-                    <span key={i} className={i > 0 ? "text-[12px] text-[#6B6B6B] lg:text-[13px]" : undefined}>
+                    <span key={i} className={i > 0 ? "text-[15px] text-[#6B6B6B] lg:text-[15px]" : undefined}>
                       {line}
                     </span>
                   ))}
@@ -799,16 +799,16 @@ export default function BlockSection({
                 )}
                 {/* 대상 설명 영역: 남는 높이를 채우고 글은 세로 가운데 — 카드마다 구분선 · 강조글 위치가 같아짐 */}
                 <div className="flex w-full flex-1 items-center justify-center">
-                  <p className="m-0 text-[12px] leading-[1.5] font-bold break-keep text-[#333333] lg:text-[16px]">{lines(c.desc)}</p>
+                  <p className="m-0 text-[15px] leading-[1.5] font-bold break-keep text-[#333333] lg:text-[16px]">{lines(c.desc)}</p>
                 </div>
                 <span className="h-px w-full bg-[#EFE6D6]" aria-hidden="true" />
                 {/* 강조글 영역: 최소 높이를 맞춰 두 줄이 되어도 카드끼리 균일 */}
-                <strong className="flex min-h-[2.7em] items-center justify-center text-[13px] leading-[1.35] font-extrabold break-keep lg:min-h-[1.35em] lg:text-[18px]" style={{ color }}>
+                <strong className="flex min-h-[2.7em] items-center justify-center text-[15px] leading-[1.35] font-extrabold break-keep lg:min-h-[1.35em] lg:text-[18px]" style={{ color }}>
                   {c.title}
                 </strong>
                 {/* 같은 페이지 안 과정 소개로 이동(href 있을 때) */}
                 {c.href && (
-                  <span className="mt-1 text-[12px] font-bold text-[#555555] lg:text-[14px]" aria-hidden="true">
+                  <span className="mt-1 text-[15px] font-bold text-[#555555] lg:text-[15px]" aria-hidden="true">
                     자세히 보기 ↓
                   </span>
                 )}
@@ -887,7 +887,7 @@ export default function BlockSection({
                   </span>
                   <strong className="text-[16px] leading-[1.35] font-extrabold break-keep lg:text-[19px]">{s.title}</strong>
                 </div>
-                {s.desc && <p className="m-0 px-4 pt-3 text-[13px] leading-[1.6] break-keep text-[#444444] lg:px-5 lg:text-[16px]">{s.desc}</p>}
+                {s.desc && <p className="m-0 px-4 pt-3 text-[15px] leading-[1.6] break-keep text-[#444444] lg:px-5 lg:text-[16px]">{s.desc}</p>}
                 {s.image && (
                   // 지면 이미지: 바탕(imageBg, 없으면 위 띠와 같은 진한 색) 위에 둥근 모서리로
                   <div className="flex flex-auto items-center p-3 lg:p-4" style={{ background: b.imageBg ?? t.dark }}>
@@ -916,14 +916,14 @@ export default function BlockSection({
                 className="flex w-[104px] flex-none flex-col items-center justify-center gap-1 px-2 py-4 text-center text-white lg:w-[200px] lg:py-6"
                 style={{ background: t.dark }}
               >
-                {s.pre && <span className="text-[11px] leading-[1.35] break-keep text-white/85 lg:text-[14px]">{s.pre}</span>}
+                {s.pre && <span className="text-[15px] leading-[1.35] break-keep text-white/85 lg:text-[15px]">{s.pre}</span>}
                 <strong className="text-[24px] leading-none font-extrabold lg:text-[34px]">{s.step}</strong>
               </div>
               <div className="flex min-w-0 flex-col justify-center gap-1.5 bg-white px-4 py-4 lg:px-7 lg:py-6">
                 <strong className="text-[16px] font-extrabold break-keep lg:text-[21px]" style={{ color: ink }}>
                   {s.title}
                 </strong>
-                {s.desc && <p className="m-0 text-[13px] leading-[1.6] break-keep text-[#444444] lg:text-[16px]">{s.desc}</p>}
+                {s.desc && <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#444444] lg:text-[16px]">{s.desc}</p>}
               </div>
             </li>
           ))}
@@ -959,7 +959,7 @@ export default function BlockSection({
             {b.items.map((it) => (
               <li key={it} className="flex items-center gap-1.5 whitespace-nowrap">
                 <span className="h-1.5 w-1.5 flex-none rounded-[50%]" style={{ background: t.dark }} aria-hidden="true" />
-                <strong className="text-[14px] text-[#1F1F1F] lg:text-[16px]">{it}</strong>
+                <strong className="text-[15px] text-[#1F1F1F] lg:text-[16px]">{it}</strong>
               </li>
             ))}
           </ul>
@@ -1026,8 +1026,8 @@ export default function BlockSection({
                     className={`flex flex-col items-center justify-center px-2 text-center leading-[1.35] break-keep text-white ${nested ? "py-2" : "py-3"}`}
                     style={{ background: i % 2 === 0 ? ink : t.dark }}
                   >
-                    <span className={`font-extrabold ${nested ? "text-[14px] lg:text-[16px]" : "text-[16px] lg:text-[18px]"}`}>{c.head}</span>
-                    {c.sub && <span className="text-[12px] font-semibold opacity-90 lg:text-[13px]">{c.sub}</span>}
+                    <span className={`font-extrabold ${nested ? "text-[15px] lg:text-[16px]" : "text-[16px] lg:text-[18px]"}`}>{c.head}</span>
+                    {c.sub && <span className="text-[15px] font-semibold opacity-90 lg:text-[15px]">{c.sub}</span>}
                   </div>
                   )}
                   {/* hideHead(역사 특강): 색 띠가 없으니 카드 위아래 여백을 넉넉히 */}
@@ -1038,7 +1038,7 @@ export default function BlockSection({
                         className={`flex gap-2.5 ${nested ? "px-3.5 py-2.5 lg:px-4 lg:py-3" : "px-4 py-3.5 lg:px-5 lg:py-4"} ${j > 0 && !b.hideHead ? "border-0 border-t border-solid border-[#EFE6D6]" : ""}`}
                       >
                         <span
-                          className="mt-0.5 inline-flex h-fit flex-none items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold lg:text-[12px]"
+                          className="mt-0.5 inline-flex h-fit flex-none items-center rounded-full px-2 py-0.5 text-[15px] font-extrabold lg:text-[15px]"
                           style={{ background: `${t.accent}40`, color: ink }}
                         >
                           {it.session}
@@ -1046,12 +1046,12 @@ export default function BlockSection({
                         <div className="flex min-w-0 flex-col gap-0.5">
                           {/* 주제 글자: 강조색 굵게. hideHead(역사 특강)는 보통 굵기 · 진회색 */}
                           <strong
-                            className={`leading-[1.45] break-keep ${b.hideHead ? "font-medium" : "font-extrabold"} ${nested ? "text-[13px] lg:text-[15px]" : "text-[14px] lg:text-[16px]"}`}
+                            className={`leading-[1.45] break-keep ${b.hideHead ? "font-medium" : "font-extrabold"} ${nested ? "text-[15px] lg:text-[15px]" : "text-[15px] lg:text-[16px]"}`}
                             style={{ color: b.hideHead ? "#333333" : ink }}
                           >
                             {it.title}
                           </strong>
-                          {it.desc && <span className="text-[13px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{it.desc}</span>}
+                          {it.desc && <span className="text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{it.desc}</span>}
                         </div>
                       </li>
                     ))}
@@ -1106,7 +1106,7 @@ export default function BlockSection({
               )}
             </h2>
           )}
-          {b.sub && <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#555555] lg:text-[17px]">{b.sub}</p>}
+          {b.sub && <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#555555] lg:text-[17px]">{b.sub}</p>}
         </div>
       ) : (
         <div className="flex flex-col gap-1.5 lg:gap-2">
@@ -1114,7 +1114,7 @@ export default function BlockSection({
           <SectionTitle id={id} color={ink} icon={ICONS[b.kind]}>
             <span className="break-keep">{b.title}</span>
           </SectionTitle>
-          {b.sub && <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#555555] lg:text-[17px]">{b.sub}</p>}
+          {b.sub && <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#555555] lg:text-[17px]">{b.sub}</p>}
           {/* 제목 아래 큰 문구(points.heading, 왼쪽 정렬): 첫 줄 검은 글자, 마지막 줄 강조 글자색 */}
           {b.kind === "points" && b.heading && (
             <p className="m-0 mt-1 flex flex-col font-extrabold break-keep">
@@ -1171,7 +1171,7 @@ export default function BlockSection({
               )}
               <strong
                 className={`leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[20px] ${
-                  b.items.length === 3 ? "text-[13px] md:text-[15px]" : "text-[15px]"
+                  b.items.length === 3 ? "text-[15px] md:text-[15px]" : "text-[15px]"
                 }`}
               >
                 {it.title ?? it.desc}
@@ -1184,7 +1184,7 @@ export default function BlockSection({
         // 카드 아래 부연 설명(한국사봄): 흰 박스 안 점 목록(점은 강조 글자색), 왼쪽 정렬
         <ul className="m-0 mt-1 box-border flex list-none flex-col gap-2 rounded-[18px] bg-white px-5 py-4 text-left lg:gap-2.5 lg:rounded-[22px] lg:px-8 lg:py-6">
           {b.notes.map((n) => (
-            <li key={n} className="flex items-start gap-2.5 text-[14px] leading-[1.6] font-medium break-keep text-[#333333] lg:text-[17px]">
+            <li key={n} className="flex items-start gap-2.5 text-[15px] leading-[1.6] font-medium break-keep text-[#333333] lg:text-[17px]">
               {/* 점: 첫 줄 가운데(줄 높이 1.6em 의 절반 - 점 반지름 3px) */}
               <span className="mt-[calc(0.8em-3px)] h-1.5 w-1.5 flex-none rounded-full" style={{ background: ink }} aria-hidden="true" />
               <span className="min-w-0">{n}</span>
@@ -1238,7 +1238,7 @@ export default function BlockSection({
               {/* 'Point.1' 라벨: 아이콘 카드(참깨한글)에서는 아이콘이 대신하므로 생략 */}
               {!it.icon && (
                 <span
-                  className="rounded-[6px] px-2 py-0.5 text-[12px] font-extrabold tracking-[0.02em] text-white lg:text-[13px]"
+                  className="rounded-[6px] px-2 py-0.5 text-[15px] font-extrabold tracking-[0.02em] text-white lg:text-[15px]"
                   style={{ background: t.dark }}
                 >
                   {it.label}
@@ -1252,7 +1252,7 @@ export default function BlockSection({
               {/* 설명: descEm 부분은 더 굵게(b.accentEm 이면 강조 글자색, 아니면 같은 진한 글자) */}
               {it.desc && (
                 <p
-                  className={`m-0 leading-[1.6] font-semibold break-keep text-[#1F1F1F] lg:text-[17px] ${b.row ? "text-[13px] md:text-[15px]" : "text-[15px]"}`}
+                  className={`m-0 leading-[1.6] font-semibold break-keep text-[#1F1F1F] lg:text-[17px] ${b.row ? "text-[15px] md:text-[15px]" : "text-[15px]"}`}
                 >
                   {it.descEm && it.desc.includes(it.descEm) ? (
                     <>
@@ -1308,7 +1308,7 @@ export default function BlockSection({
                 {it.title}
               </strong>
               {it.desc && (
-                <p className="m-0 text-[14px] leading-[1.55] break-keep lg:text-[16px]" style={{ color: it.em ? onA : "#444444" }}>
+                <p className="m-0 text-[15px] leading-[1.55] break-keep lg:text-[16px]" style={{ color: it.em ? onA : "#444444" }}>
                   {it.desc}
                 </p>
               )}
@@ -1323,10 +1323,10 @@ export default function BlockSection({
           {b.groups.map((g) => (
             <div key={g.label} className="flex flex-col gap-2.5 lg:gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full px-3.5 py-1 text-[14px] font-extrabold lg:text-[16px]" style={{ background: t.accent, color: onA }}>
+                <span className="rounded-full px-3.5 py-1 text-[15px] font-extrabold lg:text-[16px]" style={{ background: t.accent, color: onA }}>
                   {g.label}
                 </span>
-                {g.note && <span className="text-[12px] text-[#6B6B6B] lg:text-[13px]">{g.note}</span>}
+                {g.note && <span className="text-[15px] text-[#6B6B6B] lg:text-[15px]">{g.note}</span>}
               </div>
               <ol
                 className={`m-0 grid list-none grid-cols-2 gap-2 p-0 lg:gap-3 ${g.items.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}
@@ -1339,7 +1339,7 @@ export default function BlockSection({
                     style={{ borderColor: `${t.accent}26` }}
                   >
                     <span
-                      className="flex h-6 w-6 flex-none items-center justify-center rounded-full text-[12px] font-bold lg:h-7 lg:w-7 lg:text-[13px]"
+                      className="flex h-6 w-6 flex-none items-center justify-center rounded-full text-[15px] font-bold lg:h-7 lg:w-7 lg:text-[15px]"
                       style={{ background: `${t.accent}14`, color: `${t.accent}B3` }}
                       aria-hidden="true"
                     >
@@ -1360,12 +1360,12 @@ export default function BlockSection({
             <div key={g.label} className="flex flex-col gap-3 rounded-[18px] p-5 lg:flex-row lg:items-center lg:gap-6 lg:rounded-[22px] lg:p-7" style={{ background: t.soft }}>
               <div className="flex flex-none items-center gap-2 lg:w-[130px] lg:flex-col lg:items-start lg:gap-1">
                 <span
-                  className="rounded-full px-3.5 py-1 text-[14px] font-extrabold lg:text-[16px]"
+                  className="rounded-full px-3.5 py-1 text-[15px] font-extrabold lg:text-[16px]"
                   style={{ background: t.accent, color: onA }}
                 >
                   {g.label}
                 </span>
-                {g.note && <span className="text-[12px] text-[#6B6B6B] lg:text-[13px]">{g.note}</span>}
+                {g.note && <span className="text-[15px] text-[#6B6B6B] lg:text-[15px]">{g.note}</span>}
               </div>
               <ol className="m-0 flex list-none flex-wrap items-center gap-x-1.5 gap-y-2 p-0">
                 {g.items.map((s, i) => (
@@ -1375,7 +1375,7 @@ export default function BlockSection({
                         ›
                       </span>
                     )}
-                    <span className="rounded-[10px] bg-white px-3 py-2 text-[14px] font-semibold break-keep text-[#1F1F1F] lg:text-[16px]">{s}</span>
+                    <span className="rounded-[10px] bg-white px-3 py-2 text-[15px] font-semibold break-keep text-[#1F1F1F] lg:text-[16px]">{s}</span>
                   </li>
                 ))}
               </ol>
@@ -1391,7 +1391,7 @@ export default function BlockSection({
               {tb.caption && <h3 className="m-0 text-[16px] font-extrabold break-keep lg:text-[19px]" style={{ color: t.dark }}>{tb.caption}</h3>}
               {/* 좁은 화면: 표만 가로 스크롤 */}
               <div className="overflow-x-auto rounded-[14px] border border-solid border-[#E5E5E5]">
-                <table className="w-full min-w-[560px] border-collapse text-center text-[13px] leading-[1.45] break-keep lg:text-[15px]">
+                <table className="w-full min-w-[560px] border-collapse text-center text-[15px] leading-[1.45] break-keep lg:text-[15px]">
                   {tb.head.length > 0 && (
                     <thead>
                       <tr style={{ background: t.dark }}>

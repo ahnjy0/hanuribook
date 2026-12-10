@@ -28,13 +28,13 @@ export default function CourseListSection({ items }: Props) {
                 {/* 라벨: 분야(맨 앞, 진한 특강색으로 채운 알약 + 흰 굵은 글자) → 대상(흰 알약 + 특강색 글자) */}
                 <div className="flex flex-wrap items-center gap-1.5 lg:gap-2">
                   <span
-                    className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] leading-[1.5] font-extrabold lg:px-4.5 lg:py-2 lg:text-[16px]"
+                    className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[15px] leading-[1.5] font-extrabold lg:px-4.5 lg:py-2 lg:text-[16px]"
                     style={{ background: c.fieldBg ?? c.badge, color: c.fieldFg ?? c.badgeFg }}
                   >
                     {c.field}
                   </span>
                   <span
-                    className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[13px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
+                    className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[15px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
                     style={{ color: c.ink }}
                   >
                     {c.age}
@@ -54,7 +54,7 @@ export default function CourseListSection({ items }: Props) {
                 {/* 상세 페이지로 이동(데이터 href — 상세 페이지가 생기기 전까지는 자리표시 "#").
                     버튼 색은 카드마다 다르지 않게 진한 베이지(마우스오버 시 더 진하게)로 통일, 버튼명은 '분야명 상세보기'(예: 한글 상세보기) */}
                 <SmartLink
-                  className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full bg-[#8C6E4A] px-5 text-[14px] font-bold text-white no-underline transition-colors duration-300 hover:bg-[#6E5436] lg:h-11 lg:px-6 lg:text-[15px]"
+                  className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full bg-[#8C6E4A] px-5 text-[15px] font-bold text-white no-underline transition-colors duration-300 hover:bg-[#6E5436] lg:h-11 lg:px-6 lg:text-[15px]"
                   href={c.href}
                 >
                   {c.field} 상세보기 ›

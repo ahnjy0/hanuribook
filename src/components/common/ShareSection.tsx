@@ -74,7 +74,7 @@ async function copyText(text: string) {
 
 // 버튼: 동그란 아이콘 + 아래 작은 이름. 마우스오버 시 아이콘이 살짝 위로
 const BTN =
-  "group flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-0 font-[family-name:inherit] text-[12px] font-semibold text-[#555555] lg:gap-2 lg:text-[13px]";
+  "group flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-0 font-[family-name:inherit] text-[15px] font-semibold text-[#555555] lg:gap-2 lg:text-[15px]";
 const CIRCLE =
   "flex h-12 w-12 items-center justify-center rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.08)] transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none lg:h-14 lg:w-14";
 
@@ -134,7 +134,7 @@ export default function ShareSection() {
         </h2>
         {/* 복사 완료 등 알림: 있을 때만 제목 아래 주황 글자로(비어 있으면 숨김). 화면낭독기에도 읽힘 */}
         <p
-          className="m-0 text-[14px] font-medium break-keep text-[#C2410C] empty:hidden lg:text-[16px]"
+          className="m-0 text-[15px] font-medium break-keep text-[#C2410C] empty:hidden lg:text-[16px]"
           role="status"
           aria-live="polite"
         >

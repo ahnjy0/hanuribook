@@ -14,7 +14,7 @@ export default function ClassSection({ d }: { d: ElementaryCourse }) {
         <h2 className="mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-class">
           {d.classTitle}
         </h2>
-        <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
+        <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[18px]">
           {d.classDesc[0]}
           <br />
           {d.classDesc[1]}
@@ -34,12 +34,12 @@ export default function ClassSection({ d }: { d: ElementaryCourse }) {
               <span className="text-[30px] leading-none font-extrabold tracking-[-0.03em] lg:text-[40px]">
                 {i + 1}
               </span>
-              <span className="text-[13px] font-bold lg:text-[15px]">차시</span>
+              <span className="text-[15px] font-bold lg:text-[15px]">차시</span>
             </span>
             {/* 번호와 제목 사이 짧은 구분선 */}
             <span className="h-[2px] w-6 rounded-full" style={{ background: d.accent }} aria-hidden="true" />
             <strong className="text-[16px] break-keep text-[#1F1F1F] lg:text-[19px]">{l.title}</strong>
-            <span className="text-[13px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{l.desc}</span>
+            <span className="text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{l.desc}</span>
           </li>
         ))}
       </ol>

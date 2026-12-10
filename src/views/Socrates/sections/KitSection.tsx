@@ -46,9 +46,9 @@ export default function KitSection() {
           {KIT.map((it) => (
             <li key={it.name} className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="h-1.5 w-1.5 flex-none rounded-[50%]" style={{ background: ACCENT }} aria-hidden="true" />
-              <strong className="text-[13px] lg:text-[15px]">{it.name}</strong>
+              <strong className="text-[15px] lg:text-[15px]">{it.name}</strong>
               {/* 보충 표시(별매 등): 이름 옆 작은 회색 글자 */}
-              {it.sub && <span className="text-[12px] text-[#555555] lg:text-[13px]">({it.sub})</span>}
+              {it.sub && <span className="text-[15px] text-[#555555] lg:text-[15px]">({it.sub})</span>}
             </li>
           ))}
         </ul>

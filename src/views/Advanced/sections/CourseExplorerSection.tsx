@@ -88,14 +88,14 @@ export default function CourseExplorerSection({ tabs }: Props) {
                 </span>
                 {/* 학년 라벨: 초등정규와 같은 크기·여백(모바일 13px·데스크톱 16px) */}
                 <span
-                  className="relative inline-flex items-center self-start rounded-full bg-white px-3.5 py-1.5 text-[13px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
+                  className="relative inline-flex items-center self-start rounded-full bg-white px-3.5 py-1.5 text-[15px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
                   style={{ color: c.badge }}
                 >
                   {c.grade}
                 </span>
                 {/* 제목: 프로그램 구분 + 과정명 */}
                 <h2 className="relative m-0 flex flex-col text-[#1F1F1F]">
-                  <span className="text-[14px] font-bold lg:text-[17px]" style={{ color: c.badge }}>
+                  <span className="text-[15px] font-bold lg:text-[17px]" style={{ color: c.badge }}>
                     {c.series}
                   </span>
                   <span className="text-[23px] leading-[1.25] font-extrabold tracking-[-0.03em] lg:text-[32px]">
@@ -109,7 +109,7 @@ export default function CourseExplorerSection({ tabs }: Props) {
                   {c.slogan}
                 </p>
                 <SmartLink
-                  className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full px-5 text-[14px] font-bold text-white no-underline lg:h-11 lg:px-6 lg:text-[15px]"
+                  className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full px-5 text-[15px] font-bold text-white no-underline lg:h-11 lg:px-6 lg:text-[15px]"
                   style={{ background: c.badge }}
                   href={c.href}
                 >{`${c.label} 상세보기 ›`}</SmartLink>

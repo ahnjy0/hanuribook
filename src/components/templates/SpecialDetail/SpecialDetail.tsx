@@ -38,7 +38,7 @@ export default function SpecialDetail(props: SpecialDetailProps) {
                   onClick={tb.pick}
                 >
                   <span className="text-[15px] font-extrabold lg:text-[17px]">{tb.label}</span>
-                  <span className="text-[11px] font-semibold opacity-85 lg:text-[12px]">{tb.tag}</span>
+                  <span className="text-[15px] font-semibold opacity-85 lg:text-[15px]">{tb.tag}</span>
                 </button>
               ))}
             </div>

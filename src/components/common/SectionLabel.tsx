@@ -12,7 +12,7 @@ type Props = {
 
 // lg 크기에도 lg:text-[16px]을 함께 붙여, 본문 글자를 데스크톱에서 키우는 공통 규칙(globals.css)이 18px로 바꾸지 않게 함
 const SIZE = {
-  md: "px-3.5 text-[13px] lg:text-[16px]",
+  md: "px-3.5 text-[15px] lg:text-[16px]",
   lg: "px-4 text-[16px] lg:text-[16px]",
 };
 

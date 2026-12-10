@@ -41,7 +41,7 @@ export default function BodySection({ p, steps }: Props) {
               key={i}
               className="rounded-[16px] border border-[#FBE7DA] bg-[#FFF7F1] px-2.5 py-4 text-center"
             >
-              <span className="block text-[12px] font-bold text-[#C2410C]">{`${s.n}차시`}</span>
+              <span className="block text-[15px] font-bold text-[#C2410C]">{`${s.n}차시`}</span>
               <strong className="text-[15px]">{s.t}</strong>
             </li>
           ))}

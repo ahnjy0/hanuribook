@@ -39,7 +39,7 @@ export default function FeaturesSection() {
             </span>
             <div>
               <strong className="block text-[16px] leading-[1.4] break-keep lg:text-[19px]">{f.title}</strong>
-              <p className="mx-0 mt-1.5 mb-0 text-[14px] leading-[1.65] break-keep text-[#333333] lg:mt-2.5 lg:text-[16px]">
+              <p className="mx-0 mt-1.5 mb-0 text-[15px] leading-[1.65] break-keep text-[#333333] lg:mt-2.5 lg:text-[16px]">
                 {f.desc}
               </p>
             </div>

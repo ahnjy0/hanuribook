@@ -77,11 +77,11 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
                 </div>
                 <div className="flex flex-1 flex-col items-center px-0.5 pt-4 pb-2 lg:px-3 lg:pt-5 lg:pb-3">
                   <strong className="text-[17px] text-[#1F1F1F] lg:text-[22px]">{b.title}</strong>
-                  <span className="mt-0.5 text-[14px] font-bold lg:text-[18px]" style={{ color: d.accent }}>
+                  <span className="mt-0.5 text-[15px] font-bold lg:text-[18px]" style={{ color: d.accent }}>
                     {b.grade}
                   </span>
                   <span className="my-3 h-px w-full bg-[#EEEEEE] lg:my-4" aria-hidden="true" />
-                  <span className="block text-[13px] leading-[1.55] break-keep text-[#333333] lg:text-[17px]">
+                  <span className="block text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[17px]">
                     {b.goal}
                   </span>
                 </div>

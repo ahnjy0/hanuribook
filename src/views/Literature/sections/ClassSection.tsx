@@ -48,14 +48,14 @@ export default function ClassSection() {
             {/* 차시 번호 박스 + 차시명 */}
             <div className="flex items-center gap-3">
               <span
-                className="flex h-8 flex-none items-center justify-center rounded-[9px] px-2.5 text-[14px] font-extrabold whitespace-nowrap text-white lg:h-10 lg:rounded-[11px] lg:px-3 lg:text-[16px]"
+                className="flex h-8 flex-none items-center justify-center rounded-[9px] px-2.5 text-[15px] font-extrabold whitespace-nowrap text-white lg:h-10 lg:rounded-[11px] lg:px-3 lg:text-[16px]"
                 style={{ background: LIT.accent }}
               >
                 {l.n}차시
               </span>
               <strong className="text-[17px] font-extrabold text-[#1F1F1F] lg:text-[20px]">{l.title}</strong>
             </div>
-            <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
+            <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
           </li>
         ))}
       </ol>
