@@ -206,8 +206,8 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     sloganSub: "인성과 창의성의 출발점은 독서",
     slogan: "다양한 독서 경험 쌓기",
     books: [
-      { title: "독서리더 1", grade: "초등 3학년", goal: "다양한 독서 경험하기", src: "https://cdn.hanuribook.com/img/hanuribook/level3_01.png", w: 261, h: 341 },
-      { title: "독서리더 2", grade: "초등 4학년", goal: "교과 배경 지식 쌓기", src: "https://cdn.hanuribook.com/img/hanuribook/level3_02.png", w: 602, h: 820 },
+      { title: "독서리더 1", grade: "초등 3학년", goal: "다양한 독서 경험하기", src: "https://cdn.hanuribook.com/img/cover/level3_01.jpg", w: 400, h: 533 },
+      { title: "독서리더 2", grade: "초등 4학년", goal: "교과 배경 지식 쌓기", src: "https://cdn.hanuribook.com/img/cover/level3_02.jpg", w: 400, h: 533 },
     ],
     // 모바일·태블릿: 두 줄 / 데스크톱: 한 줄
     goalTitle: ["교과 배경지식을 쌓는", "문학 · 비문학 읽기"],
@@ -218,7 +218,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
       "교과 관련 도서를 읽고 배경지식 확장하기",
       "토의 · 토론의 형식을 익히며 주제에 대해 토의 · 토론하기",
     ],
-    kitImg: { src: "https://cdn.hanuribook.com/img/program/level3_set_3.png", w: 900, h: 326 },
+    kitImg: { src: "https://cdn.hanuribook.com/img/cover/level3_set.png", w: 900, h: 326 },
     kit: KIT,
     classTitle: "독해와 서술, 논리와 추론",
     classDesc: CLASS_DESC,
@@ -263,8 +263,8 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     sloganSub: "융합적 사고력의 기본은 논리",
     slogan: "논리적으로 토론하고 논술하기",
     books: [
-      { title: "논리리더 1", grade: "초등 5학년", goal: "논리적 사고력 키우기", src: "https://cdn.hanuribook.com/img/hanuribook/level4_01.png", w: 258, h: 341 },
-      { title: "논리리더 2", grade: "초등 6학년", goal: "논리적 사고력 완성하기", src: "https://cdn.hanuribook.com/img/hanuribook/level4_02.png", w: 607, h: 822 },
+      { title: "논리리더 1", grade: "초등 5학년", goal: "논리적 사고력 키우기", src: "https://cdn.hanuribook.com/img/cover/level4_01.jpg", w: 400, h: 533 },
+      { title: "논리리더 2", grade: "초등 6학년", goal: "논리적 사고력 완성하기", src: "https://cdn.hanuribook.com/img/cover/level4_02.jpg", w: 400, h: 533 },
     ],
     // 모바일·태블릿: 두 줄 / 데스크톱: 한 줄
     goalTitle: ["근거로 설득하는", "서술형 글쓰기 학습"],
@@ -275,7 +275,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
       "주어진 주제를 비판적으로 분석하고 통합적으로 사고하여 실전 토의 · 토론하기",
       "교과 관련 도서를 읽어 지식을 확장하고 비판적 사고력 기르기",
     ],
-    kitImg: { src: "https://cdn.hanuribook.com/img/program/level4_set_3.png", w: 900, h: 303 },
+    kitImg: { src: "https://cdn.hanuribook.com/img/cover/level4_set.png", w: 900, h: 302 },
     kit: KIT,
     kitNote: "중학교 과정을 준비하기 위해 논리리더2의 7월~12월 필독서는 고전으로 구성됩니다.",
     classTitle: "토론과 논술, 창의와 비판",

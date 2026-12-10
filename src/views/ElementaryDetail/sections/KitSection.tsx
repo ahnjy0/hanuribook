@@ -20,19 +20,21 @@ export default function KitSection({ d }: { d: ElementaryCourse }) {
           매월 새로운 교재와 엄선된 필독서로 수업합니다.
         </p>
       </div>
-      <div className="mt-1.5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
+      {/* 교재 구성 카드(유아정규와 같은 배치): 회색 카드 하나 안에 교재 세트 이미지 + 항목 목록을 함께 넣음
+          - 모바일: 이미지(위) → 목록(아래) / 데스크톱: 이미지(왼쪽) · 목록(오른쪽) */}
+      <div className="relative mt-1.5 grid grid-cols-1 gap-5 overflow-hidden rounded-[20px] bg-[#F7F7F8] p-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:rounded-[28px] lg:p-10">
         <img
-          className="block h-auto w-full"
+          className="relative block h-auto w-full"
           src={d.kitImg.src}
           width={d.kitImg.w}
           height={d.kitImg.h}
           alt="매월 교재 구성: 워크북, 필독서, 단편 도서, 활동 자료"
           loading="lazy"
         />
-        <div className="relative rounded-[20px] bg-[#F7F7F8] p-5">
-          {/* 장식 캐릭터: 카드 안 오른쪽 아래. 글자 뒤에 깔림 */}
+        <div className="relative">
+          {/* 장식 캐릭터: 카드 오른쪽 아래 구석. 글자 뒤에 깔림 */}
           <img
-            className="pointer-events-none absolute right-4 bottom-4 block h-20 w-auto select-none lg:right-6 lg:bottom-5 lg:h-32"
+            className="pointer-events-none absolute right-0 bottom-0 block h-20 w-auto select-none lg:h-32"
             src={d.cha?.kit?.src ?? "https://cdn.hanuribook.com/img/hanuribook/ele_cha_02.png"}
             width={d.cha?.kit?.w ?? 683}
             height={d.cha?.kit?.h ?? 650}
