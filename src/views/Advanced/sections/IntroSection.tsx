@@ -4,7 +4,7 @@ export default function IntroSection() {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-2 px-5 pt-7 lg:gap-3 lg:pt-16"
       aria-labelledby="a-h"
     >
-      <h1 className="m-0 text-[24px] leading-[1.35] font-extrabold lg:text-[30px]" id="a-h">
+      <h1 className="m-0 text-[28px] leading-[1.35] font-extrabold lg:text-[36px]" id="a-h">
         {/* 핵심어 포인트 칼라: 단기특강 전체 타이틀과 같은 스타일 */}
         {"맞춤형 "}
         <span className="text-[#D94E0F]">통합 사회 학습</span>

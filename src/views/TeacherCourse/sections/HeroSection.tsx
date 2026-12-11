@@ -9,7 +9,7 @@ export default function HeroSection() {
     <section className="rounded-t-none rounded-b-[32px] bg-[#FFEDE0] px-0 pt-9 pb-10 lg:pt-14 lg:pb-16" aria-labelledby="tc-h">
       <div className="mx-auto my-0 box-border grid max-w-[1200px] grid-cols-1 items-start gap-5 px-5 lg:grid-cols-2 lg:gap-10">
         <div className="flex flex-col items-start gap-3 text-left lg:gap-4">
-          <h1 className="m-0 animate-card-rise motion-reduce:animate-none text-[26px] leading-[1.35] font-extrabold break-keep text-[#1F1F1F] lg:text-[38px]" id="tc-h">
+          <h1 className="m-0 animate-card-rise motion-reduce:animate-none text-[28px] leading-[1.35] font-extrabold break-keep text-[#1F1F1F] lg:text-[36px]" id="tc-h">
             <span className="text-[#D94E0F]">한우리 지도교사</span>가 되기 위한
             <br />
             필수 코스

@@ -4,7 +4,7 @@ export default function IntroSection() {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-2.5 px-5 pt-7 lg:gap-3 lg:pt-16"
       aria-labelledby="s-h"
     >
-      <h1 className="m-0 text-[24px] leading-[1.35] font-extrabold lg:text-[30px]" id="s-h">
+      <h1 className="m-0 text-[28px] leading-[1.35] font-extrabold lg:text-[36px]" id="s-h">
         짧고 굵게,
         <br />
         {"필요한 역량만 "}
