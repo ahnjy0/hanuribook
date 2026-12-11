@@ -400,8 +400,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       {
         kind: "effects",
         label: "학습 효과",
-        title: "한글 완전 정복",
-        desc: "한글 기초부터 완전 학습까지,\n초등 입학 전 필요한 읽기 역량을 확실히 길러요.",
+        // "|": 모바일에서만 줄바꿈
+        title: "쉽게 깨치고,|자신 있게 읽고 쓰는 한글",
         numbered: true,
         items: [
           { text: "체계적인 한글 학습으로 문해력 기초를 다져요.", em: "문해력 기초" },

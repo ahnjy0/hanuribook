@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import SectionTitle from "@/views/Socrates/sections/SectionTitle";
 import SectionLabel from "@/components/common/SectionLabel";
 import CheckIcon from "@/components/common/CheckIcon";
@@ -115,10 +115,16 @@ const ICONS: Record<"points" | "steps" | "flow" | "tables", ReactNode> = {
 };
 
 /** 칸 안 \n 을 줄로 나눠 보여 줌 */
+// 줄바꿈: "\n" 은 항상 줄바꿈, "|" 는 모바일·태블릿에서만 줄바꿈(데스크톱은 한 줄로 이어짐)
 const lines = (s: string) =>
   s.split("\n").map((l, i) => (
     <span key={i} className="block">
-      {l}
+      {l.split("|").map((part, j) => (
+        <Fragment key={j}>
+          {j > 0 && <br className="lg:hidden" />}
+          {j > 0 ? ` ${part.trimStart()}` : part.trimEnd()}
+        </Fragment>
+      ))}
     </span>
   ));
 
