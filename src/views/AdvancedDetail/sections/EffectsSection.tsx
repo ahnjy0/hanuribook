@@ -54,7 +54,7 @@ export default function EffectsSection({ d, program }: { d: AdvancedCourse; prog
         </div>
         {d.effPics ? (
           // 효과 카드(그림 강조): 항목마다 교재 지면 그림을 크게, 누르면 모달로 크게 보기
-          <EffectPicCards effects={d.effects} pics={d.effPics} accent={d.accent} />
+          <EffectPicCards effects={d.effects} pics={d.effPics} accent={d.accent} strong={d.strong} />
         ) : (
         /* 효과 카드 3개: 알약 모양(양끝 둥근) 카드 + 왼쪽 동그라미 번호(01~03) + 오른쪽 설명. 한 줄에 하나씩 */
         <ol className="relative mx-auto my-0 flex w-full max-w-[900px] list-none flex-col gap-2.5 p-0 lg:gap-3.5">
