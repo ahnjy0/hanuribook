@@ -11,11 +11,9 @@ type Props = Pick<ProgramDetailVals, "p"> & {
     /** 과정 강조색의 진한 톤(히어로 핵심 문구용) */
     strong?: string;
   };
-  /** 정보 카드 오른쪽 아래에 카드 앞으로 겹쳐 보이는 장식 그림(예: 과학탐탐 실험 도구) */
-  deco?: { src: string; w: number; h: number };
 };
 
-export default function HeroSection({ p, kit, deco }: Props) {
+export default function HeroSection({ p, kit }: Props) {
   // 초등심화 상세: 전체 과정 이동 버튼 없음, 학년 라벨은 공통 섹션 라벨(유아정규 라벨과 같은 알약 모양)
   const adv = p.group === "advanced";
   // 유아정규식 타이틀(보조 문구가 있는 페이지, 예: 과학탐탐): 유아정규 히어로처럼 한 단 가운데 정렬
@@ -51,9 +49,9 @@ export default function HeroSection({ p, kit, deco }: Props) {
       <dl
         // 스타일: 흰 박스 안에 줄을 위에서 아래로(세로 정렬), 구분선 없이 줄 간격으로 구분.
         // 항목명은 강조색 연한 바탕의 알약 라벨(같은 너비) → 내용과 한눈에 구분
-        // 테두리: 과정 강조색 25%(#RRGGBB + 40) — 연한 히어로 바탕 위에서 박스 경계가 또렷하게
-        className={`m-0 box-border grid-cols-1 gap-2.5 rounded-[18px] border-[1.5px] border-solid bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5 ${cls}`}
-        style={{ borderColor: `${kit?.accent ?? "#6B6B6B"}40` }}
+        // 테두리: 과정 강조색 60%(#RRGGBB + 99), 2px — 연한 히어로 바탕 위에서 박스 경계가 또렷하게
+        className={`m-0 box-border grid-cols-1 gap-2.5 rounded-[18px] border-2 border-solid bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5 ${cls}`}
+        style={{ borderColor: `${kit?.accent ?? "#6B6B6B"}99` }}
       >
         {rows.map(([k, v]) => (
           <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
@@ -217,25 +215,9 @@ export default function HeroSection({ p, kit, deco }: Props) {
           )}
           {/* 수업 정보 — 모바일·태블릿: 교재 이미지 아래
               가운데 정렬(과학탐탐): 교재 이미지처럼 아래에서 떠오르며 나타남(card-rise) — 이미지(0.15초) 다음 0.3초 뒤 차례로. 동작 줄이기 설정 시 없음 */}
-          {center ? (
-            // 정보 카드 + 장식 그림(deco): 그림은 카드 오른쪽 아래 모서리에 걸쳐 카드 앞에 표시(장식이라 화면 읽기 프로그램에서 숨김)
-            <div className="relative w-full max-w-[640px]">
-              {infoBox("grid w-full animate-card-rise [animation-delay:300ms] motion-reduce:animate-none")}
-              {deco && (
-                <img
-                  className="pointer-events-none absolute -right-3 -bottom-10 block h-auto w-[96px] animate-card-rise [animation-delay:450ms] motion-reduce:animate-none lg:-right-40 lg:-bottom-12 lg:w-[190px]"
-                  style={{ animationFillMode: "both" }}
-                  src={deco.src}
-                  width={deco.w}
-                  height={deco.h}
-                  alt=""
-                  aria-hidden="true"
-                />
-              )}
-            </div>
-          ) : (
-            infoBox("grid lg:hidden")
-          )}
+          {center
+            ? infoBox("grid w-full max-w-[640px] animate-card-rise [animation-delay:300ms] motion-reduce:animate-none")
+            : infoBox("grid lg:hidden")}
         </div>
       </div>
     </section>

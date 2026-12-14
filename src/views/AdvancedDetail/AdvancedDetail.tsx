@@ -23,7 +23,7 @@ export default function AdvancedDetail({ program }: { program: AdvancedId }) {
     <div className="flex min-h-screen w-full flex-col bg-white font-pretendard tracking-[-0.02em] text-[#1F1F1F]">
       <Header active="program" sub={p.sub} crumbs={p.crumbs} />
       <main className="flex-[1_0_auto]">
-        <HeroSection p={p} kit={d.heroKit ? { items: d.kit, img: d.kitImg, accent: d.accent, strong: d.strong } : undefined} deco={d.heroDeco} />
+        <HeroSection p={p} kit={d.heroKit ? { items: d.kit, img: d.kitImg, accent: d.accent, strong: d.strong } : undefined} />
         <FeaturesSection d={d} />
         {/* 교재 구성 섹션: 히어로에 교재 구성을 보여 주는 과정(heroKit, 예: 과학탐탐)은 중복이라 생략 */}
         {!d.heroKit && <KitSection d={d} />}

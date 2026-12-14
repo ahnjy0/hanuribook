@@ -16,8 +16,6 @@ export type AdvancedCourse = {
   strong: string;
   /** true 면 히어로에 표지 대신 교재 구성 이미지 + 교재 구성 상세 목록을 보여 줌(예: 과학탐탐) */
   heroKit?: boolean;
-  /** 히어로 정보 카드 오른쪽 아래에 겹쳐 보이는 장식 그림(있을 때만) */
-  heroDeco?: { src: string; w: number; h: number };
   /** 프로그램 특징: 제목 두 줄(모바일 두 줄, 데스크톱 한 줄), 특징 3개와 각 아이콘 */
   featTitle?: [string] | [string, string]; // 두 덩어리면 모바일 두 줄 / 데스크톱 한 줄. 없으면 제목 없이 라벨 + 카드만
   features: { sub?: string; text: string; icon: FeatureIcon }[]; // sub: 위 작은 보조 문구, text: 아래 강조 문구
@@ -33,12 +31,14 @@ export type AdvancedCourse = {
   flowName: string;
   /** 흐름 박스 제목의 '수업' 뒤 구분(예: "(인물편)" → "역사 독서 수업(인물편)은 이렇게 진행돼요") */
   flowTag?: string;
-  /** 수업 흐름 박스 왼쪽 위 장식 캐릭터(없으면 기본 advance_cha_02) */
+  /** 수업 흐름 박스 왼쪽 위 장식 캐릭터(없으면 기본 advance_cha_03) */
   flowCha?: { src: string; w: number; h: number; cls?: string }; // cls: 크기·위치 조정(없으면 기본)
   flow: { title: string; desc: string[] }[];
   /** 학습 효과 */
   effTitle: string;
   effDesc: (string | string[])[]; // classDesc 와 같은 규칙(배열로 묶은 줄은 데스크톱에서 한 줄)
+  /** 학습 효과 띠 오른쪽 아래 배경 그림(있으면 분야 아이콘 대신, 옅게) */
+  effImg?: { src: string; w: number; h: number };
   effects: string[][]; // 카드마다 줄 목록: 모바일은 줄마다 줄바꿈, 데스크톱은 한 줄로 이어 씀. 한 덩어리면 모바일에서도 자연스럽게 줄바꿈
   faqs: FaqItem[];
 };
@@ -60,7 +60,7 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#E5F4F4",
     strong: "#1F5E60", // 진한 민트(핵심 문구 · 강조 카드 글자)
     heroKit: true,
-    heroDeco: { src: "https://cdn.hanuribook.com/img/icon/science.png", w: 800, h: 732 }, // 실험 도구(플라스크 · 비커 · 시험관)
+    effImg: { src: "https://cdn.hanuribook.com/img/icon/science.png", w: 800, h: 732 }, // 학습 효과 배경: 실험 도구 그림
     featTitle: ["비주얼씽킹을 통한", "과학 핵심 개념 및 어휘 이해"],
     features: [
       { text: "과학 기초 개념과 용어 이해", icon: "mindmap" },

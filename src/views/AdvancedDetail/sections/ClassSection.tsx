@@ -59,18 +59,20 @@ export default function ClassSection({ d }: { d: AdvancedCourse }) {
 
       {/* 핵심 차시 수업 흐름 */}
       <div
-        className="relative mt-12 flex flex-col gap-3.5 rounded-[20px] p-5 lg:mt-20 lg:gap-5 lg:rounded-[24px] lg:p-8"
+        className={`relative flex flex-col gap-3.5 rounded-[20px] p-5 lg:gap-5 ${d.flowCha ? "mt-12 lg:mt-20" : "mt-[84px] lg:mt-24"}  lg:rounded-[24px] lg:p-8`}
+        // 위 여백: 기본 캐릭터(크게)는 박스 위로 많이 올라오므로 넓게
         style={{ background: d.soft }}
       >
         {/* 장식 캐릭터: 박스 왼쪽 위 모서리에 걸쳐 위로 살짝 올라옴(제목은 가운데라 겹치지 않음) */}
         <img
           className={`pointer-events-none absolute left-3 z-10 block w-auto select-none lg:left-6 ${
-            d.flowCha?.cls ?? "-top-[52px] h-16 lg:-top-[78px] lg:h-24"
+            // 크기·위치: 과정별 지정(cls) → 과정별 캐릭터는 이전 기본 크기(64/96px) → 기본 캐릭터(advance_cha_03)는 크게(96/144px)
+            d.flowCha ? (d.flowCha.cls ?? "-top-[52px] h-16 lg:-top-[78px] lg:h-24") : "-top-[80px] h-24 lg:-top-[92px] lg:h-36"
           }`}
           // 과정별 캐릭터(flowCha), 없으면 기본 캐릭터
-          src={d.flowCha?.src ?? "https://cdn.hanuribook.com/img/hanuribook/advance_cha_02.png"}
-          width={d.flowCha?.w ?? 372}
-          height={d.flowCha?.h ?? 314}
+          src={d.flowCha?.src ?? "https://cdn.hanuribook.com/img/hanuribook/advance_cha_03.png"}
+          width={d.flowCha?.w ?? 456}
+          height={d.flowCha?.h ?? 381}
           alt=""
           aria-hidden="true"
           loading="lazy"
