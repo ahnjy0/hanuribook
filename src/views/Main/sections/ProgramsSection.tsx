@@ -64,13 +64,25 @@ export default function ProgramsSection({ progTabs, progs }: Props) {
               >
                 {/* 대상 연령 박스: '초등 1·2학년' → 초등 / 1·2학년 처럼 첫 단어와 나머지를 두 줄로.
                     띄어쓰기 없이 긴 연령('예비중·중등')은 가운뎃점 뒤에서 나눔 → 예비중· / 중등 */}
+                {/* 교재 표지(정규)는 배경 박스 없이 표지만 크게 */}
                 <span
-                  className="flex size-16 flex-none flex-col items-center justify-center rounded-[16px] text-center text-[13px] leading-[1.25] font-extrabold tracking-[-0.03em] lg:size-18 lg:text-[14px]"
-                  style={{ background: p.tone.soft, color: p.tone.fg ?? p.tone.ink }}
-                  aria-hidden={p.icon ? true : undefined}
+                  className={`flex flex-none flex-col items-center justify-center text-center text-[13px] leading-[1.25] font-extrabold tracking-[-0.03em] lg:text-[14px] ${
+                    p.cover ? "" : "size-16 rounded-[16px] lg:size-18"
+                  }`}
+                  style={p.cover ? undefined : { background: p.tone.soft, color: p.tone.fg ?? p.tone.ink }}
+                  aria-hidden={p.icon || p.cover ? true : undefined}
                 >
-                  {/* 아이콘이 있으면(정규 심화) 아이콘만, 분야가 있으면(특강) 분야 글자만 — 둘 다 학년은 제목 위 글자로 */}
-                  {p.icon ? (
+                  {/* 교재 표지가 있으면(정규) 표지만, 아이콘이 있으면(정규 심화) 아이콘만, 분야가 있으면(특강) 분야 글자만 — 연령·학년은 제목 위로 */}
+                  {p.cover ? (
+                    <img
+                      className="block h-[84px] w-auto rounded-[4px] lg:h-[96px]"
+                      src={p.cover}
+                      width={400}
+                      height={533}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : p.icon ? (
                     <span className="flex [&_svg]:size-8 lg:[&_svg]:size-9">
                       <CourseIcon id={ADVANCED_ICON_ID[p.icon]} color={p.tone.ink} />
                     </span>
@@ -92,6 +104,15 @@ export default function ProgramsSection({ progTabs, progs }: Props) {
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   {/* 제목 위 작은 글자(연령 박스와 같은 색): 정규 심화 · 특강 탭은 학년(박스에는 아이콘 · 분야) */}
+                  {/* 정규(교재 표지): 연령은 둥근 라벨 */}
+                  {p.cover && (
+                    <span
+                      className="self-start rounded-full px-2.5 py-0.5 text-[13px] leading-[1.4] font-bold lg:text-[14px]"
+                      style={{ background: p.tone.soft, color: p.tone.fg ?? p.tone.ink }}
+                    >
+                      {p.age}
+                    </span>
+                  )}
                   {(p.field || p.icon) && (
                     <span className="text-[13px] leading-[1.3] font-bold lg:text-[14px]" style={{ color: p.tone.ink }}>
                       {p.age}
