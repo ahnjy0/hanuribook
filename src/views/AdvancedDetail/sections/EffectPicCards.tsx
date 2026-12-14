@@ -10,11 +10,24 @@ type Pic = NonNullable<AdvancedCourse["effPics"]>[number];
  * - 카드: 위 교재 지면 그림(크게) → 아래 번호 + 설명. 모바일 한 줄에 하나, 태블릿 2열, 데스크톱 3열
  * - 카드를 누르면 모달로 그림을 크게 보여 줌(기본 <dialog>: Esc 닫기 · 포커스 가두기는 브라우저가 처리)
  * - 바깥(어두운 배경) 클릭 · 닫기 버튼으로 닫힘, 열려 있는 동안 뒤 페이지 스크롤 잠금
+ * - 모바일(768px 미만)은 모달로 봐도 그림이 크게 커지지 않아 크게 보기 기능 없음: 돋보기 숨김, 카드는 누를 수 없는 일반 카드
  */
 export default function EffectPicCards({ effects, pics, accent, strong }: { effects: string[][]; pics: Pic[]; accent: string; strong: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [idx, setIdx] = useState<number | null>(null);
   const open = idx !== null;
+  // 크게 보기 가능 여부: 화면 폭 768px 이상(태블릿 · 데스크톱)일 때만. 처음 그릴 때는 모바일 기준(false)
+  const [canZoom, setCanZoom] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => {
+      setCanZoom(mq.matches);
+      if (!mq.matches) setIdx(null); // 화면이 좁아지면 열린 모달 닫기
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const d = ref.current;
@@ -35,16 +48,11 @@ export default function EffectPicCards({ effects, pics, accent, strong }: { effe
       <ol className="relative mx-auto my-0 grid w-full list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {effects.map((lines, i) => {
           const pic = pics[i];
-          return (
-            <li key={lines[0]} className="flex">
-              <button
-                type="button"
-                className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border-0 bg-white p-0 text-left font-[family-name:inherit] text-inherit shadow-[0_10px_24px_rgba(0,0,0,0.06)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(0,0,0,0.10)] lg:rounded-[28px]"
-                aria-haspopup="dialog"
-                aria-label={`${no(i)} ${lines.join(" ")} — 교재 그림 크게 보기`}
-                onClick={() => setIdx(i)}
-                disabled={!pic}
-              >
+          const zoom = canZoom && !!pic;
+          const cardCls =
+            "group flex w-full flex-col overflow-hidden rounded-[24px] border-0 bg-white p-0 text-left font-[family-name:inherit] text-inherit shadow-[0_10px_24px_rgba(0,0,0,0.06)] lg:rounded-[28px]";
+          const body = (
+            <>
                 {/* 그림: 둥근 모서리 + 연한 강조색 테두리, 위쪽(제목 부분)이 보이게 잘라 카드 폭 가득. 오른쪽 아래 돋보기(크게 보기) 표시 */}
                 <span className="relative block p-3 pb-0 lg:p-4 lg:pb-0">
                   {pic && (
@@ -58,6 +66,7 @@ export default function EffectPicCards({ effects, pics, accent, strong }: { effe
                       loading="lazy"
                     />
                   )}
+                  {zoom && (
                   <span
                     className="absolute right-5 bottom-2 flex h-9 w-9 items-center justify-center rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.15)] transition-transform duration-300 group-hover:scale-110 lg:right-6 lg:bottom-2.5 lg:h-10 lg:w-10"
                     // 돋보기: 강조색 바탕 + 흰 아이콘(교체)
@@ -69,6 +78,7 @@ export default function EffectPicCards({ effects, pics, accent, strong }: { effe
                       <path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5" />
                     </svg>
                   </span>
+                  )}
                 </span>
                 {/* 번호 + 설명: 큰 강조색 숫자(영문 'POINT' 작은 라벨 포함)와 짧은 강조선 → 아래 설명 */}
                 <span className="flex flex-col gap-2 px-5 pt-5 pb-6 lg:gap-2.5 lg:px-7 lg:pt-6 lg:pb-8">
@@ -83,7 +93,25 @@ export default function EffectPicCards({ effects, pics, accent, strong }: { effe
                   <span className="block h-[3px] w-8 rounded-full" style={{ background: `${accent}66` }} aria-hidden="true" />
                   <span className="text-[16px] leading-[1.6] font-bold break-keep text-[#1F1F1F] lg:text-[17px]">{lines.join(" ")}</span>
                 </span>
-              </button>
+            </>
+          );
+          return (
+            <li key={lines[0]} className="flex">
+              {zoom ? (
+                // 태블릿 · 데스크톱: 누르면 그림 크게 보기 모달
+                <button
+                  type="button"
+                  className={`${cardCls} cursor-pointer transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(0,0,0,0.10)]`}
+                  aria-haspopup="dialog"
+                  aria-label={`${no(i)} ${lines.join(" ")} — 교재 그림 크게 보기`}
+                  onClick={() => setIdx(i)}
+                >
+                  {body}
+                </button>
+              ) : (
+                // 모바일: 누를 수 없는 일반 카드
+                <div className={cardCls}>{body}</div>
+              )}
             </li>
           );
         })}
@@ -100,18 +128,21 @@ export default function EffectPicCards({ effects, pics, accent, strong }: { effe
           if (e.target === e.currentTarget) setIdx(null);
         }}
       >
-        <div className="flex min-h-16 flex-none items-center justify-between gap-3 border-0 border-b border-solid border-[#EFEFEF] py-3 pr-3 pl-5">
-          <h2 className="font-pretendard m-0 flex items-center gap-2.5 text-[15px] leading-[1.45] font-extrabold break-keep text-[#1F1F1F] lg:text-[17px]" id="eff-pic-title">
+        {/* 제목줄: 카드와 같은 스타일 — 큰 강조색 번호 + 'POINT' 라벨 + 짧은 강조선 → 아래 설명 */}
+        <div className="flex flex-none items-start justify-between gap-3 border-0 border-b border-solid border-[#EFEFEF] py-4 pr-3 pl-5 lg:py-5 lg:pl-7">
+          <h2 className="font-pretendard m-0 flex flex-col gap-2 break-keep" id="eff-pic-title">
             {idx !== null && (
               <>
-                <span
-                  className="flex h-8 w-8 flex-none items-center justify-center rounded-[9px] text-[13px] font-extrabold"
-                  style={{ background: `${accent}26`, color: strong }}
-                  aria-hidden="true"
-                >
-                  {no(idx)}
+                <span className="flex items-end gap-2" aria-hidden="true">
+                  <span className="text-[30px] leading-none font-extrabold tracking-[-0.02em] lg:text-[36px]" style={{ color: accent }}>
+                    {no(idx)}
+                  </span>
+                  <span className="mb-1 text-[12px] font-bold tracking-[0.12em] lg:text-[13px]" style={{ color: strong }}>
+                    POINT
+                  </span>
                 </span>
-                {effects[idx].join(" ")}
+                <span className="block h-[3px] w-8 rounded-full" style={{ background: `${accent}66` }} aria-hidden="true" />
+                <span className="text-[16px] leading-[1.55] font-bold text-[#1F1F1F] lg:text-[18px]">{effects[idx].join(" ")}</span>
               </>
             )}
           </h2>
