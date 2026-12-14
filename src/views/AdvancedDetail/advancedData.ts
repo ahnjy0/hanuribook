@@ -39,7 +39,9 @@ export type AdvancedCourse = {
   effDesc: (string | string[])[]; // classDesc 와 같은 규칙(배열로 묶은 줄은 데스크톱에서 한 줄)
   /** 학습 효과 띠 오른쪽 아래 배경 그림(있으면 분야 아이콘 대신, 옅게) */
   effImg?: { src: string; w: number; h: number };
-  effects: string[][]; // 카드마다 줄 목록: 모바일은 줄마다 줄바꿈, 데스크톱은 한 줄로 이어 씀. 한 덩어리면 모바일에서도 자연스럽게 줄바꿈
+  effects: string[][];
+  /** 학습 효과 항목별 그림(있으면 그림을 크게 보여 주는 카드 디자인, effects 와 같은 순서) */
+  effPics?: { src: string; w: number; h: number }[]; // 카드마다 줄 목록: 모바일은 줄마다 줄바꿈, 데스크톱은 한 줄로 이어 씀. 한 덩어리면 모바일에서도 자연스럽게 줄바꿈
   faqs: FaqItem[];
 };
 
@@ -96,6 +98,11 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
       ["주제와 관련된 교과서 내용을 정리하며", "과학 개념과 어휘를 쉽게 익힙니다."],
       ["3학년 과학 단원 학습과 동일하게 구성된", "커리큘럼으로 과학 지식과 탐구력을 키웁니다."],
       ["교과 연계 독서논술, 토의 · 토론하며", "교과 학습력과 사고력을 키웁니다."],
+    ],
+    effPics: [
+      { src: "https://cdn.hanuribook.com/img/cover/advance_book_01.jpg", w: 1019, h: 582 },
+      { src: "https://cdn.hanuribook.com/img/cover/advance_book_02.jpg", w: 1031, h: 611 },
+      { src: "https://cdn.hanuribook.com/img/cover/advance_book_03.jpg", w: 971, h: 661 },
     ],
     faqs: [
       {

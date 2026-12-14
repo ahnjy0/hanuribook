@@ -2,6 +2,7 @@ import SectionLabel from "@/components/common/SectionLabel";
 import { CourseIcon } from "@/views/Advanced/sections/CourseExplorerSection";
 import type { AdvancedCourse, AdvancedId } from "../advancedData";
 import DescLines from "./DescLines";
+import EffectPicCards from "./EffectPicCards";
 
 /** 상세 과정 id → 초등심화 전체 카드의 분야 아이콘 id(과학=플라스크, 한국사=기와지붕, 지리=지도, 세계사=지구본) */
 const ICON_ID: Record<AdvancedId, string> = { science: "sci", history: "kh", geo: "geo", world: "wh" };
@@ -51,7 +52,11 @@ export default function EffectsSection({ d, program }: { d: AdvancedCourse; prog
             <DescLines lines={d.effDesc} />
           </p>
         </div>
-        {/* 효과 카드 3개: 알약 모양(양끝 둥근) 카드 + 왼쪽 동그라미 번호(01~03) + 오른쪽 설명. 한 줄에 하나씩 */}
+        {d.effPics ? (
+          // 효과 카드(그림 강조): 항목마다 교재 지면 그림을 크게, 누르면 모달로 크게 보기
+          <EffectPicCards effects={d.effects} pics={d.effPics} accent={d.accent} />
+        ) : (
+        /* 효과 카드 3개: 알약 모양(양끝 둥근) 카드 + 왼쪽 동그라미 번호(01~03) + 오른쪽 설명. 한 줄에 하나씩 */
         <ol className="relative mx-auto my-0 flex w-full max-w-[900px] list-none flex-col gap-2.5 p-0 lg:gap-3.5">
           {d.effects.map((lines, i) => (
             <li key={lines[0]} className="flex items-center gap-3.5 rounded-full bg-white py-3 pr-6 pl-3 lg:gap-6 lg:py-3.5 lg:pr-10 lg:pl-3.5">
@@ -74,6 +79,7 @@ export default function EffectsSection({ d, program }: { d: AdvancedCourse; prog
             </li>
           ))}
         </ol>
+        )}
       </div>
     </section>
   );
