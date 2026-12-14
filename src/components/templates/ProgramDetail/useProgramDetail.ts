@@ -33,7 +33,7 @@ const PROGRAMS: {
     slogan: "비판적 미디어 읽기, 실전 찬반토론 및 중등 서술형 완벽 대비", tags: "#찬반토론  #미디어리터러시  #중등논술대비",
     long: "비문학과 미디어 텍스트를 비판적으로 읽고, 근거를 갖춘 찬반 토론과 논술 쓰기로 중학교 서술형·수행평가를 준비합니다.",
     points: ["뉴스·광고 등 미디어를 비판적으로 읽어요", "근거를 들어 주장하는 찬반 토론에 익숙해져요", "중학교 서술형·수행평가를 미리 준비해요"], steps: ["비문학 독해", "미디어 읽기", "찬반 토론", "논술 쓰기"] },
-  { id: "science", group: "advanced", href: PATHS.DetailScience, title: "과학탐탐", grade: "초등 3학년", focus: "", tint: "#CBE8D4", img: "실험 관찰 노트를 쓰는 아이", src: "https://cdn.hanuribook.com/img/hanuribook/advance_01.png",
+  { id: "science", group: "advanced", href: PATHS.DetailScience, title: "과학탐탐", grade: "초등 3학년", focus: "", tint: "#CDE9E9", img: "실험 관찰 노트를 쓰는 아이", src: "https://cdn.hanuribook.com/img/hanuribook/advance_01.png",
     label: "과학 독서 프로그램",
     // 히어로 타이틀 로고(글자 제목 대신)
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_01.png", w: 540, h: 280 },

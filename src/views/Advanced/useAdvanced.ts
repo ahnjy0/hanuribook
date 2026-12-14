@@ -4,7 +4,7 @@ import { PATHS } from "@/routes";
 // series: 제목 위 프로그램 구분 / label: 과정명 / slogan: 카드 한 줄 설명 / tint·badge·line: 카드 배경·강조·테두리색 / href: 상세 페이지
 const COURSES = [
   {
-    id: "sci", series: "과학 독서 프로그램", label: "과학탐탐", grade: "초등 3학년", tint: "#E6F4EA", badge: "#1F7A4C", line: "#C4E3CE", href: PATHS.DetailScience,
+    id: "sci", series: "과학 독서 프로그램", label: "과학탐탐", grade: "초등 3학년", tint: "#E5F4F4", badge: "#3F9EA0", line: "#C2E3E3", href: PATHS.DetailScience,
     img: "실험 관찰 노트를 쓰는 아이", short: "과학 도서 탐구와 실험 관찰 글쓰기",
     slogan: "과학 기초 탐구 역량 기르기",
     desc: "과학 교과와 연계된 도서를 읽고 관찰·실험 활동을 통해 원리를 이해한 뒤, 탐구 보고서와 설명문으로 정리합니다.",
