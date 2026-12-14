@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import AppShell from "@/components/common/AppShell";
+import { SITE_TITLE } from "@/routes";
+import { SITE_DESCRIPTION, SITE_URL, pageMeta } from "@/seo";
 import "@/styles/globals.css";
 
+// 기본 메타 정보(페이지에서 따로 정하지 않으면 사용). 공유 미리보기 상대 경로는 SITE_URL 기준으로 완성됨
 export const metadata: Metadata = {
-  title: "한우리독서토론논술",
+  metadataBase: new URL(SITE_URL),
+  ...pageMeta(SITE_TITLE, SITE_DESCRIPTION),
 };
 
 export const viewport: Viewport = {
