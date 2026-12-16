@@ -31,8 +31,9 @@ export default function Header(props: HeaderProps) {
         <Link className="flex items-center no-underline" href="/">
           <img className="block h-7.5 w-auto" src={logoImg.src} alt="한우리독서토론논술 홈" />
         </Link>
+        {/* 전체 메뉴 버튼: 연한 회색 바탕의 둥근 네모(테두리 없음) 안에 세 줄 */}
         <button
-          className="-mr-2.5 flex h-11 w-11 cursor-pointer items-center justify-center border-0 bg-transparent"
+          className="-mr-1 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border-0 bg-[#F2F2F2] transition-colors duration-200 hover:bg-[#E8E8E8]"
           aria-label={menuLabel}
           aria-expanded={menuExp}
           onClick={toggleMenu}
@@ -40,15 +41,15 @@ export default function Header(props: HeaderProps) {
           {menuClosed && (
             <svg
               aria-hidden="true"
-              width="24"
-              height="24"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#1F1F1F"
               strokeWidth="2"
               strokeLinecap="round"
             >
-              <path d="M4 7h16M4 12h16M4 17h16" />
+              <path d="M6 7.5h12M6 12h12M6 16.5h12" />
             </svg>
           )}
           {menuOpen && (

@@ -91,9 +91,66 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             p.title
           )}
         </h1>
+        {/* 교재 나열(heroBooks, 예: 참깨한글 3권): 로고 아래. 눕힌(평면) 표지를 부채꼴로 펼쳐 겹침
+            — 가운데 권이 맨 앞 · 똑바로, 양옆 권은 아래 가운데를 축으로 바깥쪽으로 기울고(±10도) 조금 낮게 → 위로 둥근 굴곡
+            그림자: 바닥 그림자 없이, 가운데 권 양옆(겹친 부분)에만 옅게
+            모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
+        {p.heroBooks && (
+          <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+            <div className="relative pt-[64%]">
+              {p.heroBooks.map((b, i) => {
+                const n = p.heroBooks!.length;
+                const mid = (n - 1) / 2;
+                const off = i - mid; // 가운데에서 몇 권 떨어졌는지(-1, 0, 1)
+                return (
+                  <img
+                    key={b.src}
+                    className={`absolute box-border block aspect-[448/602] h-auto w-[40%] origin-bottom animate-book-in rounded-[4px] border border-solid border-[rgba(0,0,0,0.1)] object-cover motion-reduce:animate-none ${
+                      off === 0 ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.18),8px_0_12px_-6px_rgba(0,0,0,0.18)]" : ""
+                    }`}
+                    style={{
+                      left: `${30 + off * 27}%`,
+                      top: `${Math.abs(off) * 7}%`,
+                      rotate: `${off * 10}deg`,
+                      zIndex: n - Math.abs(off) * 2,
+                      animationDelay: `${500 + i * 500}ms`,
+                    }}
+                    src={b.src}
+                    width={b.w}
+                    height={b.h}
+                    alt={`${p.title} ${i + 1}권 교재 표지`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
         {p.titleSub && <p className="m-0 -mt-1 text-[15px] font-semibold break-keep text-[#555555] lg:text-[17px]">{p.titleSub}</p>}
-        {/* 핵심 문구: 굵은 진한 글자(밑줄 없음) */}
-        <p className="m-0 text-[18px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[26px]">{p.slogan}</p>
+        {/* 핵심 문구 — sloganEm 이 있으면: 손글씨 글꼴(알림장)로 크게, 강조 부분은 강조 글자색 + 둥근 형광펜 바탕,
+            양옆에 강조색 반짝이 장식(화면 읽기 프로그램에서 숨김)
+            없으면: 굵은 진한 글자(밑줄 없음) */}
+        {p.sloganEm && p.slogan.includes(p.sloganEm) ? (
+          <p className="m-0 mt-1 flex items-center justify-center gap-2 font-allimjang text-[21px] leading-[1.45] break-keep text-[#2B2B2B] lg:mt-2 lg:gap-3.5 lg:text-[32px]">
+            <svg className="h-4 w-4 flex-none lg:h-6 lg:w-6" viewBox="0 0 24 24" aria-hidden="true" style={{ fill: t.accent }}>
+              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
+            </svg>
+            <span>
+              {p.slogan.split(p.sloganEm)[0]}
+              <strong
+                className="rounded-[10px] px-1.5 font-normal [box-decoration-break:clone] lg:px-2"
+                style={{ color: inkOf(t), background: `linear-gradient(transparent 55%, ${t.hi}B3 55%)` }}
+              >
+                {p.sloganEm}
+              </strong>
+              {p.slogan.split(p.sloganEm).slice(1).join(p.sloganEm)}
+            </span>
+            <svg className="h-4 w-4 flex-none lg:h-6 lg:w-6" viewBox="0 0 24 24" aria-hidden="true" style={{ fill: t.accent }}>
+              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
+            </svg>
+          </p>
+        ) : (
+          <p className="m-0 text-[18px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[26px]">{p.slogan}</p>
+        )}
         {p.badges && (
           <ul className="m-0 mt-1 flex list-none flex-wrap justify-center gap-1.5 p-0 lg:gap-2">
             {p.badges.map((b) => (

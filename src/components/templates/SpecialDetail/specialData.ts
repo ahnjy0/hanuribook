@@ -180,8 +180,11 @@ export type SpecialProgram = {
   eyebrow?: string; // 제목 위 문구(없으면 표시 안 함)
   title: string;
   logo?: SpecialImage; // 있으면 히어로 제목 자리에 로고 이미지(대체 글 = title)
+  heroBooks?: SpecialImage[]; // 히어로 로고 아래 교재 나열(왼쪽 권이 맨 앞, 조금씩 겹침, 오른쪽에서 차례로 미끄러져 나타남)
   titleSub?: string; // 제목 아래 작은 문구
   slogan: string; // 핵심 문구
+  // 있으면 핵심 문구를 흰 둥근 말풍선 안에 담고, 이 부분(slogan 안 글자 그대로)을 강조 글자색 + 형광펜 밑줄로 강조
+  sloganEm?: string;
   badges?: string[];
   info: [string, string][]; // 수업 정보 [항목, 내용] — 내용 안 \n 은 줄바꿈
   // 히어로 과정 카드(있으면 초등정규 어휘리더 히어로처럼: 가운데 라벨(tag) → 제목 → 핵심 문구 → 2열 카드, 정보 박스 대신)
@@ -241,7 +244,13 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     },
     title: "참깨 한글",
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_ko.png", w: 572, h: 380 },
+    heroBooks: [
+      { src: "https://cdn.hanuribook.com/img/cover/ko_01.png", w: 448, h: 602 },
+      { src: "https://cdn.hanuribook.com/img/cover/ko_02.png", w: 452, h: 598 },
+      { src: "https://cdn.hanuribook.com/img/cover/ko_03.png", w: 448, h: 597 },
+    ],
     slogan: "책을 읽으며 한글을 재미있게 깨치는 한글 프로그램",
+    sloganEm: "한글을 재미있게 깨치는",
     info: [
       ["대상", "5~7세"],
       ["학습 기간", "3개월"],

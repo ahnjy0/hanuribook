@@ -49,6 +49,19 @@
   /* 헤더 전체 메뉴: 모바일은 오른쪽에서 들어오는 서랍, 데스크톱은 위에서 내려오는 패널 */
   --animate-menu-in: menuIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-menu-down: menuDown 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* 단기특강 히어로 교재 나열: 오른쪽(120px)에서 미끄러지며 나타남 — 권마다 0.5초씩 늦게(지연은 각 요소 style) */
+  --animate-book-in: bookIn 1s ease-in-out both;
+
+  @keyframes bookIn {
+    from {
+      translate: 120px 0;
+      opacity: 0;
+    }
+    to {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
 
   @keyframes menuIn {
     from {
