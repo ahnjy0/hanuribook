@@ -101,18 +101,20 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
               {p.heroBooks.map((b, i) => {
                 const n = p.heroBooks!.length;
                 const mid = (n - 1) / 2;
-                const off = i - mid; // 가운데에서 몇 권 떨어졌는지(-1, 0, 1)
+                const off = i - mid; // 가운데에서 몇 권 떨어졌는지(3권: -1, 0, 1 / 2권: -0.5, 0.5)
+                // 맨 앞 권: 가운데 권(홀수) · 짝수면 가운데 두 권 중 왼쪽 권
+                const front = i === Math.floor(mid);
                 return (
                   <img
                     key={b.src}
                     className={`absolute box-border block aspect-[448/602] h-auto w-[40%] origin-bottom animate-book-in rounded-[4px] border border-solid border-[rgba(0,0,0,0.1)] object-cover motion-reduce:animate-none ${
-                      off === 0 ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.18),8px_0_12px_-6px_rgba(0,0,0,0.18)]" : ""
+                      front ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.18),8px_0_12px_-6px_rgba(0,0,0,0.18)]" : ""
                     }`}
                     style={{
                       left: `${30 + off * 27}%`,
                       top: `${Math.abs(off) * 7}%`,
                       rotate: `${off * 10}deg`,
-                      zIndex: n - Math.abs(off) * 2,
+                      zIndex: n * 2 - Math.abs(off) * 4 - (off > 0 ? 1 : 0), // 가운데일수록 앞, 같은 거리면 왼쪽 권이 앞
                       animationDelay: `${500 + i * 500}ms`,
                     }}
                     src={b.src}

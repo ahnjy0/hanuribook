@@ -440,7 +440,13 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       band: 671,
       opacity: 0.05,
     },
-    slogan: "교과서 필수 어휘 집중 학습",
+    // 히어로 교재 나열(참깨한글과 같은 부채꼴 배치 · 모션) — 2권: 왼쪽(1권)이 앞
+    heroBooks: [
+      { src: "https://cdn.hanuribook.com/img/cover/special6_01.jpg", w: 400, h: 552 },
+      { src: "https://cdn.hanuribook.com/img/cover/special6_02.jpg", w: 400, h: 551 },
+    ],
+    slogan: "초등 어휘력 향상 프로그램",
+    sloganEm: "어휘력 향상",
     info: [
       ["대상", "초등 2~4학년"],
       ["수업 기간", "2개월(8차시)"],
