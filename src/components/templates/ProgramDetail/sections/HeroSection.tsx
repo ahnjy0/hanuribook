@@ -143,7 +143,7 @@ export default function HeroSection({ p, kit }: Props) {
                     {/* 설명글(핵심 문구): 과정 강조색의 진한 톤(과학탐탐 #1F5E60 · 한국사 #7C2D12 · 지리 #1E3A70 · 세계사 #44287F) */}
                     {/* 스타일: 장식 없이 진한 강조색 굵은 글자만 */}
                     <span
-                      className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[30px]"
+                      className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]"
                       style={{ color: kit?.strong ?? kit?.accent ?? "#1F1F1F" }}
                     >
                       {p.slogan}

@@ -34,11 +34,11 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
         </h1>
         {/* 설명글: 두 줄 모두 같은 스타일(22/30px 굵게 — 다른 프로그램 히어로 설명글과 통일). 글자색은 배경에 맞춰 과정별로 */}
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
-          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[30px]" style={{ color: d.heroStrong }}>
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]" style={{ color: d.heroStrong }}>
             {d.sloganSub}
           </span>
           <span
-            className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[30px]"
+            className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]"
             style={{ color: d.heroStrong }}
           >
             {d.slogan}

@@ -74,10 +74,10 @@ export default function HeroSection() {
             보조 문구 + 핵심 문구(크고 굵게) */}
        
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
-          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[28px]">
             상상력과 언어 감각 키워주는
           </span>
-          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[28px]">
             창의독서 프로그램
           </span>
         </p>

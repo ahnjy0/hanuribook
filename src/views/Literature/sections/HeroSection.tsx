@@ -36,7 +36,7 @@ export default function HeroSection() {
           />
         </h1>
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[28px]">
             심층 독서 · 논구술로 <span style={{ color: LIT.accent }}>내신 · 입시 대비</span>
           </span>
         </p>
