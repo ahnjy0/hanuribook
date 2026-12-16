@@ -1,7 +1,18 @@
 /**
- * 중고등정규 히어로: 유아정규 히어로와 같은 정렬(가운데 정렬, 라벨 → 제목 → 보조 문구 + 핵심 문구 → 이미지)
+ * 중고등정규 히어로: 유아정규 히어로와 같은 정렬(가운데 정렬, 제목 → 설명글 → 교재 → 교재 구성 박스)
  * 색: 중등 페이지 주요 색 부드러운 퍼플 — 배경은 차분한 보라(#45366F, 흰 글자가 잘 읽히는 밝기), 강조는 밝은 보라
  */
+
+// 히어로 교재 3권(소크라테스 1~3단계 표지) — 단기특강 비문학(똑독해) 히어로와 같은 부채꼴 배치 · 모션
+const BOOKS = [
+  { src: "https://cdn.hanuribook.com/img/cover/level5_01.jpg", w: 400, h: 533 },
+  { src: "https://cdn.hanuribook.com/img/cover/level5_02.jpg", w: 400, h: 533 },
+  { src: "https://cdn.hanuribook.com/img/cover/level5_03.jpg", w: 400, h: 533 },
+];
+
+// 교재 구성(예전 본문 '교재 구성' 섹션 내용 — 히어로 정보 박스로 옮김)
+const KIT = "워크북 1권, 필독서 2권, 보조 필독서(별매), 포트폴리오";
+
 export default function HeroSection() {
   return (
     <section
@@ -20,24 +31,53 @@ export default function HeroSection() {
             alt="소크라테스"
           />
         </h1>
-        {/* 설명글: 보조 문구 + 핵심 문구(크고 굵게) — 유아정규 히어로 설명과 같은 구성 */}
+        {/* 설명글: 핵심 문구(크고 굵게) — 다른 프로그램 히어로 설명글과 같은 스타일 */}
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-
           <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-white lg:text-[28px]">
             중등 내신 대비 <span className="text-[#D6C8FA]">단계별 독해 훈련</span>
           </span>
         </p>
-        {/* 교재 표지 이미지(소크라테스 교과독서·심화독서·통합독서, 584×343 투명 PNG)
-            모션: 로고 다음에 아래에서 떠오르며 나타남(card-rise, 0.3초 뒤 — 다른 상세 히어로 교재와 같은 순서) */}
-        <div className="w-full max-w-[584px] animate-card-rise motion-reduce:animate-none" style={{ animationDelay: "300ms" }}>
-          <img
-            className="block h-auto w-full"
-            src="https://cdn.hanuribook.com/img/hanuribook/middle_book.png"
-            width={584}
-            height={343}
-            alt="소크라테스 교재 표지: 중등 교과독서, 심화독서, 통합독서"
-          />
+        {/* 교재 나열: 단기특강 비문학(똑독해) 히어로와 같음 — 눕힌 표지를 부채꼴로 펼쳐 겹침
+            가운데 권(2단계)이 맨 앞 · 똑바로, 양옆 권은 아래 가운데를 축으로 바깥쪽으로 기울고(±10도) 조금 낮게
+            모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
+        <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+          <div className="relative pt-[64%]">
+            {BOOKS.map((b, i) => {
+              const n = BOOKS.length;
+              const mid = (n - 1) / 2;
+              const off = i - mid;
+              const front = i === Math.floor(mid);
+              return (
+                <img
+                  key={b.src}
+                  className={`absolute box-border block aspect-[448/602] h-auto w-[40%] origin-bottom animate-book-in rounded-[4px] border border-solid border-[rgba(0,0,0,0.1)] object-cover motion-reduce:animate-none ${
+                    front ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.25),8px_0_12px_-6px_rgba(0,0,0,0.25)]" : ""
+                  }`}
+                  style={{
+                    left: `${30 + off * 27}%`,
+                    top: `${Math.abs(off) * 7}%`,
+                    rotate: `${off * 10}deg`,
+                    zIndex: n * 2 - Math.abs(off) * 4 - (off > 0 ? 1 : 0),
+                    animationDelay: `${500 + i * 500}ms`,
+                  }}
+                  src={b.src}
+                  width={b.w}
+                  height={b.h}
+                  alt={`소크라테스 ${i + 1}단계 교재 표지`}
+                />
+              );
+            })}
+          </div>
         </div>
+        {/* 교재 구성: 흰 박스 안에 왼쪽 알약 라벨 · 오른쪽 내용(단기특강 히어로 정보 박스와 같은 모양) */}
+        <dl className="mx-0 mt-3 mb-0 box-border grid w-full max-w-[600px] grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:mt-4 lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5">
+          <div className="box-border flex items-center gap-3 text-left lg:gap-4">
+            <dt className="box-border inline-flex w-[84px] flex-none items-center justify-center rounded-full bg-[#F3F0FA] py-1 text-[15px] leading-[1.5] font-bold text-[#5B4596] lg:w-[96px] lg:text-[15px]">
+              교재 구성
+            </dt>
+            <dd className="m-0 min-w-0 text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{KIT}</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
