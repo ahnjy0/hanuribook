@@ -232,13 +232,13 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     // 태그: 로고 '참깨'의 살구 핑크 바탕 + 흰 글자
     tagTone: { bg: "#E0654F", fg: "#FFFFFF" },
     // 히어로 배경 패턴: 45도 회전. 폭 500px(높이 약 666px) 이미지의 아래쪽 440px만 띠로 잘라 가로 반복 → 띠를 쌓아 회전
-    // (위쪽 약 31%(≈207px)에 있는 '참깨 한글' 글자는 띠 밖으로 잘림), 글이 잘 읽히게 옅게(불투명도 3%)
+    // (위쪽 약 31%(≈207px)에 있는 '참깨 한글' 글자는 띠 밖으로 잘림), 글이 잘 읽히게 옅게(불투명도 5%)
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/ko_03.png",
       size: "500px auto",
       position: "left bottom",
       repeat: "repeat-x",
-      opacity: 0.03,
+      opacity: 0.05,
       rotate: 45,
       band: 440,
     },
@@ -430,7 +430,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     // 가로로 긴 로고라 기본보다 조금 작게
     logoCls: "h-24 lg:h-36",
     // 히어로 배경 패턴: 참깨한글과 같이 45도 회전. 다다어휘 표지(폭 500px, 높이 약 671px)를 통째로 띠(671px)로 가로 반복 → 띠를 쌓아 회전
-    // 글이 잘 읽히게 옅게(불투명도 3%)
+    // 글이 잘 읽히게 옅게(불투명도 5%)
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special6.png",
       size: "500px auto",
@@ -438,7 +438,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       repeat: "repeat-x",
       rotate: 45,
       band: 671,
-      opacity: 0.03,
+      opacity: 0.05,
     },
     // 히어로 교재 나열(참깨한글과 같은 부채꼴 배치 · 모션) — 2권: 왼쪽(1권)이 앞
     heroBooks: [
@@ -546,7 +546,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special3_01.png", w: 582, h: 248 },
     // 로고: 기본보다 작게
     logoCls: "h-20 lg:h-[120px]",
-    // 히어로 배경 패턴: 다다어휘와 같이 45도 회전. 똑독해 3호 표지(원본 393×525 → 폭 500px, 높이 약 668px)를 통째로 띠(668px)로 가로 반복 → 띠를 쌓아 회전, 옅게(불투명도 3%)
+    // 히어로 배경 패턴: 다다어휘와 같이 45도 회전. 똑독해 3호 표지(원본 393×525 → 폭 500px, 높이 약 668px)를 통째로 띠(668px)로 가로 반복 → 띠를 쌓아 회전, 옅게(불투명도 5%)
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special3_03.png",
       size: "500px auto",
@@ -554,7 +554,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       repeat: "repeat-x",
       rotate: 45,
       band: 668,
-      opacity: 0.03,
+      opacity: 0.05,
     },
     // 히어로 교재 나열(참깨한글 · 다다어휘와 같은 부채꼴 배치 · 모션) — 3권: 가운데(2권)가 앞
     heroBooks: [
@@ -562,7 +562,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/special3_02.jpg", w: 260, h: 345 },
       { src: "https://cdn.hanuribook.com/img/cover/special3_03.jpg", w: 400, h: 544 },
     ],
-    slogan: "똑똑한 초등\n비문학 독해 기본서",
+    slogan: "똑똑한 초등 비문학 독해 기본서",
     sloganEm: "비문학 독해",
     info: [
       ["대상", "초등 고학년(4~6학년)"],
@@ -677,7 +677,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     // 목록 카드 설명과 같은 문구
     slogan: "한국사 집중 대비",
     sloganEm: "한국사",
-    // 히어로 배경 패턴: 한국사람 교재 표지(258×340 → 폭 600px, 높이 약 791px — 다른 특강보다 2배 크게)를 45도 회전해 옅게(3%) 반복
+    // 히어로 배경 패턴: 한국사람 교재 표지(258×340 → 폭 600px, 높이 약 791px — 다른 특강보다 2배 크게)를 45도 회전해 옅게(5%) 반복
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special1_02.png",
       size: "600px auto",
@@ -685,7 +685,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       repeat: "repeat-x",
       rotate: 45,
       band: 791,
-      opacity: 0.03,
+      opacity: 0.05,
     },
     info: [],
     // 히어로: 두 과정 카드(교재 표지 + 과정명 + 수업 정보, 누르면 아래 과정 소개로 이동)
@@ -884,9 +884,9 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     name: "별별문학독해 | 교과문학탐독",
     tag: "문학 집중 프로그램",
     title: "문학 특강",
-    slogan: "중등 교과 및 수능 연계\n작품 분석",
+    slogan: "중등 교과 및 수능 연계 작품 분석",
     sloganEm: "수능 연계",
-    // 히어로 배경 패턴: 별별 문학 독해 교재 표지를 45도 회전해 옅게(3%) 반복 — 다른 단기특강 히어로와 같은 방식
+    // 히어로 배경 패턴: 별별 문학 독해 교재 표지를 45도 회전해 옅게(5%) 반복 — 다른 단기특강 히어로와 같은 방식
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special2_01.png",
       size: "300px auto",
@@ -894,7 +894,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       repeat: "repeat-x",
       rotate: 45,
       band: 394,
-      opacity: 0.03,
+      opacity: 0.05,
     },
     info: [],
     // 히어로: 초등정규 어휘리더처럼 두 과정 카드(누르면 아래 과정 소개로 이동)
@@ -1097,7 +1097,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     // 제목 자리 로고 이미지(대체 글 = title)
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special4.png", w: 921, h: 277 },
     logoCls: "h-20 lg:h-[120px]",
-    // 히어로 배경 패턴: 교재 표지를 45도 회전해 옅게(3%) 반복 — 다른 단기특강 히어로와 같은 방식
+    // 히어로 배경 패턴: 교재 표지를 45도 회전해 옅게(5%) 반복 — 다른 단기특강 히어로와 같은 방식
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special4.png",
       size: "300px auto",
@@ -1105,7 +1105,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       repeat: "repeat-x",
       rotate: 45,
       band: 365,
-      opacity: 0.03,
+      opacity: 0.05,
     },
     // 히어로 교재 나열(참깨한글과 같은 부채꼴 배치 · 모션) — 3권: 가운데(2호)가 앞
     heroBooks: [
@@ -1113,8 +1113,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/special4_02.jpg", w: 400, h: 575 },
       { src: "https://cdn.hanuribook.com/img/cover/special4_03.jpg", w: 400, h: 577 },
     ],
-    slogan: "통합사회 특강",
-    sloganEm: "통합사회",
+    slogan: "고등 사회 교과 프로그램",
+    sloganEm: "사회 교과",
     badges: ["2022 개정 교육과정 적용", "2028 수능 <통합사회> 대비"],
     info: [
       ["대상", "예비고 · 고1"],
