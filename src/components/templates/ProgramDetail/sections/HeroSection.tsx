@@ -75,7 +75,7 @@ export default function HeroSection({ p, kit }: Props) {
       style={{ background: p.tint }}
       aria-labelledby="d-h"
     >
-      <div className={`mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-9 pb-10 lg:pt-16 lg:pb-20" : "pt-5 pb-8"}`}>
+      <div className={`mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-14 pb-10 lg:pt-24 lg:pb-20" : "pt-5 pb-8"}`}>
         {!adv && (
         <SmartLink
           className="inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-semibold text-[#333333] no-underline"
@@ -120,14 +120,6 @@ export default function HeroSection({ p, kit }: Props) {
             {/* 정보 묶음 구분(수업 정보가 있는 페이지, 예: 과학탐탐):
                 ① 제목 + 슬로건 ② 설명 + 태그 ③ (구분선) 대상·학습 기간 — 묶음 안은 촘촘히, 묶음 사이는 넓게 */}
             <div className={`flex flex-col ${center ? "items-center" : ""} ${p.info ? "gap-1.5 lg:gap-2" : "gap-3"}`}>
-              {/* 프로그램 구분 라벨(예: 과학 독서 프로그램): 유아정규·어휘리더 히어로 라벨과 같은 공통 섹션 라벨, 색은 과학탐탐 강조색(초록 글자 + 강조색을 옅게(10%) 깐 반투명 바탕 — 어휘리더 라벨처럼 강조색의 연한 톤), 왼쪽 정렬 */}
-              {p.label && (
-                <div className="mb-1">
-                  <SectionLabel color={kit?.accent ?? "#1F7A4C"} bg={`${kit?.accent ?? "#1F7A4C"}1A`}>
-                    {p.label}
-                  </SectionLabel>
-                </div>
-              )}
               {center ? (
                 // 유아정규 히어로와 같은 타이틀 스타일: 큰 제목(36/56px) → 보조 문구(작고 중간 굵기) + 핵심 문구(크고 굵게)
                 <>
@@ -136,7 +128,7 @@ export default function HeroSection({ p, kit }: Props) {
                         흰 바탕이 있는 로고(과학탐탐)도 배경색에 묻히도록 제목(h1)에 multiply 합성 — 모션(transform)이 h1에 있어 img가 아닌 h1에 줌 */}
                     {p.logo ? (
                       <img
-                        className="mx-auto block h-16 w-auto lg:h-24"
+                        className="mx-auto block h-20 w-auto lg:h-[120px]"
                         src={p.logo.src}
                         width={p.logo.w}
                         height={p.logo.h}

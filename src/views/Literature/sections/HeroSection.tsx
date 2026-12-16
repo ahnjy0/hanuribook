@@ -1,4 +1,3 @@
-import SectionLabel from "@/components/common/SectionLabel";
 import { LIT } from "../theme";
 
 /**
@@ -21,18 +20,15 @@ const INFO: [string, React.ReactNode][] = [
 export default function HeroSection() {
   return (
     <section
-      className="rounded-t-none rounded-b-[32px] bg-[linear-gradient(180deg,#EAF0FA_0%,#D7E2F3_100%)] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
+      className="rounded-t-none rounded-b-[32px] bg-[linear-gradient(180deg,#EAF0FA_0%,#D7E2F3_100%)] px-0 pt-14 pb-10 lg:pt-24 lg:pb-20"
       aria-labelledby="l-h"
     >
       <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
-        <SectionLabel color={LIT.dark} bg="#FFFFFF">
-          고등 정규 프로그램
-        </SectionLabel>
         {/* 제목: 소클 고등 문학 로고 이미지 — 소크라테스처럼 h1 안에 로고, 대체 글로 과정명.
             모션: 페이지가 열릴 때 통통 튀듯 나타남(pop-in) */}
         <h1 className="m-0" id="l-h">
           <img
-            className="mx-auto block h-14 w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-[84px]"
+            className="mx-auto block h-[72px] w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-[104px]"
             src="https://cdn.hanuribook.com/img/hanuribook/logo_level6_02.png"
             width={846}
             height={257}

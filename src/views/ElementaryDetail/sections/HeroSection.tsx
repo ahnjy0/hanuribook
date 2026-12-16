@@ -1,10 +1,9 @@
-import SectionLabel from "@/components/common/SectionLabel";
 import type { ElementaryCourse } from "../elementaryData";
 
 export default function HeroSection({ d }: { d: ElementaryCourse }) {
   return (
     <section
-      className="relative overflow-hidden rounded-t-none rounded-b-[32px] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
+      className="relative overflow-hidden rounded-t-none rounded-b-[32px] px-0 pt-14 pb-10 lg:pt-24 lg:pb-20"
       style={{ background: d.heroBg }}
       aria-labelledby="v-hero"
     >
@@ -16,22 +15,18 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
         aria-hidden="true"
       />
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
-        {/* 섹션 라벨: 아래 섹션들(주요 특징 등)과 같은 공통 라벨 */}
-        <SectionLabel color={d.accent} bg={d.soft}>
-          초등 정규 프로그램
-        </SectionLabel>
         <h1 className="m-0 flex flex-col items-center gap-1 leading-[1.15] font-extrabold text-white" id="v-hero">
           {/* '생각하는 나무' 로고 (237×61)
               모션: 페이지가 열릴 때 로고는 통통 튀듯 나타나고(pop-in), 이어서 과정명이 아래에서 떠오름(card-rise) → 그다음 교재 카드 */}
           <img
-            className="block h-8 w-auto animate-pop-in motion-reduce:animate-none lg:h-12"
+            className="block h-10 w-auto animate-pop-in motion-reduce:animate-none lg:h-[60px]"
             src="https://cdn.hanuribook.com/img/hanuribook/ele_logo.png"
             width={237}
             height={61}
             alt="생각하는 나무"
           />
           <span
-            className="animate-card-rise text-[44px] tracking-[-0.04em] motion-reduce:animate-none lg:text-[72px]"
+            className="animate-card-rise text-[52px] tracking-[-0.04em] motion-reduce:animate-none lg:text-[88px]"
             style={{ animationDelay: "120ms" }}
           >
             {d.name}

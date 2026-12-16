@@ -170,7 +170,7 @@ type SpecialBlockBody =
 export type SpecialProgram = {
   name: string; // 탭 · 브레드크럼에 쓰는 이름
   tag: string; // 히어로 대상 태그
-  logoCls?: string; // 로고 높이 조정(없으면 h-24 lg:h-36)
+  logoCls?: string; // 로고 높이 조정(없으면 h-[120px] lg:h-44)
   // 히어로 배경 이미지(패턴): 히어로 전체를 덮도록 확대(size — CSS background-size), 위치(position), 투명도(opacity)
   // rotate: 회전 각도(있으면 띠(band 높이 px, 이미지 아래쪽만)를 여러 줄 쌓은 큰 판을 회전해 깔기)
   // opacityLg: 데스크톱 불투명도(없으면 opacity)
@@ -182,8 +182,8 @@ export type SpecialProgram = {
   logo?: SpecialImage; // 있으면 히어로 제목 자리에 로고 이미지(대체 글 = title)
   heroBooks?: SpecialImage[]; // 히어로 로고 아래 교재 나열(왼쪽 권이 맨 앞, 조금씩 겹침, 오른쪽에서 차례로 미끄러져 나타남)
   titleSub?: string; // 제목 아래 작은 문구
-  slogan: string; // 핵심 문구
-  // 있으면 핵심 문구를 흰 둥근 말풍선 안에 담고, 이 부분(slogan 안 글자 그대로)을 강조 글자색 + 형광펜 밑줄로 강조
+  slogan: string; // 핵심 문구(안의 \n 은 모바일에서만 줄바꿈 — 데스크톱은 띄어쓰기)
+  // 핵심 문구 안 강조 부분(slogan 안 글자 그대로) — 과정 강조 글자색으로 표시
   sloganEm?: string;
   badges?: string[];
   info: [string, string][]; // 수업 정보 [항목, 내용] — 내용 안 \n 은 줄바꿈
@@ -249,7 +249,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/ko_02.png", w: 452, h: 598 },
       { src: "https://cdn.hanuribook.com/img/cover/ko_03.png", w: 448, h: 597 },
     ],
-    slogan: "책을 읽으며 한글을 재미있게 깨치는 한글 프로그램",
+    slogan: "책을 읽으며\n한글을 재미있게 깨치는 한글 프로그램",
     sloganEm: "한글을 재미있게 깨치는",
     info: [
       ["대상", "5~7세"],
@@ -428,7 +428,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     title: "다다어휘",
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special6.png", w: 518, h: 183 },
     // 가로로 긴 로고라 기본보다 조금 작게
-    logoCls: "h-20 lg:h-28",
+    logoCls: "h-24 lg:h-36",
     // 히어로 배경 패턴: 참깨한글과 같이 45도 회전. 다다어휘 표지(폭 500px, 높이 약 671px)를 통째로 띠(671px)로 가로 반복 → 띠를 쌓아 회전
     // 글이 잘 읽히게 옅게(불투명도 3%)
     heroBg: {
@@ -545,7 +545,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     title: "똑독해",
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special3_01.png", w: 582, h: 248 },
     // 로고: 기본보다 작게
-    logoCls: "h-16 lg:h-24",
+    logoCls: "h-20 lg:h-[120px]",
     // 히어로 배경 패턴: 다다어휘와 같이 45도 회전. 똑독해 3호 표지(원본 393×525 → 폭 500px, 높이 약 668px)를 통째로 띠(668px)로 가로 반복 → 띠를 쌓아 회전, 옅게(불투명도 3%)
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special3_03.png",
@@ -562,7 +562,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/special3_02.jpg", w: 260, h: 345 },
       { src: "https://cdn.hanuribook.com/img/cover/special3_03.jpg", w: 400, h: 544 },
     ],
-    slogan: "똑똑한 초등 비문학 독해 기본서",
+    slogan: "똑똑한 초등\n비문학 독해 기본서",
     sloganEm: "비문학 독해",
     info: [
       ["대상", "초등 고학년(4~6학년)"],
@@ -676,6 +676,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     title: "역사 특강",
     // 목록 카드 설명과 같은 문구
     slogan: "한국사 집중 대비",
+    sloganEm: "한국사",
     // 히어로 배경 패턴: 한국사람 교재 표지(258×340 → 폭 600px, 높이 약 791px — 다른 특강보다 2배 크게)를 45도 회전해 옅게(3%) 반복
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special1_02.png",
@@ -883,7 +884,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     name: "별별문학독해 | 교과문학탐독",
     tag: "문학 집중 프로그램",
     title: "문학 특강",
-    slogan: "중등 교과 및 수능 연계 작품 분석",
+    slogan: "중등 교과 및 수능 연계\n작품 분석",
+    sloganEm: "수능 연계",
     // 히어로 배경 패턴: 별별 문학 독해 교재 표지를 45도 회전해 옅게(3%) 반복 — 다른 단기특강 히어로와 같은 방식
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special2_01.png",
@@ -1094,7 +1096,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     title: "소클 고등 통합사회",
     // 제목 자리 로고 이미지(대체 글 = title)
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special4.png", w: 921, h: 277 },
-    logoCls: "h-16 lg:h-24",
+    logoCls: "h-20 lg:h-[120px]",
     // 히어로 배경 패턴: 교재 표지를 45도 회전해 옅게(3%) 반복 — 다른 단기특강 히어로와 같은 방식
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special4.png",

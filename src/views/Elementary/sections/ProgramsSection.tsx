@@ -131,7 +131,8 @@ export default function ProgramsSection({ progs, cols = 3, iconImg }: Props) {
                   className="ml-auto inline-flex h-10 flex-none items-center justify-center gap-1 rounded-full px-5 text-[15px] font-bold text-white no-underline lg:h-11 lg:px-6 lg:text-[15px]"
                   style={{ background: ACCENT }}
                   href={p.href}
-                >{`${p.short} 상세보기 ›`}</SmartLink>
+                  aria-label={`${p.short} 상세보기`}
+                >상세보기 ›</SmartLink>
               </div>
             </article>
           </li>

@@ -1,4 +1,4 @@
-import SectionLabel from "@/components/common/SectionLabel";
+import { Fragment } from "react";
 import { inkOf, onAccentOf, type SpecialProgram } from "../specialData";
 
 /**
@@ -9,7 +9,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
   const t = p.theme;
   return (
     <section
-      className="relative overflow-hidden rounded-t-none rounded-b-[32px] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
+      className="relative overflow-hidden rounded-t-none rounded-b-[32px] px-0 pt-14 pb-10 lg:pt-24 lg:pb-20"
       style={{ background: p.heroColor ?? t.soft }}
       aria-labelledby="sp-h"
     >
@@ -57,31 +57,17 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             aria-hidden="true"
           />
         ))}
-      <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-3 px-5 text-center lg:gap-4">
-        {p.heroCards ? (
-          // 과정 카드 히어로(어휘리더처럼): 태그 대신 공통 섹션 라벨(흰 바탕)
-          <SectionLabel color={inkOf(t)} bg="#FFFFFF">
-            {p.tag}
-          </SectionLabel>
-        ) : (
-          // 대상 태그: 강조색 바탕 + 강조색 위 글자색
-          <span
-            className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[15px] leading-[1.5] font-extrabold lg:px-4.5 lg:py-2 lg:text-[16px]"
-            style={p.tagTone ? { background: p.tagTone.bg, color: p.tagTone.fg } : { background: t.accent, color: onAccentOf(t) }}
-          >
-            {p.tag}
-          </span>
-        )}
+      <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
         {p.eyebrow && <p className="m-0 text-[15px] leading-[1.5] font-bold break-keep text-[#333333] lg:text-[19px]">{p.eyebrow}</p>}
-        {/* 제목: 로고 이미지가 있으면 로고(대체 글 = 과정명), 없으면 글자. 모션: 통통 튀듯 나타남(pop-in) */}
+        {/* 제목: 로고 이미지가 있으면 로고(대체 글 = 과정명), 없으면 글자(52/88px — 예: 역사 특강 · 문학 특강). 모션: 통통 튀듯 나타남(pop-in) */}
         <h1
-          className="m-0 animate-pop-in text-[36px] leading-[1.15] font-extrabold tracking-[-0.02em] break-keep motion-reduce:animate-none lg:text-[60px]"
+          className="m-0 animate-pop-in text-[52px] leading-[1.15] font-extrabold tracking-[-0.02em] break-keep motion-reduce:animate-none lg:text-[88px]"
           style={{ color: t.dark }}
           id="sp-h"
         >
           {p.logo ? (
             <img
-              className={`mx-auto block w-auto max-w-full ${p.logoCls ?? "h-24 lg:h-36"}`}
+              className={`mx-auto block w-auto max-w-full ${p.logoCls ?? "h-[120px] lg:h-44"}`}
               src={p.logo.src}
               width={p.logo.w}
               height={p.logo.h}
@@ -91,6 +77,38 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             p.title
           )}
         </h1>
+        {/* 설명글(로고 바로 아래): 보조 문구(titleSub, 있으면) + 핵심 문구
+            핵심 문구: 크고 굵은 진한 글자, 강조 부분(sloganEm)은 과정 강조 글자색(밑줄 · 형광펜 없음)
+            줄바꿈: 핵심 문구 안 \n 위치에서 모바일만 줄바꿈(데스크톱은 한 줄, 띄어쓰기로) */}
+        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
+          {p.titleSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.titleSub}</span>}
+          <span className="text-[22px] leading-[1.4] font-extrabold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
+            {p.slogan.split("\n").map((line, li) => (
+              <Fragment key={li}>
+                {li > 0 && (
+                  <>
+                    {" "}
+                    <br className="lg:hidden" />
+                  </>
+                )}
+                {p.sloganEm && line.includes(p.sloganEm) ? (
+                  <>
+                    {line.split(p.sloganEm)[0]}
+                    <span
+                      className="whitespace-nowrap"
+                      style={{ color: inkOf(t) }}
+                    >
+                      {p.sloganEm}
+                    </span>
+                    {line.split(p.sloganEm).slice(1).join(p.sloganEm)}
+                  </>
+                ) : (
+                  line
+                )}
+              </Fragment>
+            ))}
+          </span>
+        </p>
         {/* 교재 나열(heroBooks, 예: 참깨한글 3권): 로고 아래. 눕힌(평면) 표지를 부채꼴로 펼쳐 겹침
             — 가운데 권이 맨 앞 · 똑바로, 양옆 권은 아래 가운데를 축으로 바깥쪽으로 기울고(±10도) 조금 낮게 → 위로 둥근 굴곡
             그림자: 바닥 그림자 없이, 가운데 권 양옆(겹친 부분)에만 옅게
@@ -126,23 +144,6 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
               })}
             </div>
           </div>
-        )}
-        {p.titleSub && <p className="m-0 -mt-1 text-[15px] font-semibold break-keep text-[#555555] lg:text-[17px]">{p.titleSub}</p>}
-        {/* 핵심 문구 — sloganEm 이 있으면: 손글씨 글꼴(알림장)로 크게, 강조 부분은 강조 글자색 + 둥근 형광펜 바탕
-            없으면: 굵은 진한 글자(밑줄 없음) */}
-        {p.sloganEm && p.slogan.includes(p.sloganEm) ? (
-          <p className="m-0 mt-1 font-allimjang text-[21px] leading-[1.45] break-keep text-[#2B2B2B] lg:mt-2 lg:text-[32px]">
-            {p.slogan.split(p.sloganEm)[0]}
-            <strong
-              className="rounded-[10px] px-1.5 font-normal whitespace-nowrap [box-decoration-break:clone] lg:px-2"
-              style={{ color: inkOf(t), background: `linear-gradient(transparent 55%, ${t.hi}B3 55%)` }}
-            >
-              {p.sloganEm}
-            </strong>
-            {p.slogan.split(p.sloganEm).slice(1).join(p.sloganEm)}
-          </p>
-        ) : (
-          <p className="m-0 text-[18px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[26px]">{p.slogan}</p>
         )}
         {p.badges && (
           <ul className="m-0 mt-1 flex list-none flex-wrap justify-center gap-1.5 p-0 lg:gap-2">

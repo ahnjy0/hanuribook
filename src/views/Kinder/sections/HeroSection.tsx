@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import SectionLabel from "@/components/common/SectionLabel";
-
 type Book = {
   title: string;
   age: string;
@@ -51,7 +49,7 @@ const BOOKS: Book[] = [
 export default function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden rounded-t-none rounded-b-[32px] bg-[linear-gradient(180deg,#F27BAA_0%,#E9578F_100%)] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
+      className="relative overflow-hidden rounded-t-none rounded-b-[32px] bg-[linear-gradient(180deg,#F27BAA_0%,#E9578F_100%)] px-0 pt-14 pb-10 lg:pt-24 lg:pb-20"
       aria-labelledby="k-hero"
     >
       {/* 배경 장식 이미지(투명 PNG 색종이·별 무늬): 분홍 그라데이션 위에 반복 없이 한 장, 투명도 40%
@@ -62,12 +60,10 @@ export default function HeroSection() {
         aria-hidden="true"
       />
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
-        {/* 섹션 라벨: 아래 섹션들(주요 특징 등)과 같은 공통 라벨, 흰 배경 */}
-        <SectionLabel>유아 정규 프로그램</SectionLabel>
         <h1 className="m-0" id="k-hero">
           {/* 교재 로고(타이틀) 모션: 페이지가 열릴 때 통통 튀듯 나타남(pop-in) → 이어서 교재 카드가 떠오름 */}
           <img
-            className="mx-auto block h-20 w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-36"
+            className="mx-auto block h-24 w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-44"
             src="https://cdn.hanuribook.com/img/logo/level1.png"
             width={256}
             height={169}
