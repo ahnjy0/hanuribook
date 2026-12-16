@@ -138,12 +138,12 @@ export default function HeroSection({ p, kit }: Props) {
                       p.title
                     )}
                   </h1>
-                  <p className="m-0 flex flex-col items-center gap-0.5 break-keep lg:gap-1">
+                  <p className="m-0 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
                     {p.sloganSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.sloganSub}</span>}
                     {/* 설명글(핵심 문구): 과정 강조색의 진한 톤(과학탐탐 #1F5E60 · 한국사 #7C2D12 · 지리 #1E3A70 · 세계사 #44287F) */}
                     {/* 스타일: 장식 없이 진한 강조색 굵은 글자만 */}
                     <span
-                      className="text-[20px] leading-[1.3] font-extrabold tracking-[-0.02em] lg:text-[26px]"
+                      className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[30px]"
                       style={{ color: kit?.strong ?? kit?.accent ?? "#1F1F1F" }}
                     >
                       {p.slogan}

@@ -35,8 +35,8 @@ export default function HeroSection() {
             alt="소클 고등 문학"
           />
         </h1>
-        <p className="mx-0 -mt-1 mb-2 break-keep">
-          <span className="text-[20px] leading-[1.3] font-extrabold tracking-[-0.02em] text-[#1F1F1F] lg:text-[26px]">
+        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
+          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
             심층 독서 · 논구술로 <span style={{ color: LIT.accent }}>내신 · 입시 대비</span>
           </span>
         </p>

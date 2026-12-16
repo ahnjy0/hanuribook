@@ -82,7 +82,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             줄바꿈: 핵심 문구 안 \n 위치에서 모바일만 줄바꿈(데스크톱은 한 줄, 띄어쓰기로) */}
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
           {p.titleSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.titleSub}</span>}
-          <span className="text-[22px] leading-[1.4] font-extrabold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
+          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
             {p.slogan.split("\n").map((line, li) => (
               <Fragment key={li}>
                 {li > 0 && (

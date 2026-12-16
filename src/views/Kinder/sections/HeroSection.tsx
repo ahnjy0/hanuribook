@@ -73,11 +73,11 @@ export default function HeroSection() {
         {/* 설명글: 박스 없이 진한 글자(로고와 같은 검정 계열) — 분홍 배경 위에서 흰 글자보다 잘 읽힘.
             보조 문구 + 핵심 문구(크고 굵게) */}
        
-        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-0.5 break-keep lg:gap-1">
-          <span className="text-[15px] leading-[1.4] font-semibold text-[#3A1426] lg:text-[18px]">
+        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
+          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
             상상력과 언어 감각 키워주는
           </span>
-          <span className="text-[20px] leading-[1.3] font-extrabold tracking-[-0.02em] text-[#1F1F1F] lg:text-[26px]">
+          <span className="text-[22px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[30px]">
             창의독서 프로그램
           </span>
         </p>
