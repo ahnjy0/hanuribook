@@ -139,7 +139,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             <span>
               {p.slogan.split(p.sloganEm)[0]}
               <strong
-                className="rounded-[10px] px-1.5 font-normal [box-decoration-break:clone] lg:px-2"
+                className="rounded-[10px] px-1.5 font-normal whitespace-nowrap [box-decoration-break:clone] lg:px-2"
                 style={{ color: inkOf(t), background: `linear-gradient(transparent 55%, ${t.hi}B3 55%)` }}
               >
                 {p.sloganEm}

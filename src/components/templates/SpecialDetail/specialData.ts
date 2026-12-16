@@ -556,7 +556,14 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       band: 668,
       opacity: 0.05,
     },
-    slogan: "사회, 과학, 경제 11가지 비문학 독해 원리 학습",
+    // 히어로 교재 나열(참깨한글 · 다다어휘와 같은 부채꼴 배치 · 모션) — 3권: 가운데(2권)가 앞
+    heroBooks: [
+      { src: "https://cdn.hanuribook.com/img/cover/special3_01.jpg", w: 265, h: 344 },
+      { src: "https://cdn.hanuribook.com/img/cover/special3_02.jpg", w: 260, h: 345 },
+      { src: "https://cdn.hanuribook.com/img/cover/special3_03.jpg", w: 400, h: 544 },
+    ],
+    slogan: "똑똑한 초등 비문학 독해 기본서",
+    sloganEm: "비문학 독해",
     info: [
       ["대상", "초등 고학년(4~6학년)"],
       ["수업 기간", "3개월(12차시)"],
