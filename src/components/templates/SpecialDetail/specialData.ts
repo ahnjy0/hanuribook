@@ -175,7 +175,7 @@ export type SpecialProgram = {
   // rotate: 회전 각도(있으면 띠(band 높이 px, 이미지 아래쪽만)를 여러 줄 쌓은 큰 판을 회전해 깔기)
   // opacityLg: 데스크톱 불투명도(없으면 opacity)
   heroBg?: { src: string; size: string; position: string; repeat?: string; opacity: number; opacityLg?: number; rotate?: number; band?: number };
-  heroColor?: string; // 히어로 바탕색(없으면 theme.soft)
+  heroColor?: string; // 히어로 바탕색(없으면 단기특강 공통 옅은 회색 #F3F3F3)
   tagTone?: { bg: string; fg: string }; // 태그 색(없으면 강조색 바탕 + 강조색 위 글자색)
   eyebrow?: string; // 제목 위 문구(없으면 표시 안 함)
   title: string;
@@ -231,6 +231,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     tag: "유아 한글 프로그램",
     // 태그: 로고 '참깨'의 살구 핑크 바탕 + 흰 글자
     tagTone: { bg: "#E0654F", fg: "#FFFFFF" },
+    // 히어로 바탕: 연한 베이지(다른 단기특강은 옅은 회색)
+    heroColor: "#F7F1E6",
     // 히어로 배경 패턴: 45도 회전. 폭 500px(높이 약 666px) 이미지의 아래쪽 440px만 띠로 잘라 가로 반복 → 띠를 쌓아 회전
     // (위쪽 약 31%(≈207px)에 있는 '참깨 한글' 글자는 띠 밖으로 잘림), 글이 잘 읽히게 옅게(불투명도 5%)
     heroBg: {

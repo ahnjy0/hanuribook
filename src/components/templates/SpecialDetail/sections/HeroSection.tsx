@@ -3,14 +3,14 @@ import { inkOf, onAccentOf, type SpecialProgram } from "../specialData";
 
 /**
  * 단기특강 상세 히어로(가운데 정렬): 대상 태그 → 상단 문구 → 제목(+ 작은 문구) → 핵심 문구 → 뱃지 → 수업 정보 박스
- * 배경은 과정의 연한 색, 아래 좌우 모서리 둥글게(다른 상세 히어로와 같은 모양)
+ * 배경은 단기특강 공통 옅은 회색(#F3F3F3 — 과정별로 heroColor 가 있으면 그 색), 아래 좌우 모서리 둥글게(다른 상세 히어로와 같은 모양)
  */
 export default function HeroSection({ p }: { p: SpecialProgram }) {
   const t = p.theme;
   return (
     <section
       className="relative overflow-hidden rounded-t-none rounded-b-[32px] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
-      style={{ background: p.heroColor ?? t.soft }}
+      style={{ background: p.heroColor ?? "#F3F3F3" }}
       aria-labelledby="sp-h"
     >
       {/* 배경 패턴(heroBg, 있을 때): 연한 바탕 위에 확대한 이미지를 옅게 깔기 — 장식이라 화면 읽기 프로그램에서 숨김 */}
@@ -128,27 +128,18 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
           </div>
         )}
         {p.titleSub && <p className="m-0 -mt-1 text-[15px] font-semibold break-keep text-[#555555] lg:text-[17px]">{p.titleSub}</p>}
-        {/* 핵심 문구 — sloganEm 이 있으면: 손글씨 글꼴(알림장)로 크게, 강조 부분은 강조 글자색 + 둥근 형광펜 바탕,
-            양옆에 강조색 반짝이 장식(화면 읽기 프로그램에서 숨김)
+        {/* 핵심 문구 — sloganEm 이 있으면: 손글씨 글꼴(알림장)로 크게, 강조 부분은 강조 글자색 + 둥근 형광펜 바탕
             없으면: 굵은 진한 글자(밑줄 없음) */}
         {p.sloganEm && p.slogan.includes(p.sloganEm) ? (
-          <p className="m-0 mt-1 flex items-center justify-center gap-2 font-allimjang text-[21px] leading-[1.45] break-keep text-[#2B2B2B] lg:mt-2 lg:gap-3.5 lg:text-[32px]">
-            <svg className="h-4 w-4 flex-none lg:h-6 lg:w-6" viewBox="0 0 24 24" aria-hidden="true" style={{ fill: t.accent }}>
-              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
-            </svg>
-            <span>
-              {p.slogan.split(p.sloganEm)[0]}
-              <strong
-                className="rounded-[10px] px-1.5 font-normal whitespace-nowrap [box-decoration-break:clone] lg:px-2"
-                style={{ color: inkOf(t), background: `linear-gradient(transparent 55%, ${t.hi}B3 55%)` }}
-              >
-                {p.sloganEm}
-              </strong>
-              {p.slogan.split(p.sloganEm).slice(1).join(p.sloganEm)}
-            </span>
-            <svg className="h-4 w-4 flex-none lg:h-6 lg:w-6" viewBox="0 0 24 24" aria-hidden="true" style={{ fill: t.accent }}>
-              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
-            </svg>
+          <p className="m-0 mt-1 font-allimjang text-[21px] leading-[1.45] break-keep text-[#2B2B2B] lg:mt-2 lg:text-[32px]">
+            {p.slogan.split(p.sloganEm)[0]}
+            <strong
+              className="rounded-[10px] px-1.5 font-normal whitespace-nowrap [box-decoration-break:clone] lg:px-2"
+              style={{ color: inkOf(t), background: `linear-gradient(transparent 55%, ${t.hi}B3 55%)` }}
+            >
+              {p.sloganEm}
+            </strong>
+            {p.slogan.split(p.sloganEm).slice(1).join(p.sloganEm)}
           </p>
         ) : (
           <p className="m-0 text-[18px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[26px]">{p.slogan}</p>
