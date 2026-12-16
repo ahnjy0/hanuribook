@@ -136,14 +136,14 @@ export default function CoverCarousel({ progs, label }: { progs: Prog[]; label: 
               <span className="flex flex-wrap items-center justify-center gap-1.5">
                 {p.field && (
                   <span
-                    className="rounded-full px-3 py-0.5 text-[14px] leading-[1.5] font-extrabold lg:px-4 lg:py-1 lg:text-[16px]"
+                    className="rounded-full px-3.5 py-1 text-[16px] leading-[1.4] font-extrabold lg:px-4.5 lg:py-1.5 lg:text-[18px]"
                     style={{ background: p.tone.badge?.bg ?? p.tone.ink, color: p.tone.badge?.fg ?? "#FFFFFF" }}
                   >
                     {p.field}
                   </span>
                 )}
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[13px] leading-[1.4] font-bold lg:px-3 lg:text-[15px] ${p.field ? "lg:py-1" : ""}`}
+                  className="rounded-full px-3 py-1 text-[15px] leading-[1.4] font-bold lg:px-4 lg:py-1.5 lg:text-[17px]"
                   style={{ background: p.tone.soft, color: p.tone.fg ?? p.tone.ink }}
                 >
                   {p.age}

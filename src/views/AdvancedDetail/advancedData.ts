@@ -37,8 +37,6 @@ export type AdvancedCourse = {
   /** 학습 효과 */
   effTitle: string;
   effDesc: (string | string[])[]; // classDesc 와 같은 규칙(배열로 묶은 줄은 데스크톱에서 한 줄)
-  /** 학습 효과 띠 오른쪽 아래 배경 그림(있으면 분야 아이콘 대신, 옅게) */
-  effImg?: { src: string; w: number; h: number };
   effects: string[][];
   /** 학습 효과 항목별 그림(있으면 그림을 크게 보여 주는 카드 디자인, effects 와 같은 순서) */
   effPics?: { src: string; w: number; h: number }[]; // 카드마다 줄 목록: 모바일은 줄마다 줄바꿈, 데스크톱은 한 줄로 이어 씀. 한 덩어리면 모바일에서도 자연스럽게 줄바꿈
@@ -62,7 +60,6 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#E5F4F4",
     strong: "#1F5E60", // 진한 민트(핵심 문구 · 강조 카드 글자)
     heroKit: true,
-    effImg: { src: "https://cdn.hanuribook.com/img/icon/science.png", w: 800, h: 732 }, // 학습 효과 배경: 실험 도구 그림
     featTitle: ["비주얼씽킹을 통한", "과학 핵심 개념 및 어휘 이해"],
     features: [
       { text: "과학 기초 개념과 용어 이해", icon: "mindmap" },
