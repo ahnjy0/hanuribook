@@ -3,14 +3,14 @@ import { inkOf, onAccentOf, type SpecialProgram } from "../specialData";
 
 /**
  * 단기특강 상세 히어로(가운데 정렬): 대상 태그 → 상단 문구 → 제목(+ 작은 문구) → 핵심 문구 → 뱃지 → 수업 정보 박스
- * 배경은 단기특강 공통 옅은 회색(#F3F3F3 — 과정별로 heroColor 가 있으면 그 색), 아래 좌우 모서리 둥글게(다른 상세 히어로와 같은 모양)
+ * 배경: 단기특강 공통 베이지(theme.soft — heroColor 가 있으면 그 색) + 교재 표지 배경 패턴(heroBg), 아래 좌우 모서리 둥글게(다른 상세 히어로와 같은 모양)
  */
 export default function HeroSection({ p }: { p: SpecialProgram }) {
   const t = p.theme;
   return (
     <section
       className="relative overflow-hidden rounded-t-none rounded-b-[32px] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
-      style={{ background: p.heroColor ?? "#F3F3F3" }}
+      style={{ background: p.heroColor ?? t.soft }}
       aria-labelledby="sp-h"
     >
       {/* 배경 패턴(heroBg, 있을 때): 연한 바탕 위에 확대한 이미지를 옅게 깔기 — 장식이라 화면 읽기 프로그램에서 숨김 */}
