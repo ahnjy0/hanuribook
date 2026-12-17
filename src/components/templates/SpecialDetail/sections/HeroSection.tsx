@@ -268,7 +268,12 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
           </dl>
         ) : (
         /* 수업 정보: 흰 박스 안에 줄마다 왼쪽 알약 라벨 · 오른쪽 내용(다른 상세 히어로 정보 박스와 같은 모양) */
-        <dl className="mx-0 mt-3 mb-0 box-border grid w-full max-w-[600px] grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:mt-4 lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5">
+        <dl
+          className={`mx-0 mt-3 mb-0 box-border grid w-full max-w-[600px] grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:mt-4 lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5 ${
+            p.heroInfoBorder ? "border-2 border-solid" : ""
+          }`}
+          style={p.heroInfoBorder ? { borderColor: `${t.accent}99` } : undefined}
+        >
           {p.info.map(([k, v]) => (
             <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
               <dt

@@ -185,6 +185,7 @@ export type SpecialProgram = {
   slogan: string; // 핵심 문구(안의 \n 은 모바일에서만 줄바꿈 — 데스크톱은 띄어쓰기)
   // 핵심 문구 안 강조 부분(slogan 안 글자 그대로) — 과정 강조 글자색으로 표시
   sloganEm?: string;
+  heroInfoBorder?: boolean; // 히어로 정보 박스에 강조색 테두리(2px, 60%)
   badges?: string[];
   info: [string, string][]; // 수업 정보 [항목, 내용] — 내용 안 \n 은 줄바꿈
   // 히어로 과정 카드(있으면 초등정규 어휘리더 히어로처럼: 가운데 라벨(tag) → 제목 → 핵심 문구 → 2열 카드, 정보 박스 대신)
@@ -480,9 +481,9 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           { text: "모르는 단어가 많아 아예 공부할 의욕이 사라졌어요.", em: "공부할 의욕이 사라졌어요" },
         ],
         answer: {
-          text: "암기식 단어장으로는 절대 해결할 수 없습니다. 문맥으로 이해하고 스스로 활용하는 진짜 어휘력, 지금, 한우리 다다어휘를 만나세요!",
-          em: "지금, 한우리 다다어휘를 만나세요!",
-          icon: { src: "https://cdn.hanuribook.com/img/icon/teacher.png", w: 1024, h: 1024 },
+          title: "다다어휘는,",
+          text: "다양한 어휘를 다지고 다져 실력을 단단하게 쌓아 올리는 |초등 어휘력 향상 프로그램입니다.", // | : 데스크톱에서만 줄바꿈
+          kit: "워크북 2권, 필독서 4권", // 설명 박스 안 교재 구성 줄
         },
       },
       {
@@ -502,12 +503,6 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           { label: "Point.2", desc: "읽으면서 뜻이 잡히는 맥락 중심 학습", descEm: "맥락 중심 학습", icon: "context" },
           { label: "Point.3", desc: "평가에 바로 적용 가능한 쓰기 / 말하기 훈련", descEm: "쓰기 / 말하기 훈련", icon: "speak" },
         ],
-      },
-      {
-        kind: "kit",
-        label: "교재 구성",
-        image: { src: "https://cdn.hanuribook.com/img/program/special-vocab_set.png", w: 743, h: 368 },
-        items: ["각 호당 교재 1권", "필독서 2권"],
       },
       {
         kind: "stages",
@@ -560,6 +555,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     ],
     slogan: "똑똑한 초등 비문학 독해 기본서",
     sloganEm: "비문학 독해",
+    heroInfoBorder: true,
     info: [
       ["대상", "초등 고학년(4~6학년)"],
       ["수업 기간", "3개월(12차시)"],
