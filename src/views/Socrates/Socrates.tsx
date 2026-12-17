@@ -45,9 +45,9 @@ export default function Socrates() {
           items={SOCRATES_FAQS}
           last
           flush
-          labelColor="#5B4596"
-          labelBg="#F3F0FA"
-          accent="#6A54A6"
+          labelColor="#262956"
+          labelBg="#EEEFF6"
+          accent="#262956"
         />
         <ShareSection />
       </main>

@@ -58,7 +58,7 @@ const EFFECTS: { lines: string[]; strong: string; icon: React.ReactNode }[] = [
 
 export default function EffectsSection() {
   return (
-    <section className="relative mt-13 bg-[#5B4596] px-0 py-10 text-white lg:mt-24 lg:pt-16 lg:pb-20" aria-labelledby="m-eff">
+    <section className="relative mt-13 bg-[#262956] px-0 py-10 text-white lg:mt-24 lg:pt-16 lg:pb-20" aria-labelledby="m-eff">
       <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4 px-5 lg:gap-7">
         {/* 제목: 과정 안내와 같은 모양(왼쪽 정렬 + 타일 아이콘 — 올라가는 그래프). 보라 띠 위라 흰 타일 + 흰 글자 */}
         <SectionTitle
@@ -78,7 +78,7 @@ export default function EffectsSection() {
             <li
               key={e.strong}
               // 연보라 카드 + 은은한 그림자: 보라 띠 위에서 또렷하게. 아이콘은 흰 동그라미 안에
-              className="flex flex-col items-center gap-3 rounded-[20px] bg-[#F3F0FA] px-3 py-6 text-center shadow-[0_8px_20px_rgba(30,15,70,0.18)] lg:gap-4 lg:rounded-[24px] lg:py-9"
+              className="flex flex-col items-center gap-3 rounded-[20px] bg-[#EEEFF6] px-3 py-6 text-center shadow-[0_8px_20px_rgba(30,15,70,0.18)] lg:gap-4 lg:rounded-[24px] lg:py-9"
             >
               <span
                 className="flex h-16 w-16 flex-none items-center justify-center rounded-full bg-white lg:h-20 lg:w-20"
@@ -88,7 +88,7 @@ export default function EffectsSection() {
                   className="h-8 w-8 lg:h-10 lg:w-10"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#6A54A6"
+                  stroke="#262956"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -101,7 +101,7 @@ export default function EffectsSection() {
                 {e.lines.map((ln) => (
                   <span key={ln}>{ln}</span>
                 ))}
-                <strong className="mt-1.5 text-[16px] font-extrabold text-[#45366F] lg:mt-2 lg:text-[19px]">{e.strong}</strong>
+                <strong className="mt-1.5 text-[16px] font-extrabold text-[#1B1D3F] lg:mt-2 lg:text-[19px]">{e.strong}</strong>
               </p>
             </li>
           ))}
