@@ -1,6 +1,6 @@
 /**
  * 중고등정규 히어로: 유아정규 히어로와 같은 정렬(가운데 정렬, 제목 → 설명글 → 교재 → 교재 구성 박스)
- * 색: 중등 페이지 주요 색 부드러운 퍼플 — 배경은 남보라 입체 도형 이미지(socrates_hero.jpg, 히어로 전체를 꽉 채움 — 불러오기 전에는 보라 #45366F), 흰 글자 · 강조는 밝은 보라
+ * 색: 중등 페이지 주요 색 부드러운 퍼플 — 배경은 보라(#45366F) 위에 남보라 입체 도형 이미지(socrates_hero.jpg, 꽉 채움)를 반투명(45%)으로, 흰 글자 · 강조는 밝은 보라
  */
 
 // 히어로 교재 3권(소크라테스 1~3단계 표지) — 단기특강 비문학(똑독해) 히어로와 같은 부채꼴 배치 · 모션
@@ -16,10 +16,15 @@ const KIT = "워크북 1권, 필독서 2권, 보조 필독서(별매), 포트폴
 export default function HeroSection() {
   return (
     <section
-      className="rounded-t-none rounded-b-[32px] bg-[#45366F] bg-[url(https://cdn.hanuribook.com/img/hanuribook/socrates_hero.jpg)] bg-cover bg-center bg-no-repeat px-0 pt-14 pb-10 text-white lg:pt-24 lg:pb-20"
+      className="relative overflow-hidden rounded-t-none rounded-b-[32px] bg-[#45366F] px-0 pt-14 pb-10 text-white lg:pt-24 lg:pb-20"
       aria-labelledby="m-h"
     >
-      <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
+      {/* 배경 이미지: 보라 바탕 위에 반투명(불투명도 45%)으로 깔기 — 장식이라 화면 읽기에서 숨김 */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[url(https://cdn.hanuribook.com/img/hanuribook/socrates_hero.jpg)] bg-cover bg-center bg-no-repeat opacity-45"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
         {/* 제목: 소크라테스 로고 이미지(흰 글자, 473×110) — 유아정규 히어로처럼 h1 안에 로고, 대체 글로 과정명 */}
         <h1 className="m-0" id="m-h">
           <img
