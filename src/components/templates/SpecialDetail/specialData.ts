@@ -112,7 +112,7 @@ type SpecialBlockBody =
       perSlide?: number; // 슬라이드 한 장에 보여 줄 고민 수(기본 1, 2면 학부모 두 명이 좌우로 나란히)
       fade?: boolean; // true 면 장이 옆으로 밀리지 않고 사라졌다 나타남
       items: { text: string; em?: string; icon?: SpecialImage }[]; // em: 말풍선 안 강조 부분
-      answer?: { text: string; em?: string; icon?: SpecialImage };
+      answer?: { title?: string; titleSub?: string; logo?: SpecialImage; kit?: string; text: string; em?: string; icon?: SpecialImage }; // title/titleSub: 설명 섹션 제목 · 괄호 속 보조 제목
     }
   // 학습 효과 띠: 진한 배경 띠 + 가운데 라벨 · 노란 제목 · 설명 + 노란 카드(카드 문장 속 em 부분을 굵게)
   // items.title: 카드 굵은 제목(있으면 번호 아래 · 설명 위) / em: 설명 안 굵게 할 부분(빈 문자열이면 없음)
@@ -284,8 +284,10 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           { text: "선생님이 직접 밀착 지도하는 수업 없을까요?", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_04.png", w: 1024, h: 1024 } },
         ],
         answer: {
-          text: "참깨 한글은 한글을 처음 배우는 유아도 맥락 속에서 자연스럽게 익히며, 읽고 이해하는 힘의 기초를 다질 수 있어요.",
-          em: "참깨 한글",
+          title: "참깨 한글",
+          logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_ko.png", w: 572, h: 380 },
+          text: "한글을 처음 배우는 유아도 맥락 속에서 자연스럽게 익히며, |읽고 이해하는 힘의 기초를 다질 수 있습니다.", // | : 데스크톱에서만 줄바꿈
+          kit: "워크북 3권, 필독서 6권, 쓰기 공책 3권, 붙임딱지", // 설명 박스 안 교재 구성 줄
           icon: { src: "https://cdn.hanuribook.com/img/icon/teacher.png", w: 1024, h: 1024 },
         },
       },
@@ -338,12 +340,6 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
             icon: "layers",
           },
         ],
-      },
-      {
-        kind: "kit",
-        label: "교재 구성",
-        image: { src: "https://www.hanuribook.com/resources/img/program/special5_img4.png", w: 900, h: 544 },
-        items: ["워크북 3권", "필독서 6권", "쓰기 공책 3권", "붙임딱지"],
       },
       {
         kind: "stages",

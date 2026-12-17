@@ -6,8 +6,8 @@ import SectionTitle from "./SectionTitle";
  * 모바일 1열, 데스크톱 2열(2×2). 설명이 길어 왼쪽 정렬
  * ※ 영역(area) · 제목(title)은 각 설명 문구 안의 말(문학 독해, IB, 비문학 독해, 사회 현상 / ○○적 사고력)에서 뽑음
  */
-const ACCENT = "#262956";
-const SOFT = "#EEEFF6";
+const ACCENT = "#494FAA";
+const SOFT = "#EFF0FA";
 
 const ITEMS: { area: string; title: string; text: string; icon: React.ReactNode }[] = [
   {
@@ -61,7 +61,7 @@ const ITEMS: { area: string; title: string; text: string; icon: React.ReactNode 
 
 export default function FeaturesSection() {
   return (
-    <section className="mt-12 bg-[#F5F5FA] px-0 py-10 lg:mt-24 lg:pt-16 lg:pb-20" aria-labelledby="m-feat">
+    <section className="mt-12 bg-[#F6F6FC] px-0 py-10 lg:mt-24 lg:pt-16 lg:pb-20" aria-labelledby="m-feat">
       <div className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 lg:gap-7">
         {/* 제목: 과정 안내와 같은 모양(왼쪽 정렬 + 보라 타일 아이콘 — 별) */}
         <SectionTitle

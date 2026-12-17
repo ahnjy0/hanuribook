@@ -253,9 +253,6 @@ export default function Header(props: HeaderProps) {
                         href={t.href}
                         aria-current={t.on ? "page" : undefined}
                       >
-                        {t.on && (
-                          <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: accent }} aria-hidden="true" />
-                        )}
                         {t.label}
                       </SmartLink>
                     </li>

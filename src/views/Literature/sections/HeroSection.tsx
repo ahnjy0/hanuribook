@@ -47,8 +47,8 @@ export default function HeroSection() {
           />
         </h1>
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-white lg:text-[28px]">
-            심층 독서 · 논구술로 <span className="text-[#A9C1F5]">내신 · 입시 대비</span>
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#A9C1F5] lg:text-[28px]">
+            심층 독서 · 논구술로 내신 · 입시 대비
           </span>
         </p>
         {/* 교재 2권: 중등 소크라테스 · 단기특강 히어로와 같은 부채꼴 배치 · 모션

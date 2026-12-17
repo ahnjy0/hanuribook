@@ -12,7 +12,7 @@ export default function SectionTitle({
   icon,
   children,
   onDark = false,
-  color = "#262956",
+  color = "#494FAA",
 }: {
   id: string;
   icon: ReactNode;

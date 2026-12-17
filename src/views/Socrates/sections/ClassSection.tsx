@@ -4,7 +4,7 @@ import SectionTitle from "./SectionTitle";
  * 소크라테스 수업 내용: 월 4차시
  * 카드 = 위 연보라 머리 띠('N차시' 배지 + 차시명, 핵심 문구) + 아래 흰 바탕 설명(전체 폭). 모바일 1열, 데스크톱 2열
  */
-const ACCENT = "#262956";
+const ACCENT = "#494FAA";
 
 // head = 차시 핵심 문구(강조 한 줄), desc = 상세 설명
 const LESSONS: { title: string; head: string; desc: string; note?: string }[] = [
@@ -53,10 +53,10 @@ export default function ClassSection() {
         {LESSONS.map((l, i) => (
           <li
             key={l.title}
-            className="flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-solid border-[#DDDEEE] bg-white lg:rounded-[22px]"
+            className="flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-solid border-[#E1E2F4] bg-white lg:rounded-[22px]"
           >
             {/* 위: 연보라 머리 띠 — 'N차시' 배지 + 차시명 한 줄, 아래에 핵심 문구 */}
-            <div className="flex flex-col gap-2 bg-[#EEEFF6] px-5 pt-4.5 pb-4 lg:gap-2.5 lg:px-7 lg:pt-6 lg:pb-5">
+            <div className="flex flex-col gap-2 bg-[#EFF0FA] px-5 pt-4.5 pb-4 lg:gap-2.5 lg:px-7 lg:pt-6 lg:pb-5">
               <div className="flex items-center gap-2.5">
                 <span
                   className="inline-flex h-7 flex-none items-center rounded-full px-3 text-[15px] font-extrabold whitespace-nowrap text-white lg:h-8 lg:px-3.5 lg:text-[15px]"

@@ -152,7 +152,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     heroBg: "linear-gradient(180deg,#FBB040 0%,#F59A0B 100%)",
     heroShadow: "0 12px 30px rgba(150,80,0,0.2)",
     heroSub: "#3D2500",
-    heroStrong: "#1F1F1F",
+    heroStrong: "#7A3A00", // 히어로 설명글: 배경색의 진한 톤(페이지 주요 색)
     sloganSub: "듣기 · 말하기 · 읽기 · 쓰기의 기초는 어휘력",
     slogan: "풍부한 어휘력 기르기",
     books: [
@@ -202,7 +202,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     heroBg: "linear-gradient(180deg,#9ACD4C 0%,#6DB33F 100%)",
     heroShadow: "0 12px 30px rgba(40,90,10,0.22)",
     heroSub: "#1F3A05",
-    heroStrong: "#1F1F1F",
+    heroStrong: "#1F5A0C", // 히어로 설명글: 배경색의 진한 톤(페이지 주요 색)
     sloganSub: "인성과 창의성의 출발점은 독서",
     slogan: "다양한 독서 경험 쌓기",
     books: [
@@ -257,9 +257,9 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     dot: "#4FA3FF",
     heroBg: "#4A9BFB", // 그라디언트 없이 단색
     heroShadow: "0 12px 30px rgba(30,90,180,0.22)",
-    // 다른 과정과 같은 방식: 보조 문구는 배경색의 진한 톤, 핵심 문구는 검정
+    // 다른 과정과 같은 방식: 보조 문구 · 핵심 문구 모두 배경색의 진한 톤
     heroSub: "#0F2F66",
-    heroStrong: "#1F1F1F",
+    heroStrong: "#0B3A8C", // 히어로 설명글: 배경색의 진한 톤(페이지 주요 색)
     sloganSub: "융합적 사고력의 기본은 논리",
     slogan: "논리적으로 토론하고 논술하기",
     books: [

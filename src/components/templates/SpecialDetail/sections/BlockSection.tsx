@@ -4,6 +4,15 @@ import SectionLabel from "@/components/common/SectionLabel";
 import CheckIcon from "@/components/common/CheckIcon";
 import { inkOf, onAccentOf, type EffectIcon, type PointIcon,type SpecialBlock, type SpecialTheme } from "../specialData";
 
+/** 문구 속 | 자리에서 데스크톱(lg 이상)에서만 줄바꿈 — 모바일은 그대로 이어서 자연스럽게 줄바꿈 */
+const lgBreak = (s: string): ReactNode =>
+  s.split("|").map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br className="hidden lg:inline" />}
+      {part}
+    </Fragment>
+  ));
+
 /** 주요 특징 짧은 문구 카드 아이콘(24×24 선) */
 const POINT_ICONS: Record<PointIcon, ReactNode> = {
   // 펼친 책
@@ -438,44 +447,48 @@ export default function BlockSection({
           })}
         </ul>
         )}
-        {/* 선생님 답변: 진한 살구 핑크 말풍선 안에 선생님 아이콘 + 흰 굵은 글자로 눈에 띄게. em 부분은 노랑 강조 */}
+        {/* 설명 섹션(예전 선생님 답변 말풍선 자리): 위 고민 말풍선과 이어지는 '답변 말풍선'
+            고민 말풍선과 같은 둥근 모서리 · 연한 강조색 바탕 박스.
+            가운데 정렬 — 제목(강조 글자색 굵게) → 설명글. 제목 없으면 설명글만. em 부분은 강조 */}
         {b.answer && (
-          // 말풍선 하나 안에 왼쪽 선생님 아이콘(흰 동그라미) + 오른쪽 답변 글
-          <div
-            className="mt-2 box-border flex w-full max-w-[840px] items-center gap-4 rounded-[22px] px-5 py-5 lg:mt-4 lg:gap-6 lg:rounded-[28px] lg:px-8 lg:py-7"
-            style={{ background: t.dark }}
-          >
-            {b.answer.icon && (
-              <span
-                className="flex h-16 w-16 flex-none items-center justify-center overflow-hidden rounded-full bg-white lg:h-24 lg:w-24"
-                aria-hidden="true"
-              >
-                <img
-                  className="block h-full w-full scale-[1.55] object-cover"
-                  src={b.answer.icon.src}
-                  width={b.answer.icon.w}
-                  height={b.answer.icon.h}
-                  alt=""
-                  loading="lazy"
-                />
-              </span>
-            )}
-            <div className="min-w-0">
-              {/* 문구 속 \n 은 줄바꿈(whitespace-pre-line) */}
-              <p className="m-0 text-[16px] leading-[1.55] font-bold break-keep whitespace-pre-line text-white lg:text-[22px]">
+          <div className="mt-2 flex w-full max-w-[840px] flex-col items-center lg:mt-4">
+            <figure
+              className="relative mx-0 mt-5 mb-0 box-border w-full rounded-[22px] px-6 py-8 text-center lg:mt-7 lg:rounded-[28px] lg:px-12 lg:py-11"
+              style={{ background: t.soft }}
+            >
+              <blockquote className="relative m-0 text-[16px] leading-[1.75] font-medium break-keep whitespace-pre-line text-[#333333] lg:text-[20px]">
+                {b.answer.title && (
+                  <b className="mb-1 block text-[19px] leading-[1.5] font-extrabold lg:mb-2 lg:text-[26px]" style={{ color: ink }}>
+                    {b.answer.title}
+                    {b.answer.titleSub && <span className="ml-1.5 text-[15px] font-bold text-[#6B6B6B] lg:text-[18px]">({b.answer.titleSub})</span>}
+                  </b>
+                )}
+                {/* 문구 속 \n 은 줄바꿈(whitespace-pre-line), | 는 데스크톱에서만 줄바꿈 */}
                 {b.answer.em && b.answer.text.includes(b.answer.em) ? (
                   <>
-                    {b.answer.text.slice(0, b.answer.text.indexOf(b.answer.em))}
-                    <strong className="font-extrabold" style={{ color: t.hi }}>
+                    {lgBreak(b.answer.text.slice(0, b.answer.text.indexOf(b.answer.em)))}
+                    <strong className="font-extrabold" style={{ color: ink }}>
                       {b.answer.em}
                     </strong>
-                    {b.answer.text.slice(b.answer.text.indexOf(b.answer.em) + b.answer.em.length)}
+                    {lgBreak(b.answer.text.slice(b.answer.text.indexOf(b.answer.em) + b.answer.em.length))}
                   </>
                 ) : (
-                  b.answer.text
+                  lgBreak(b.answer.text)
                 )}
-              </p>
-            </div>
+              </blockquote>
+              {/* 교재 구성(있을 때): 흰 알약 줄 — 왼쪽 강조색 라벨 · 오른쪽 내용 (히어로 정보 박스와 같은 라벨 모양) */}
+              {b.answer.kit && (
+                <dl className="relative mx-auto mt-5 mb-0 box-border flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-[16px] bg-white px-4 py-3 lg:mt-7 lg:gap-x-4 lg:rounded-full lg:px-6">
+                  <dt
+                    className="inline-flex flex-none items-center rounded-full px-3 py-0.5 text-[14px] leading-[1.5] font-bold lg:text-[15px]"
+                    style={{ background: `${t.accent}26`, color: ink }}
+                  >
+                    교재 구성
+                  </dt>
+                  <dd className="m-0 text-[15px] leading-[1.5] font-semibold break-keep text-[#333333] lg:text-[17px]">{b.answer.kit}</dd>
+                </dl>
+              )}
+            </figure>
           </div>
         )}
       </section>

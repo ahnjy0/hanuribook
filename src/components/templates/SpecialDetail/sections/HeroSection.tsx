@@ -78,11 +78,11 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
           )}
         </h1>
         {/* 설명글(로고 바로 아래): 보조 문구(titleSub, 있으면) + 핵심 문구
-            핵심 문구: 크고 굵은 진한 글자, 강조 부분(sloganEm)은 과정 강조 글자색(밑줄 · 형광펜 없음)
+            핵심 문구: 크고 굵은 글자, 전체를 페이지 주요 색(강조 글자색)으로(밑줄 · 형광펜 없음)
             줄바꿈: 핵심 문구 안 \n 위치에서 모바일만 줄바꿈(데스크톱은 한 줄, 띄어쓰기로) */}
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
           {p.titleSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.titleSub}</span>}
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[28px]">
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]" style={{ color: inkOf(t) }}>
             {p.slogan.split("\n").map((line, li) => (
               <Fragment key={li}>
                 {li > 0 && (

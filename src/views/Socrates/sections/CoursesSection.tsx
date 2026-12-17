@@ -51,10 +51,10 @@ const COURSES: Course[] = [
  * 밝은 두 단계는 보라 글자, 진한 두 단계는 흰 글자(글자가 잘 읽히는 대비)
  */
 const CHIPS = [
-  { bg: "#EEEFF6", fg: "#262956" }, // 예비 중학생
-  { bg: "#D5D7EA", fg: "#1B1D3F" }, // 중등 1학년
-  { bg: "#3A3E78", fg: "#FFFFFF" }, // 중등 2학년
-  { bg: "#1B1D3F", fg: "#FFFFFF" }, // 중등 3학년
+  { bg: "#EFF0FA", fg: "#494FAA" }, // 예비 중학생
+  { bg: "#D9DBF2", fg: "#2E3270" }, // 중등 1학년
+  { bg: "#5E64C0", fg: "#FFFFFF" }, // 중등 2학년
+  { bg: "#2E3270", fg: "#FFFFFF" }, // 중등 3학년
 ];
 
 export default function CoursesSection() {
@@ -89,7 +89,7 @@ export default function CoursesSection() {
                   {c.grade}
                 </span>
                 {c.period && (
-                  <span className="rounded-[6px] border border-solid border-[#A3A6CE] bg-white px-3 py-[5px] text-[15px] font-bold text-[#262956]">
+                  <span className="rounded-[6px] border border-solid border-[#B3B6E3] bg-white px-3 py-[5px] text-[15px] font-bold text-[#494FAA]">
                     {c.period}
                   </span>
                 )}
@@ -97,7 +97,7 @@ export default function CoursesSection() {
               <h3 className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[21px] font-extrabold">
                 {c.name}
                 {/* 부제(독해 원리·심화·융합): 박스 없이 글자에만 보라색 */}
-                {c.sub && <span className="text-[15px] font-bold text-[#262956]">{c.sub}</span>}
+                {c.sub && <span className="text-[15px] font-bold text-[#494FAA]">{c.sub}</span>}
               </h3>
               {/* 설명글(과정 목표): 진한 글자 + 굵게 강조 */}
               <p className="m-0 text-[15px] leading-[1.55] font-bold text-[#1F1F1F] lg:text-[17px]">{c.goal}</p>
@@ -111,7 +111,7 @@ export default function CoursesSection() {
                 <ul className="m-0 flex list-none flex-col gap-2 rounded-[14px] bg-[#F7F7F8] p-3.5 text-[15px] text-[#222222]">
                   {c.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2 leading-[1.5]">
-                      <CheckIcon color="#262956" />
+                      <CheckIcon color="#494FAA" />
                       <span className="min-w-0 break-keep">{pt}</span>
                     </li>
                   ))}
