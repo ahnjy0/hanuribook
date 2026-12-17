@@ -70,15 +70,22 @@ export default function HeroSection() {
             alt="꿈꾸는 새싹"
           />
         </h1>
-        {/* 설명글: 박스 없이 진한 글자(로고와 같은 검정 계열) — 분홍 배경 위에서 흰 글자보다 잘 읽힘.
-            보조 문구 + 핵심 문구(크고 굵게) */}
-       
+        {/* 설명글: 글자색은 라벨 배경색(공통 섹션 라벨의 연분홍 #FDE7F0) — 박스 없이 두 줄
+            디자인: '창의독서'만 흰 글자 + 아래쪽 진분홍 형광펜(반투명), 둘째 줄 양옆에 작은 흰 반짝이(장식 — 화면 읽기에서 숨김) */}
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[28px]">
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:text-[28px]">
             상상력과 언어 감각 키워주는
           </span>
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#1F1F1F] lg:text-[28px]">
-            창의독서 프로그램
+          <span className="flex items-center gap-1.5 text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:gap-2.5 lg:text-[28px]">
+            <svg className="h-3.5 w-3.5 flex-none fill-white lg:h-5 lg:w-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
+            </svg>
+            <span>
+              <span className="px-1 text-white [background:linear-gradient(transparent_58%,rgba(184,50,106,0.55)_58%)]">창의독서</span> 프로그램
+            </span>
+            <svg className="h-3.5 w-3.5 flex-none fill-white lg:h-5 lg:w-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
+            </svg>
           </span>
         </p>
         <div className="grid w-full max-w-[720px] grid-cols-2 gap-3 lg:gap-5">

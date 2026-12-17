@@ -113,18 +113,9 @@ export default function ProgramsSection({ progs, cols = 3, iconImg }: Props) {
               </div>
               {/* 아래쪽: 설명 + 상세보기 버튼(오른쪽 정렬). 3열 카드라 폭이 좁아 설명은 한 줄 전체, 버튼은 그 아래 오른쪽 */}
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 px-5 pt-1 pb-5 lg:px-8 lg:pb-8">
-                {/* 설명: 쉼표 앞(보조 문구)과 뒤(핵심 문구)를 두 줄로 나누고 핵심 문구는 굵게 */}
-                <p className="m-0 flex min-w-0 basis-full flex-col text-[15px] leading-[1.55] break-keep text-[#222222] lg:text-[18px]">
-                  {(() => {
-                    const i = p.desc.indexOf(", ");
-                    if (i < 0) return p.desc;
-                    return (
-                      <>
-                        <span>{p.desc.slice(0, i + 1)}</span>
-                        <strong className="font-extrabold">{p.desc.slice(i + 2)}</strong>
-                      </>
-                    );
-                  })()}
+                {/* 설명: 초등심화 · 단기특강 목록 카드와 같은 스타일(굵기 강조 · 줄 나눔 없이 한 문장) */}
+                <p className="m-0 flex min-w-0 basis-full flex-col text-[16px] leading-[1.55] break-keep text-[#222222] lg:basis-full lg:text-[18px]">
+                  {p.desc}
                 </p>
                 {/* 상세보기 버튼: 초등심화와 같은 작은 알약 버튼(페이지 강조색 + 흰 글자) */}
                 <SmartLink

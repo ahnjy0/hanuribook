@@ -105,7 +105,7 @@ export default function CourseExplorerSection({ tabs }: Props) {
               </div>
               {/* 아래쪽: 한 줄 설명(왼쪽) + 상세보기 버튼(오른쪽)을 한 줄에. 좁은 화면에서 넘치면 버튼이 다음 줄 오른쪽으로 */}
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 px-5 pt-1 pb-5 lg:px-8 lg:pb-8">
-                <p className="m-0 min-w-0 flex-1 text-[15px] leading-[1.55] font-extrabold break-keep text-[#222222] lg:text-[18px]">
+                <p className="m-0 flex min-w-0 basis-full flex-col text-[16px] leading-[1.55] break-keep text-[#222222] lg:basis-full lg:text-[18px]">
                   {c.slogan}
                 </p>
                 <SmartLink
