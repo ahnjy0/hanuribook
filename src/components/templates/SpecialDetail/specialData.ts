@@ -285,7 +285,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           { text: "선생님이 직접 밀착 지도하는 수업 없을까요?", icon: { src: "https://cdn.hanuribook.com/img/icon/mom_04.png", w: 1024, h: 1024 } },
         ],
         answer: {
-          title: "참깨 한글",
+          title: "참깨 한글은",
           logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_ko.png", w: 572, h: 380 },
           text: "한글을 처음 배우는 유아도 맥락 속에서 자연스럽게 익히며, |읽고 이해하는 힘의 기초를 다질 수 있습니다.", // | : 데스크톱에서만 줄바꿈
           kit: "워크북 3권, 필독서 6권, 쓰기 공책 3권, 붙임딱지", // 설명 박스 안 교재 구성 줄
