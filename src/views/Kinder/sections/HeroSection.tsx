@@ -1,51 +1,9 @@
-import type { ReactNode } from "react";
-type Book = {
-  title: string;
-  age: string;
-  desc: ReactNode;
-  src: string;
-  w: number;
-  h: number;
-  /** 카드별 강조색: 권장 연령 글자 / 표지 진열 영역 배경 */
-  accent: string;
-  stage: string;
-};
-
-const BOOKS: Book[] = [
-  {
-    title: "꿈꾸는 새싹 1",
-    age: "6세",
-    accent: "#E8508A",
-    stage: "#FDF0F5",
-    desc: (
-      <>
-        생각하는 힘의 기초는 상상력,
-        <br />
-        풍부한 상상력 기르기
-      </>
-    ),
-    src: "https://cdn.hanuribook.com/img/cover/level1_01.jpg",
-    w: 400,
-    h: 533,
-  },
-  {
-    title: "꿈꾸는 새싹 2",
-    age: "7세",
-    accent: "#7C5CE6",
-    stage: "#F3F0FE",
-    desc: (
-      <>
-        듣기와 말하기, 읽기와 쓰기,
-        <br />
-        생각하기의 기본 다지기
-      </>
-    ),
-    src: "https://cdn.hanuribook.com/img/cover/level1_02.jpg",
-    w: 400,
-    h: 533,
-  },
+// 히어로 교재 2권(꿈꾸는 새싹 1 · 2 표지) — 고등 · 중등 히어로와 같은 부채꼴 겹침 배치 · 모션
+// 권장 연령 · 목표는 아래 '주요 특징' 카드(대상 · 목표)로 옮김
+const BOOKS = [
+  { title: "꿈꾸는 새싹 1", src: "https://cdn.hanuribook.com/img/cover/level1_01.jpg", w: 400, h: 533 },
+  { title: "꿈꾸는 새싹 2", src: "https://cdn.hanuribook.com/img/cover/level1_02.jpg", w: 400, h: 533 },
 ];
-
 export default function HeroSection() {
   return (
     <section
@@ -61,7 +19,7 @@ export default function HeroSection() {
       />
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
         <h1 className="m-0" id="k-hero">
-          {/* 교재 로고(타이틀) 모션: 페이지가 열릴 때 통통 튀듯 나타남(pop-in) → 이어서 교재 카드가 떠오름 */}
+          {/* 교재 로고(타이틀) 모션: 페이지가 열릴 때 통통 튀듯 나타남(pop-in) → 이어서 교재 표지가 차례로 미끄러져 나타남 */}
           <img
             className="mx-auto block h-24 w-auto max-w-full animate-pop-in motion-reduce:animate-none lg:h-44"
             src="https://cdn.hanuribook.com/img/logo/level1.png"
@@ -71,66 +29,56 @@ export default function HeroSection() {
           />
         </h1>
         {/* 설명글: 글자색은 라벨 배경색(공통 섹션 라벨의 연분홍 #FDE7F0) — 박스 없이 두 줄
-            디자인: '창의독서'만 흰 글자 + 아래쪽 진분홍 형광펜(반투명), 둘째 줄 양옆에 작은 흰 반짝이(장식 — 화면 읽기에서 숨김) */}
+            두 줄 모두 같은 스타일(장식 없음) */}
         <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
           <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:text-[28px]">
             상상력과 언어 감각 키워주는
           </span>
-          <span className="flex items-center gap-1.5 text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:gap-2.5 lg:text-[28px]">
-            <svg className="h-3.5 w-3.5 flex-none fill-white lg:h-5 lg:w-5" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
-            </svg>
-            <span>
-              <span className="px-1 text-white [background:linear-gradient(transparent_58%,rgba(184,50,106,0.55)_58%)]">창의독서</span> 프로그램
-            </span>
-            <svg className="h-3.5 w-3.5 flex-none fill-white lg:h-5 lg:w-5" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 1.5c.6 5 2.5 8.9 10.5 10.5-8 1.6-9.9 5.5-10.5 10.5C11.4 17.5 9.5 13.6 1.5 12 9.5 10.4 11.4 6.5 12 1.5Z" />
-            </svg>
+          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:text-[28px]">
+            창의독서 프로그램
           </span>
         </p>
-        <div className="grid w-full max-w-[720px] grid-cols-2 gap-3 lg:gap-5">
-          {BOOKS.map((b, i) => (
-            // 모션: 페이지가 열릴 때 카드가 차례로 떠오르기
-            <div
-              key={b.title}
-              className="flex animate-card-rise motion-reduce:animate-none"
-              style={{ animationDelay: `${300 + i * 150}ms` }}
-            >
-            <article
-              className="flex w-full flex-col rounded-[24px] bg-white p-2.5 shadow-[0_12px_30px_rgba(120,20,60,0.2)] lg:rounded-[28px] lg:p-3.5"
-            >
-              {/* 표지 진열 영역 (카드별 연한 강조색) */}
-              <div
-                className="relative flex flex-col items-center rounded-[18px] px-3 py-4 lg:rounded-[22px] lg:px-6 lg:py-7"
-                style={{ background: b.stage }}
-              >
-                <div className="relative">
-                  <img
-                    className="block h-28 w-auto max-w-full rounded-[3px] outline outline-1 -outline-offset-1 outline-black/10 sm:h-48 lg:h-64"
-                    src={b.src}
-                    width={b.w}
-                    height={b.h}
-                    alt={`${b.title} 교재 표지`}
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col items-center px-0.5 pt-4 pb-2 lg:px-3 lg:pt-5 lg:pb-3">
-                <strong className="text-[17px] text-[#1F1F1F] lg:text-[22px]">{b.title}</strong>
-                <span className="mt-0.5 text-[15px] font-bold lg:text-[18px]" style={{ color: b.accent }}>
-                  {`${b.age} 권장`}
-                </span>
-                <span className="my-3 h-px w-full bg-[#EEEEEE] lg:my-4" aria-hidden="true" />
-                {/* 모바일: 좌우 여백을 줄이고(카드 안쪽 여백까지 활용) 자간을 살짝 좁혀 한 줄이 중간에 끊기지 않게 함.
-                    그래도 좁은 화면에서 넘치면 단어 단위로만 줄바꿈(break-keep) */}
-                <span className="-mx-1.5 block text-[15px] leading-[1.55] tracking-[-0.04em] break-keep text-[#333333] lg:mx-0 lg:text-[17px] lg:tracking-normal">
-                  {b.desc}
-                </span>
-              </div>
-            </article>
-            </div>
-          ))}
+        {/* 교재 2권: 부채꼴로 겹쳐 놓음(왼쪽 1권이 앞, 두 권이 바깥쪽으로 ±5도 기울어 조금씩 겹침)
+            모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
+        <div className="relative mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+          {/* 교재 왼쪽 아래 캐릭터(kinder_cha_04): 통통 튀며 착지할 때 살짝 찌그러지는 반복 모션(way-float-c)
+              1권 표지 왼쪽 아래 모서리에 살짝 걸치게. 장식이라 화면 읽기에서 숨김, 동작 줄이기 설정 시 멈춤 */}
+          <img
+            className="pointer-events-none absolute -bottom-2 -left-[4%] z-20 block h-20 w-auto animate-way-float-c select-none motion-reduce:animate-none lg:-bottom-4 lg:-left-[18%] lg:h-36"
+            src="https://cdn.hanuribook.com/img/icon/kinder_cha_04.png"
+            width={500}
+            height={348}
+            alt=""
+            aria-hidden="true"
+          />          <div className="relative pt-[64%]">
+            {BOOKS.map((b, i) => {
+              const n = BOOKS.length;
+              const mid = (n - 1) / 2;
+              const off = i - mid;
+              const front = i === Math.floor(mid);
+              return (
+                <img
+                  key={b.src}
+                  className={`absolute box-border block aspect-[448/602] h-auto w-[40%] origin-bottom animate-book-in rounded-[4px] border border-solid border-[rgba(0,0,0,0.1)] object-cover motion-reduce:animate-none ${
+                    front ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.2),8px_0_12px_-6px_rgba(0,0,0,0.2)]" : ""
+                  }`}
+                  style={{
+                    left: `${30 + off * 27}%`,
+                    top: `${Math.abs(off) * 7}%`,
+                    rotate: `${off * 10}deg`,
+                    zIndex: n * 2 - Math.abs(off) * 4 - (off > 0 ? 1 : 0),
+                    animationDelay: `${500 + i * 500}ms`,
+                  }}
+                  src={b.src}
+                  width={b.w}
+                  height={b.h}
+                  alt={`${b.title} 교재 표지`}
+                />
+              );
+            })}
+          </div>
         </div>
+
       </div>
     </section>
   );

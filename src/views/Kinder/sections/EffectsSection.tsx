@@ -6,8 +6,8 @@ export default function EffectsSection() {
       {/* 장식 캐릭터: 섹션 오른쪽 아래(본문 너비 오른쪽 끝 기준).
           섹션 아래 여백 + 다음(영상) 섹션 위 여백에 걸쳐 놓여 카드·글과 겹치지 않음 */}
       <img
-        className="pointer-events-none absolute right-[max(20px,calc((100%_-_1200px)/2_+_20px))] -bottom-12 z-10 block h-20 w-auto select-none lg:-bottom-24 lg:h-44"
-        src="https://cdn.hanuribook.com/img/hanuribook/kinder_cha_03.png"
+        className="pointer-events-none absolute right-[max(20px,calc((100%_-_1200px)/2_+_20px))] -bottom-10 z-10 block h-16 w-auto select-none lg:-bottom-16 lg:h-32"
+        src="https://cdn.hanuribook.com/img/icon/kinder_cha_03.png"
         width={539}
         height={657}
         alt=""

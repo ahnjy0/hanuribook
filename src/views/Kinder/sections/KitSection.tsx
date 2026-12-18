@@ -35,7 +35,7 @@ export default function KitSection() {
         {/* 장식 캐릭터: 카드 오른쪽 아래 구석. 글자 뒤에 깔림 */}
         <img
           className="pointer-events-none absolute right-0 bottom-0 block h-20 w-auto select-none lg:h-32"
-          src="https://cdn.hanuribook.com/img/hanuribook/kinder_cha_01.png"
+          src="https://cdn.hanuribook.com/img/icon/kinder_cha_01.png"
           width={589}
           height={610}
           alt=""

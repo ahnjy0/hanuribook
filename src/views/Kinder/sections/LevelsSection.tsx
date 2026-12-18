@@ -5,6 +5,9 @@ type Level = {
   title: string;
   accent: string;
   soft: string;
+  /** 대상(권장 연령) · 목표(히어로 교재 카드에서 옮겨 옴) */
+  target: string;
+  goal: string;
   points: string[];
   /** 카드 안 오른쪽에 둘 장식 캐릭터 */
   character?: { src: string; w: number; h: number };
@@ -16,13 +19,17 @@ const LEVELS: Level[] = [
     title: "꿈꾸는 새싹 1",
     accent: "#E8508A",
     soft: "#FDF0F5",
+    target: "6세",
+    goal: "생각하는 힘의 기초는 상상력, 풍부한 상상력 기르기",
     points: ["필독서를 통해 창의적 표현 활동하기", "다양한 어휘를 익히고, 활용하기"],
-    character: { src: "https://cdn.hanuribook.com/img/hanuribook/kinder_cha_06.png", w: 678, h: 662 },
+    character: { src: "https://cdn.hanuribook.com/img/icon/kinder_cha_05.png", w: 510, h: 574 },
   },
   {
     title: "꿈꾸는 새싹 2",
     accent: "#7C5CE6",
     soft: "#F3F0FE",
+    target: "7세",
+    goal: "듣기와 말하기, 읽기와 쓰기, 생각하기의 기본 다지기",
     points: [
       "초등 교과 연계 활동을 통해 초등 과정 대비하기",
       "주제별 다양한 어휘를 익히며 기초 독해력 기르기",
@@ -48,15 +55,13 @@ export default function LevelsSection() {
         {LEVELS.map((lv) => (
           <article
             key={lv.title}
-            // 캐릭터가 있는 카드는 오른쪽 여백을 넓혀 글과 캐릭터가 겹치지 않게 함
-            className={`relative flex flex-col gap-3.5 rounded-[20px] p-5 lg:gap-4 lg:rounded-[24px] lg:p-7 ${
-              lv.character ? "pr-[100px] lg:pr-[170px]" : ""
-            }`}
+            // 캐릭터는 카드 오른쪽 아래 구석에 — 대상 · 목표는 전체 폭, 아래 체크 목록만 오른쪽을 비워 겹치지 않게 함
+            className="relative flex flex-col gap-3.5 rounded-[20px] p-5 lg:gap-4 lg:rounded-[24px] lg:p-7"
             style={{ background: lv.soft }}
           >
             {lv.character && (
               <img
-                className="pointer-events-none absolute top-1/2 right-4 block h-20 w-auto -translate-y-1/2 select-none lg:right-7 lg:h-32"
+                className="pointer-events-none absolute right-3 bottom-3 block h-14 w-auto select-none lg:right-6 lg:bottom-5 lg:h-24"
                 src={lv.character.src}
                 width={lv.character.w}
                 height={lv.character.h}
@@ -66,7 +71,25 @@ export default function LevelsSection() {
               />
             )}
             <h3 className="m-0 text-[18px] font-extrabold text-[#1F1F1F] lg:text-[24px]">{lv.title}</h3>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:gap-2.5">
+            {/* 대상 · 목표: 왼쪽 흰 알약 라벨(카드 강조색 글자) · 오른쪽 내용 */}
+            <dl className="m-0 flex flex-col gap-2 lg:gap-2.5">
+              {[
+                ["대상", lv.target],
+                ["목표", lv.goal],
+              ].map(([k, v]) => (
+                <div key={k} className="flex items-start gap-2.5 lg:gap-3">
+                  <dt
+                    className="inline-flex w-[52px] flex-none items-center justify-center rounded-full bg-white py-0.5 text-[14px] leading-[1.5] font-bold lg:w-[60px] lg:text-[16px]"
+                    style={{ color: lv.accent }}
+                  >
+                    {k}
+                  </dt>
+                  <dd className="m-0 pt-px text-[15px] leading-[1.55] font-bold break-keep text-[#1F1F1F] lg:text-[18px]">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <span className="block h-px w-full" style={{ background: `${lv.accent}33` }} aria-hidden="true" />
+            <ul className={`m-0 flex list-none flex-col gap-2 p-0 lg:gap-2.5 ${lv.character ? "pr-[84px] lg:pr-28" : ""}`}>
               {lv.points.map((pt) => (
                 <li key={pt} className="flex gap-2.5 text-[15px] leading-[1.55] lg:text-[18px] break-keep text-[#333333]">
                   <CheckIcon color={lv.accent} />

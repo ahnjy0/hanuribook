@@ -35,7 +35,7 @@ export default function CharacterDeco({ n, side, vAlign = "center" }: Props) {
       className={`pointer-events-none absolute top-0 block h-20 w-auto select-none lg:h-44 ${V_ALIGN[vAlign]} ${
         side === "left" ? "left-0 lg:left-[6%]" : "right-0 lg:right-[6%]"
       }`}
-      src={`https://cdn.hanuribook.com/img/hanuribook/kinder_cha_0${n}.png`}
+      src={`https://cdn.hanuribook.com/img/icon/kinder_cha_0${n}.png`}
       width={w}
       height={h}
       alt=""
