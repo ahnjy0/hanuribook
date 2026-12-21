@@ -35,8 +35,9 @@ const PROGRAMS: {
     points: ["뉴스·광고 등 미디어를 비판적으로 읽어요", "근거를 들어 주장하는 찬반 토론에 익숙해져요", "중학교 서술형·수행평가를 미리 준비해요"], steps: ["비문학 독해", "미디어 읽기", "찬반 토론", "논술 쓰기"] },
   { id: "science", group: "advanced", href: PATHS.DetailScience, title: "과학탐탐", grade: "초등 3학년", focus: "", tint: "#B4DEDE", img: "실험 관찰 노트를 쓰는 아이", src: "https://cdn.hanuribook.com/img/hanuribook/advance_01.png",
     label: "과학 독서 프로그램",
-    // 히어로 배경 장식(투명 PNG, 궤도 곡선 · 점): 히어로 왼쪽 위 모서리에 한 장
-    heroBg: { src: "https://cdn.hanuribook.com/img/icon/science_hero.png", w: 288, h: 252 },
+    // 히어로 배경 이미지(투명 PNG, 별 · 반짝이 무늬): 히어로 전체 배경으로 한 장
+    // ?v=2: 같은 주소로 이미지가 교체되어, 예전 그림이 브라우저에 남아 있지 않도록 붙임
+    heroBg: { src: "https://cdn.hanuribook.com/img/hanuribook/science_hero.png?v=2", w: 1058, h: 582 },
     // 히어로 타이틀 로고(글자 제목 대신)
     // sparkle: 돋보기 둘레 반짝이 이미지 — 로고 속 반짝이 자리(로고 크기 대비 %: 왼쪽 · 위 · 너비)에 겹쳐 반짝임
     logo: {

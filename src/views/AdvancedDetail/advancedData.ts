@@ -133,6 +133,10 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#FFF1E0",
     strong: "#7C2D12",
     heroKit: true,
+    heroCovers: [
+      { title: "똑똑 한국사 1", src: "https://cdn.hanuribook.com/img/cover/history_01.jpg", w: 400, h: 533 },
+      { title: "똑똑 한국사 2", src: "https://cdn.hanuribook.com/img/cover/history_02.jpg", w: 400, h: 536 },
+    ],
     featTitle: ["초등5학년 한국사 진도 대비", "전체 역사 흐름 정복"],
     features: [
       { text: "역사 개념과 흐름 이해", icon: "timeline" },
@@ -203,6 +207,10 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#FDEEEA",
     strong: "#6B3A1E",
     heroKit: true,
+    heroCovers: [
+      { title: "세계 문화 지리 1", src: "https://cdn.hanuribook.com/img/cover/geo_01.jpg", w: 400, h: 533 },
+      { title: "세계 문화 지리 2", src: "https://cdn.hanuribook.com/img/cover/geo_02.jpg", w: 400, h: 542 },
+    ],
     featTitle: ["세계 주요 나라 지리, 정치, 경제,", "사회, 문화 이해"],
     features: [
       { text: "세계 여러 나라의 지리와 문화 이해", icon: "globe" },
@@ -269,6 +277,10 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#F1ECFA",
     strong: "#44287F",
     heroKit: true,
+    heroCovers: [
+      { title: "세계사 1", src: "https://cdn.hanuribook.com/img/cover/world_01.jpg", w: 400, h: 533 },
+      { title: "세계사 2", src: "https://cdn.hanuribook.com/img/cover/world_02.jpg", w: 400, h: 537 },
+    ],
     featTitle: ["중학교 역사 교육 과정 반영", "세계 곳곳의 환경과 생활모습 이해"],
     features: [
       { text: "세계 역사의 체계적 이해", icon: "globe" },

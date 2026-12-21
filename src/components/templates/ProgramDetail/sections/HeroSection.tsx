@@ -70,6 +70,19 @@ export default function HeroSection({ p, kit }: Props) {
         ))}
       </dl>
     );
+  // 설명글(가운데 정렬 타이틀용): 보조 문구 + 핵심 문구
+  // 핵심 문구: 과정 강조색의 진한 톤(과학탐탐 #1F5E60 · 한국사 #7C2D12 · 지리 #1E3A70 · 세계사 #44287F), 장식 없이 굵은 글자만
+  const sloganBlock = (
+    <p className="m-0 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
+      {p.sloganSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.sloganSub}</span>}
+      <span
+        className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]"
+        style={{ color: kit?.strong ?? kit?.accent ?? "#1F1F1F" }}
+      >
+        {p.slogan}
+      </span>
+    </p>
+  );
   return (
     <section
       // 초등심화 상세: 유아정규 히어로처럼 아래 좌우 모서리 둥글게
@@ -77,14 +90,14 @@ export default function HeroSection({ p, kit }: Props) {
       style={{ background: p.tint }}
       aria-labelledby="d-h"
     >
-      {/* 배경 장식 이미지(heroBg, 예: 과학탐탐): 왼쪽 위 모서리에 반복 없이 한 장 — 모바일 160px · 데스크톱 288px(원본 크기). 장식이라 화면 읽기에서 숨김 */}
+      {/* 배경 이미지(heroBg, 예: 과학탐탐): 히어로 배경색 위에 반복 없이 한 장
+          - 모바일·태블릿: 히어로 전체를 채움(cover, 위쪽 가운데 기준)
+          - 데스크톱: 너비 1200px로 줄여 가로 가운데 · 위에서 40px — 별 무늬가 너무 크게 보이지 않게, 로고 쪽으로 올려 배치
+          진하기 60%(opacity-60) — 무늬가 로고 · 교재보다 튀지 않게. 장식이라 화면 읽기에서 숨김 */}
       {p.heroBg && (
-        <img
-          className="pointer-events-none absolute top-0 left-0 block h-auto w-40 select-none lg:w-72"
-          src={p.heroBg.src}
-          width={p.heroBg.w}
-          height={p.heroBg.h}
-          alt=""
+        <div
+          className="pointer-events-none absolute inset-0 bg-cover bg-top bg-no-repeat opacity-60 select-none lg:[background-position:center_40px] lg:[background-size:1200px_auto]"
+          style={{ backgroundImage: `url(${p.heroBg.src})` }}
           aria-hidden="true"
         />
       )}
@@ -167,17 +180,8 @@ export default function HeroSection({ p, kit }: Props) {
                     />
                   )}
                   </div>
-                  <p className="m-0 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-                    {p.sloganSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.sloganSub}</span>}
-                    {/* 설명글(핵심 문구): 과정 강조색의 진한 톤(과학탐탐 #1F5E60 · 한국사 #7C2D12 · 지리 #1E3A70 · 세계사 #44287F) */}
-                    {/* 스타일: 장식 없이 진한 강조색 굵은 글자만 */}
-                    <span
-                      className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]"
-                      style={{ color: kit?.strong ?? kit?.accent ?? "#1F1F1F" }}
-                    >
-                      {p.slogan}
-                    </span>
-                  </p>
+                  {/* 교재 표지가 있는 과정(과학탐탐)은 설명글을 표지 아래로 옮김 */}
+                  {!kit?.covers && sloganBlock}
                 </>
               ) : (
                 <>
@@ -207,6 +211,7 @@ export default function HeroSection({ p, kit }: Props) {
             {/* 수업 정보 — 데스크톱: 왼쪽 글 영역 아래 */}
             {!center && infoBox("hidden lg:mt-4 lg:grid")}
           </div>
+          {/* 교재 표지가 있으면 표지 → 설명글 순서, 없으면 아래 세트 이미지 · 표지 · 자리표시 중 하나 */}
           {kit?.covers ? (
             // 교재 표지(과학탐탐): 유아정규 · 초등정규 히어로와 같은 부채꼴 배치 · 모션
             // 오른쪽에서 미끄러지며 나타남(book-in, 1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음
@@ -239,6 +244,10 @@ export default function HeroSection({ p, kit }: Props) {
                 })}
               </div>
             </div>
+          ) : null}
+          {kit?.covers ? (
+            // 설명글: 교재 표지 바로 아래(과학탐탐) — 표지 묶음 아래 빈 공간만큼 위로 당겨 표지에 붙임
+            <div className="-mt-3 lg:-mt-10">{sloganBlock}</div>
           ) : kit ? (
             // 교재 구성 세트 이미지(구성 상세는 대상·학습 기간과 같은 정보 카드에 표시). 모션은 표지와 같은 card-rise
             <div className="w-full max-w-[720px] animate-card-rise motion-reduce:animate-none" style={{ animationDelay: "300ms" }}>
