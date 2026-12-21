@@ -51,6 +51,20 @@
   --animate-menu-down: menuDown 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   /* 단기특강 히어로 교재 나열: 오른쪽(120px)에서 미끄러지며 나타남 — 권마다 0.5초씩 늦게(지연은 각 요소 style) */
   --animate-book-in: bookIn 1s ease-in-out both;
+  /* 과학탐탐 로고 돋보기 반짝이: 흐려지며 작아졌다 → 밝게 커지며 반짝 — 2.4초마다 반복 */
+  --animate-twinkle: twinkle 2.4s ease-in-out both infinite;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.2;
+      scale: 0.85;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.08;
+    }
+  }
 
   @keyframes bookIn {
     from {

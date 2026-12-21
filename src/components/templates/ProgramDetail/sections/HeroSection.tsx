@@ -7,6 +7,8 @@ type Props = Pick<ProgramDetailVals, "p"> & {
   kit?: {
     items: { name: string; sub?: string }[];
     img: { src: string; w: number; h: number };
+    /** 교재 표지(있으면 세트 이미지 대신 표지를 부채꼴 배치 · 모션으로) */
+    covers?: { title: string; src: string; w: number; h: number }[];
     accent: string;
     /** 과정 강조색의 진한 톤(히어로 핵심 문구용) */
     strong?: string;
@@ -71,11 +73,22 @@ export default function HeroSection({ p, kit }: Props) {
   return (
     <section
       // 초등심화 상세: 유아정규 히어로처럼 아래 좌우 모서리 둥글게
-      className={adv ? "overflow-hidden rounded-b-[32px]" : undefined}
+      className={`relative ${adv ? "overflow-hidden rounded-b-[32px]" : ""}`}
       style={{ background: p.tint }}
       aria-labelledby="d-h"
     >
-      <div className={`mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-14 pb-10 lg:pt-24 lg:pb-20" : "pt-5 pb-8"}`}>
+      {/* 배경 장식 이미지(heroBg, 예: 과학탐탐): 왼쪽 위 모서리에 반복 없이 한 장 — 모바일 160px · 데스크톱 288px(원본 크기). 장식이라 화면 읽기에서 숨김 */}
+      {p.heroBg && (
+        <img
+          className="pointer-events-none absolute top-0 left-0 block h-auto w-40 select-none lg:w-72"
+          src={p.heroBg.src}
+          width={p.heroBg.w}
+          height={p.heroBg.h}
+          alt=""
+          aria-hidden="true"
+        />
+      )}
+      <div className={`relative mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-4.5 px-5 ${center ? "pt-14 pb-10 lg:pt-24 lg:pb-20" : "pt-5 pb-8"}`}>
         {!adv && (
         <SmartLink
           className="inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-semibold text-[#333333] no-underline"
@@ -123,7 +136,9 @@ export default function HeroSection({ p, kit }: Props) {
               {center ? (
                 // 유아정규 히어로와 같은 타이틀 스타일: 큰 제목(36/56px) → 보조 문구(작고 중간 굵기) + 핵심 문구(크고 굵게)
                 <>
-                  <h1 className={`mx-0 mt-1 mb-1 animate-pop-in ${p.logo ? "mix-blend-multiply" : ""} text-[36px] leading-[1.2] font-extrabold tracking-[-0.03em] motion-reduce:animate-none lg:mt-2 lg:mb-2 lg:text-[56px]`} id="d-h">
+                  {/* 제목 묶음: 반짝이(sparkle)를 로고 위에 겹치려고 감쌈 — 변형(transform) 없는 감싸개라 h1의 multiply 합성은 그대로 배경과 섞임 */}
+                  <div className="relative mx-0 mt-1 mb-1 lg:mt-2 lg:mb-2">
+                  <h1 className={`m-0 animate-pop-in ${p.logo ? "mix-blend-multiply" : ""} text-[36px] leading-[1.2] font-extrabold tracking-[-0.03em] motion-reduce:animate-none lg:text-[56px]`} id="d-h">
                     {/* 로고 이미지가 있으면 글자 제목 대신 로고(초등심화 4과정). 높이 고정(모바일 64px · 데스크톱 96px), 너비는 비율대로.
                         흰 바탕이 있는 로고(과학탐탐)도 배경색에 묻히도록 제목(h1)에 multiply 합성 — 모션(transform)이 h1에 있어 img가 아닌 h1에 줌 */}
                     {p.logo ? (
@@ -138,6 +153,20 @@ export default function HeroSection({ p, kit }: Props) {
                       p.title
                     )}
                   </h1>
+                  {/* 돋보기 반짝이(과학탐탐): 로고 속 반짝이 자리에 흰 반짝이 이미지를 겹쳐 커졌다 작아지며 반짝임(twinkle)
+                      h1 바깥에 둬서 multiply 합성에 묻히지 않음(흰색이 그대로 보임). 로고가 나타난(pop-in) 뒤 0.8초부터 시작, 동작 줄이기 설정 시 멈춤 */}
+                  {p.logo?.sparkle && (
+                    <img
+                      className="pointer-events-none absolute block h-auto animate-twinkle select-none motion-reduce:animate-none"
+                      style={{ left: `${p.logo.sparkle.left}%`, top: `${p.logo.sparkle.top}%`, width: `${p.logo.sparkle.width}%`, animationDelay: "800ms" }}
+                      src={p.logo.sparkle.src}
+                      width={p.logo.sparkle.w}
+                      height={p.logo.sparkle.h}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                  )}
+                  </div>
                   <p className="m-0 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
                     {p.sloganSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.sloganSub}</span>}
                     {/* 설명글(핵심 문구): 과정 강조색의 진한 톤(과학탐탐 #1F5E60 · 한국사 #7C2D12 · 지리 #1E3A70 · 세계사 #44287F) */}
@@ -178,7 +207,39 @@ export default function HeroSection({ p, kit }: Props) {
             {/* 수업 정보 — 데스크톱: 왼쪽 글 영역 아래 */}
             {!center && infoBox("hidden lg:mt-4 lg:grid")}
           </div>
-          {kit ? (
+          {kit?.covers ? (
+            // 교재 표지(과학탐탐): 유아정규 · 초등정규 히어로와 같은 부채꼴 배치 · 모션
+            // 오른쪽에서 미끄러지며 나타남(book-in, 1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음
+            <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+              <div className="relative pt-[64%]">
+                {kit.covers.map((b, i, all) => {
+                  const n = all.length;
+                  const mid = (n - 1) / 2;
+                  const off = i - mid;
+                  const front = i === Math.floor(mid);
+                  return (
+                    <img
+                      key={b.src}
+                      className={`absolute box-border block aspect-[448/602] h-auto w-[40%] origin-bottom animate-book-in rounded-[4px] border border-solid border-[rgba(0,0,0,0.1)] object-cover motion-reduce:animate-none ${
+                        front ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.2),8px_0_12px_-6px_rgba(0,0,0,0.2)]" : ""
+                      }`}
+                      style={{
+                        left: `${30 + off * 27}%`,
+                        top: `${Math.abs(off) * 7}%`,
+                        rotate: `${off * 10}deg`,
+                        zIndex: n * 2 - Math.abs(off) * 4 - (off > 0 ? 1 : 0),
+                        animationDelay: `${500 + i * 500}ms`,
+                      }}
+                      src={b.src}
+                      width={b.w}
+                      height={b.h}
+                      alt={`${b.title} 교재 표지`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          ) : kit ? (
             // 교재 구성 세트 이미지(구성 상세는 대상·학습 기간과 같은 정보 카드에 표시). 모션은 표지와 같은 card-rise
             <div className="w-full max-w-[720px] animate-card-rise motion-reduce:animate-none" style={{ animationDelay: "300ms" }}>
               <img

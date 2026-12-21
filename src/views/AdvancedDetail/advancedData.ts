@@ -16,6 +16,8 @@ export type AdvancedCourse = {
   strong: string;
   /** true 면 히어로에 표지 대신 교재 구성 이미지 + 교재 구성 상세 목록을 보여 줌(예: 과학탐탐) */
   heroKit?: boolean;
+  /** 히어로 교재 표지(있으면 교재 구성 세트 이미지 대신 표지를 부채꼴 배치 · 모션으로 보여 줌) */
+  heroCovers?: { title: string; src: string; w: number; h: number }[];
   /** 프로그램 특징: 제목 두 줄(모바일 두 줄, 데스크톱 한 줄), 특징 3개와 각 아이콘 */
   featTitle?: [string] | [string, string]; // 두 덩어리면 모바일 두 줄 / 데스크톱 한 줄. 없으면 제목 없이 라벨 + 카드만
   features: { sub?: string; text: string; icon: FeatureIcon }[]; // sub: 위 작은 보조 문구, text: 아래 강조 문구
@@ -60,6 +62,10 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#E5F4F4",
     strong: "#1F5E60", // 진한 민트(핵심 문구 · 강조 카드 글자)
     heroKit: true,
+    heroCovers: [
+      { title: "과학탐탐 1", src: "https://cdn.hanuribook.com/img/cover/science_01.jpg", w: 400, h: 533 },
+      { title: "과학탐탐 2", src: "https://cdn.hanuribook.com/img/cover/science_02.jpg", w: 400, h: 540 },
+    ],
     featTitle: ["비주얼씽킹을 통한", "과학 핵심 개념 및 어휘 이해"],
     features: [
       { text: "과학 기초 개념과 용어 이해", icon: "mindmap" },

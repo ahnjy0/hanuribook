@@ -19,7 +19,7 @@ const GROUPS: Record<GroupKey, { sub: string; back: string }> = {
 
 const PROGRAMS: {
   id: ProgramId; group: GroupKey; href: string; title: string; grade: string; focus: string;
-  tint: string; img: string; src?: string; logo?: { src: string; w: number; h: number }; label?: string; info?: [string, string][]; sloganSub?: string; slogan: string; tags: string; long: string; points: string[]; steps: string[];
+  tint: string; img: string; src?: string; heroBg?: { src: string; w: number; h: number }; logo?: { src: string; w: number; h: number; sparkle?: { src: string; w: number; h: number; left: number; top: number; width: number } }; label?: string; info?: [string, string][]; sloganSub?: string; slogan: string; tags: string; long: string; points: string[]; steps: string[];
 }[] = [
   { id: "vocab", group: "elementary", href: PATHS.DetailVocab, title: "어휘리더", grade: "초등 1·2학년", focus: "★ 어휘력·기초 문해력", tint: "#FFF4EC", img: "그림책을 읽으며 어휘 카드를 고르는 아이",
     slogan: "책 읽기의 즐거움과 교과 기초 어휘·표현력 다지기", tags: "#그림책  #교과기초어휘  #초등입학적응",
@@ -33,10 +33,16 @@ const PROGRAMS: {
     slogan: "비판적 미디어 읽기, 실전 찬반토론 및 중등 서술형 완벽 대비", tags: "#찬반토론  #미디어리터러시  #중등논술대비",
     long: "비문학과 미디어 텍스트를 비판적으로 읽고, 근거를 갖춘 찬반 토론과 논술 쓰기로 중학교 서술형·수행평가를 준비합니다.",
     points: ["뉴스·광고 등 미디어를 비판적으로 읽어요", "근거를 들어 주장하는 찬반 토론에 익숙해져요", "중학교 서술형·수행평가를 미리 준비해요"], steps: ["비문학 독해", "미디어 읽기", "찬반 토론", "논술 쓰기"] },
-  { id: "science", group: "advanced", href: PATHS.DetailScience, title: "과학탐탐", grade: "초등 3학년", focus: "", tint: "#CDE9E9", img: "실험 관찰 노트를 쓰는 아이", src: "https://cdn.hanuribook.com/img/hanuribook/advance_01.png",
+  { id: "science", group: "advanced", href: PATHS.DetailScience, title: "과학탐탐", grade: "초등 3학년", focus: "", tint: "#B4DEDE", img: "실험 관찰 노트를 쓰는 아이", src: "https://cdn.hanuribook.com/img/hanuribook/advance_01.png",
     label: "과학 독서 프로그램",
+    // 히어로 배경 장식(투명 PNG, 궤도 곡선 · 점): 히어로 왼쪽 위 모서리에 한 장
+    heroBg: { src: "https://cdn.hanuribook.com/img/icon/science_hero.png", w: 288, h: 252 },
     // 히어로 타이틀 로고(글자 제목 대신)
-    logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_01.png", w: 540, h: 280 },
+    // sparkle: 돋보기 둘레 반짝이 이미지 — 로고 속 반짝이 자리(로고 크기 대비 %: 왼쪽 · 위 · 너비)에 겹쳐 반짝임
+    logo: {
+      src: "https://cdn.hanuribook.com/img/hanuribook/logo_advance_01.png", w: 540, h: 280,
+      sparkle: { src: "https://cdn.hanuribook.com/img/icon/science_light.png", w: 88, h: 69, left: 46.45, top: 0.3, width: 18.9 },
+    },
     info: [["대상", "초등 3학년"], ["학습 기간", "12개월"]],
     // 유아정규식 타이틀: 보조 문구(sloganSub) + 핵심 문구(slogan)
     sloganSub: "", slogan: "과학 기초 탐구 역량 기르기", tags: "",
