@@ -26,6 +26,8 @@ export type ElementaryCourse = {
   sloganSub: string;
   slogan: string;
   books: Book[];
+  /** true면 히어로 교재를 유아정규처럼 표지 겹침 모션으로, 교재별 대상 · 목표는 주요 특징 섹션 카드로 */
+  heroFan?: boolean;
   /** 학습 목표 */
   goalTitle: string | [string, string]; // 배열이면 모바일·태블릿에서만 두 줄
   goals: string[];
@@ -153,6 +155,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     heroShadow: "0 12px 30px rgba(150,80,0,0.2)",
     heroSub: "#3D2500",
     heroStrong: "#7A3A00", // 히어로 설명글: 배경색의 진한 톤(페이지 주요 색)
+    heroFan: true,
     sloganSub: "듣기 · 말하기 · 읽기 · 쓰기의 기초는 어휘력",
     slogan: "풍부한 어휘력 기르기",
     books: [

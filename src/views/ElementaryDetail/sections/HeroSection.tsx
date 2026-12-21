@@ -44,6 +44,40 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
             {d.slogan}
           </span>
         </p>
+        {d.heroFan ? (
+          // 교재 표지 겹침(유아정규 히어로와 같은 부채꼴 배치 · 모션): 왼쪽 1권이 앞, 두 권이 바깥쪽으로 기울어 조금씩 겹침
+          // 모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음
+          // 교재별 대상 · 목표는 주요 특징 섹션 카드에서 보여 줌
+          <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+            <div className="relative pt-[64%]">
+              {d.books.map((b, i) => {
+                const n = d.books.length;
+                const mid = (n - 1) / 2;
+                const off = i - mid;
+                const front = i === Math.floor(mid);
+                return (
+                  <img
+                    key={b.src}
+                    className={`absolute box-border block aspect-[448/602] h-auto w-[40%] origin-bottom animate-book-in rounded-[4px] border border-solid border-[rgba(0,0,0,0.1)] object-cover motion-reduce:animate-none ${
+                      front ? "shadow-[-8px_0_12px_-6px_rgba(0,0,0,0.2),8px_0_12px_-6px_rgba(0,0,0,0.2)]" : ""
+                    }`}
+                    style={{
+                      left: `${30 + off * 27}%`,
+                      top: `${Math.abs(off) * 7}%`,
+                      rotate: `${off * 10}deg`,
+                      zIndex: n * 2 - Math.abs(off) * 4 - (off > 0 ? 1 : 0),
+                      animationDelay: `${500 + i * 500}ms`,
+                    }}
+                    src={b.src}
+                    width={b.w}
+                    height={b.h}
+                    alt={`${b.title} 교재 표지`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ) : (
         <div className="grid w-full max-w-[720px] grid-cols-2 gap-3 lg:gap-5">
           {d.books.map((b, i) => (
             // 모션: 페이지가 열릴 때 카드가 차례로 떠오르기
@@ -84,6 +118,7 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

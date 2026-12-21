@@ -38,17 +38,51 @@ export default function LevelsSection({ d }: { d: ElementaryCourse }) {
           aria-hidden="true"
           loading="lazy"
         />
-        <ul
-          className="m-0 box-border grid w-full list-none grid-cols-1 gap-2.5 rounded-[20px] p-5 pb-14 md:grid-cols-2 md:gap-x-6 lg:gap-y-3.5 lg:rounded-[24px] lg:p-7 lg:pb-16"
+        {/* 특징 카드(연한 과정색 박스) 하나 안에:
+            (heroFan일 때) 위 — 교재별 흰 칸 2개(교재명 → 대상 · 목표 알약 라벨)로 구분 → 구분선 → 아래 — 공통 특징 체크 목록 */}
+        <div
+          className="box-border flex w-full flex-col gap-4 rounded-[20px] p-5 pb-14 lg:gap-6 lg:rounded-[24px] lg:p-7 lg:pb-16"
           style={{ background: d.soft }}
         >
-          {d.goals.map((g) => (
-            <li key={g} className="flex gap-2.5 text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[18px]">
-              <CheckIcon color={d.accent} />
-              {g}
-            </li>
-          ))}
-        </ul>
+          {d.heroFan && (
+            <>
+              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:gap-4">
+                {d.books.map((b) => (
+                  <section key={b.title} className="box-border flex flex-col gap-2.5 rounded-[16px] bg-white px-4 py-4 lg:gap-3 lg:rounded-[18px] lg:px-6 lg:py-5">
+                    <h3 className="m-0 text-[17px] font-extrabold lg:text-[22px]" style={{ color: d.accent }}>
+                      {b.title}
+                    </h3>
+                    <dl className="m-0 flex flex-col gap-1.5 lg:gap-2">
+                      {[
+                        ["대상", b.grade],
+                        ["목표", b.goal],
+                      ].map(([k, v]) => (
+                        <div key={k} className="flex items-start gap-2.5 lg:gap-3">
+                          <dt
+                            className="inline-flex w-[52px] flex-none items-center justify-center rounded-full py-0.5 text-[14px] leading-[1.5] font-bold lg:w-[60px] lg:text-[15px]"
+                            style={{ color: d.accent, background: d.soft }}
+                          >
+                            {k}
+                          </dt>
+                          <dd className="m-0 pt-px text-[15px] leading-[1.55] font-bold break-keep text-[#1F1F1F] lg:text-[17px]">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+                ))}
+              </div>
+              <span className="block h-px w-full" style={{ background: `${d.accent}33` }} aria-hidden="true" />
+            </>
+          )}
+          <ul className="m-0 box-border grid w-full list-none grid-cols-1 gap-2.5 p-0 md:grid-cols-2 md:gap-x-6 lg:gap-y-3.5">
+            {d.goals.map((g) => (
+              <li key={g} className="flex gap-2.5 text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[18px]">
+                <CheckIcon color={d.accent} />
+                {g}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
