@@ -92,12 +92,15 @@ export default function HeroSection({ p, kit }: Props) {
     >
       {/* 배경 이미지(heroBg, 예: 과학탐탐): 히어로 배경색 위에 반복 없이 한 장
           - 모바일·태블릿: 히어로 전체를 채움(cover, 위쪽 가운데 기준)
-          - 데스크톱: 너비 1200px로 줄여 가로 가운데 · 위에서 40px — 별 무늬가 너무 크게 보이지 않게, 로고 쪽으로 올려 배치
-          진하기 60%(opacity-60) — 무늬가 로고 · 교재보다 튀지 않게. 장식이라 화면 읽기에서 숨김 */}
+          - 데스크톱: 너비 lgW(기본 1200px)로 줄여 가로 가운데 · 위에서 40px — 무늬가 너무 크게 보이지 않게, 로고 쪽으로 올려 배치
+          투명도 없이 원본 진하기 그대로. 장식이라 화면 읽기에서 숨김 */}
       {p.heroBg && (
         <div
-          className="pointer-events-none absolute inset-0 bg-cover bg-top bg-no-repeat opacity-60 select-none lg:[background-position:center_40px] lg:[background-size:1200px_auto]"
-          style={{ backgroundImage: `url(${p.heroBg.src})` }}
+          // repeat(예: 똑똑 한국사): 옅은 무늬 타일을 가로세로로 반복해 히어로 전체에 깔기 — 모바일 한 칸 300px, 데스크톱 lgW.
+          className={`pointer-events-none absolute inset-0 bg-top select-none lg:[background-position:center_40px] lg:[background-size:var(--hero-bg-w)_auto] ${
+            p.heroBg.repeat ? "bg-repeat [background-size:300px_auto]" : "bg-cover bg-no-repeat"
+          }`}
+          style={{ backgroundImage: `url(${p.heroBg.src})`, "--hero-bg-w": `${p.heroBg.lgW ?? 1200}px` } as React.CSSProperties}
           aria-hidden="true"
         />
       )}
@@ -156,7 +159,7 @@ export default function HeroSection({ p, kit }: Props) {
                         흰 바탕이 있는 로고(과학탐탐)도 배경색에 묻히도록 제목(h1)에 multiply 합성 — 모션(transform)이 h1에 있어 img가 아닌 h1에 줌 */}
                     {p.logo ? (
                       <img
-                        className="mx-auto block h-20 w-auto lg:h-[120px]"
+                        className={`mx-auto block w-auto ${p.logo.size ?? "h-20 lg:h-[120px]"}`}
                         src={p.logo.src}
                         width={p.logo.w}
                         height={p.logo.h}
@@ -215,7 +218,7 @@ export default function HeroSection({ p, kit }: Props) {
           {kit?.covers ? (
             // 교재 표지(과학탐탐): 유아정규 · 초등정규 히어로와 같은 부채꼴 배치 · 모션
             // 오른쪽에서 미끄러지며 나타남(book-in, 1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음
-            <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+            <div className="relative mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
               <div className="relative pt-[64%]">
                 {kit.covers.map((b, i, all) => {
                   const n = all.length;
