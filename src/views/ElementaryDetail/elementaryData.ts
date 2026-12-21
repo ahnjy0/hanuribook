@@ -206,6 +206,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     heroShadow: "0 12px 30px rgba(40,90,10,0.22)",
     heroSub: "#1F3A05",
     heroStrong: "#1F5A0C", // 히어로 설명글: 배경색의 진한 톤(페이지 주요 색)
+    heroFan: true,
     sloganSub: "인성과 창의성의 출발점은 독서",
     slogan: "다양한 독서 경험 쌓기",
     books: [
@@ -263,6 +264,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
     // 다른 과정과 같은 방식: 보조 문구 · 핵심 문구 모두 배경색의 진한 톤
     heroSub: "#0F2F66",
     heroStrong: "#0B3A8C", // 히어로 설명글: 배경색의 진한 톤(페이지 주요 색)
+    heroFan: true,
     sloganSub: "융합적 사고력의 기본은 논리",
     slogan: "논리적으로 토론하고 논술하기",
     books: [
