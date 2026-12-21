@@ -28,16 +28,7 @@ export default function HeroSection() {
             alt="꿈꾸는 새싹"
           />
         </h1>
-        {/* 설명글: 글자색은 라벨 배경색(공통 섹션 라벨의 연분홍 #FDE7F0) — 박스 없이 두 줄
-            두 줄 모두 같은 스타일(장식 없음) */}
-        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:text-[28px]">
-            상상력과 언어 감각 키워주는
-          </span>
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#FDE7F0] lg:text-[28px]">
-            창의독서 프로그램
-          </span>
-        </p>
+        {/* 설명글(상상력과 언어 감각 키워주는 창의독서 프로그램)은 '주요 특징' 섹션 제목으로 옮김 */}
         {/* 교재 2권: 부채꼴로 겹쳐 놓음(왼쪽 1권이 앞, 두 권이 바깥쪽으로 ±5도 기울어 조금씩 겹침)
             모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
         <div className="relative mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">

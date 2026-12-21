@@ -32,18 +32,7 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
             {d.name}
           </span>
         </h1>
-        {/* 설명글: 두 줄 모두 같은 스타일(22/30px 굵게 — 다른 프로그램 히어로 설명글과 통일). 글자색은 배경에 맞춰 과정별로 */}
-        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center break-keep">
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]" style={{ color: d.heroStrong }}>
-            {d.sloganSub}
-          </span>
-          <span
-            className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]"
-            style={{ color: d.heroStrong }}
-          >
-            {d.slogan}
-          </span>
-        </p>
+        {/* 설명글(sloganSub · slogan)은 '주요 특징' 섹션 제목으로 옮김 */}
         {d.heroFan ? (
           // 교재 표지 겹침(유아정규 히어로와 같은 부채꼴 배치 · 모션): 왼쪽 1권이 앞, 두 권이 바깥쪽으로 기울어 조금씩 겹침
           // 모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음

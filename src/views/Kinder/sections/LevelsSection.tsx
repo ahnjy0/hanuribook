@@ -47,8 +47,11 @@ export default function LevelsSection() {
     >
       <div className="text-center">
         <SectionLabel>주요 특징</SectionLabel>
-        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold lg:text-[34px]" id="k-levels">
-          누리과정·초등교과 연계 학습
+        {/* 제목: 히어로 설명글을 옮겨 옴(두 줄) */}
+        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="k-levels">
+          {/* 첫째 줄: 작고 얇게(보조) · 둘째 줄: 크고 굵게(강조) */}
+          <span className="mb-0.5 block text-[17px] font-medium text-[#555555] lg:mb-1 lg:text-[22px]">상상력과 언어 감각 키워주는</span>
+          창의독서 프로그램
         </h2>
       </div>
       <div className="mt-1.5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:gap-5">

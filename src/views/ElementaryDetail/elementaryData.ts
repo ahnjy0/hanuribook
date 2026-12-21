@@ -198,7 +198,7 @@ export const ELEMENTARY: Record<ElementaryId, ElementaryCourse> = {
   // 독서리더: 표지 연두·초록 계열
   reading: {
     name: "독서리더",
-    accent: "#1CB477", // 강조색(포인트 색): 청록빛 녹색
+    accent: "#00993F", // 강조색(포인트 색): 진한 녹색
 
     soft: "#EEF8DF",
     dot: "#8CC63F",
