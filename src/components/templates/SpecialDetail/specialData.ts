@@ -420,7 +420,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
 
   vocab: {
     name: "다다어휘",
-    // 참깨한글과 같은 구성: 프로그램 구분 태그 → 정보 타일 2개(대상 · 수업 기간) → 가운데 라벨 섹션들
+    // 참깨한글과 같은 구성: 프로그램 구분 태그 → 정보 타일 2개(대상 · 학습 기간) → 가운데 라벨 섹션들
     tag: "어휘력 향상 프로그램",
     title: "다다어휘",
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special6.png", w: 518, h: 183 },
@@ -446,7 +446,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     sloganEm: "어휘력 향상",
     info: [
       ["대상", "초등 2~4학년"],
-      ["수업 기간", "2개월(8차시)"],
+      ["학습 기간", "2개월(8차시)"],
     ],
     // 주요 색: 베이지(soft) / 포인트 색: 초록 #3AB26F(accent · dark — 위 글자는 흰색, 교재 지면 테두리와 같은 색)
     // 흰 바탕 위 강조 글자(ink)는 한 톤 진한 초록
@@ -531,7 +531,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
 
   nonfiction: {
     name: "똑독해",
-    // 구성: 프로그램 구분 태그 → 수업 정보(대상 · 수업 기간 · 교재 구성) → 고민 슬라이드 → 주요 특징(띠) → 수업 내용(표) → 학습 효과
+    // 구성: 프로그램 구분 태그 → 수업 정보(대상 · 학습 기간 · 교재 구성) → 고민 슬라이드 → 주요 특징(띠) → 수업 내용(표) → 학습 효과
     tag: "초등 비문학 독해 프로그램",
     title: "똑독해",
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special3_01.png", w: 582, h: 248 },
@@ -558,7 +558,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     heroInfoBorder: true,
     info: [
       ["대상", "초등 고학년(4~6학년)"],
-      ["수업 기간", "3개월(12차시)"],
+      ["학습 기간", "3개월(12차시)"],
       ["교재 구성", "워크북 3권, 필독서 3권"],
     ],
     // 주요 색: 로고의 주황 #F26532(accent · dark — 위 글자는 흰색) + 단기특강 공통 베이지 바탕(soft)
@@ -1111,7 +1111,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     info: [
       ["대상", "예비고 · 고1"],
       ["각 호 구성", "교재 · 필독서 · 별책 각 1권, 교재 내 별지 포함\n(수능형 문제, 완독 문답, 원고지)"],
-      ["수업 기간", "3개 호 구성(3개월 과정 · 총 12차시)"],
+      ["학습 기간", "3개 호 구성(3개월 과정 · 총 12차시)"],
     ],
     // 주요 색(accent): 로고 '소클'의 하늘색 #7FAFDE — 위 글자는 흰색 / 포인트 색(dark): 로고의 진회색 #595757
     // 흰 바탕 위 강조 글자(ink)는 읽기 쉽게 한 톤 진한 파랑
