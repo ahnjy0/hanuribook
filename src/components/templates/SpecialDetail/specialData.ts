@@ -1188,8 +1188,10 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         kind: "effects",
         label: "학습 효과",
         items: [
-          { text: "고등학교 통합사회 교과의 핵심 개념 학습과 심화 · 확장", em: "" },
-          { text: "사회탐구 영역의 고교 내신과 수능 준비력 UP!", em: "" },
+          // 카드: 굵은 제목 + 설명
+          { title: "교과 개념과 원리 다지기", text: "고등학교 《통합사회》의 교과 개념 학습으로 완벽한 내신 대비", em: "" },
+          { title: "종합적 사고력", text: "추론적 · 대안적 · 비판적 · 통합적 사고력 향상", em: "" },
+          { title: "확실한 학습력과 대입 준비", text: "서술 · 논술 · 수행 평가 · 수능형 문항 등으로 지필고사와 대입 실전 연습", em: "" },
         ],
       },
     ],
