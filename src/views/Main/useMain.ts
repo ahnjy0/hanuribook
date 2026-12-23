@@ -7,16 +7,31 @@ import { SPECIAL_TONE } from "@/views/Special/useSpecial";
 /** 정규 심화 탭: 연령 박스 안에 글자 대신 넣는 프로그램 아이콘(그림은 sections/ProgramsSection 에 있음) */
 export type ProgIcon = "science" | "history" | "geo" | "world";
 
-type TabKey = "regular" | "advanced" | "special";
+type GroupKey = "regular" | "advanced" | "special";
 
 /** 대상 연령대 — 카드의 아이콘·색상 구분에 사용 */
 export type Stage = "kinder" | "elementary" | "middle" | "high";
+
+/** 탭: 구분(정규 · 심화 · 특강) + 연령(유아 · 초등 · 중등 · 고등 — 정규 · 심화 · 특강 전체에서 해당 연령 과정만 모아 보여 줌) */
+type TabKey = GroupKey | Stage;
 
 const TAB_DEFS: [TabKey, string][] = [
   ["regular", "정규"],
   ["advanced", "심화"],
   ["special", "특강"],
+  ["kinder", "유아"],
+  ["elementary", "초등"],
+  ["middle", "중등"],
+  ["high", "고등"],
 ];
+
+/** 연령 탭에 넣을지: 대상 글자로 판단('초·중등'은 초등 · 중등 둘 다) */
+const AGE_MATCH: Record<Stage, (age: string) => boolean> = {
+  kinder: (a) => a.startsWith("유아"),
+  elementary: (a) => a.startsWith("초"),
+  middle: (a) => a.includes("중"),
+  high: (a) => a.startsWith("고"),
+};
 
 const STAGE_TONE: Record<Stage, Tone> = {
   kinder: { soft: "#FFF3C9", ink: "#8A5A00" },
@@ -57,7 +72,7 @@ const stageOf = (age: string): Stage =>
 // desc: 각 프로그램 상세·소개 화면의 기존 문구를 그대로 사용
 // sub: 카드에 보이는 한 줄 설명 / field: 프로그램 분야(특강 탭) / covers: 교재 표지(슬라이더 카드 — 첫 권이 맨 앞, 나머지는 뒤에 겹쳐 보임)
 // tone: 카드 색(없으면 연령대 색 STAGE_TONE) / icon: 있으면 연령 박스에 아이콘, 학년은 제목 위 글자로
-const PROGRAMS: Record<TabKey, { age: string; title: string; sub?: string; field?: string; desc: string; href: string; tone?: Tone; icon?: ProgIcon; covers?: string[] }[]> = {
+const PROGRAMS: Record<GroupKey,{ age: string; title: string; sub?: string; field?: string; desc: string; href: string; tone?: Tone; icon?: ProgIcon; covers?: string[] }[]> = {
   regular: [
     { age: "유아 6~7세", title: "꿈꾸는 새싹", sub: "누리과정·초등교과 연계 학습", desc: "듣기·말하기·읽기·쓰기 생각하기 기본 다지기", href: PATHS.Kinder, tone: PAGE_TONE.kinder, covers: ["https://cdn.hanuribook.com/img/cover/level1_01.jpg", "https://cdn.hanuribook.com/img/cover/level1_02.jpg"] },
     { age: "초등 1·2학년", title: "어휘리더", sub: "교과 학습 대비 필수 어휘 익히기", desc: "책 읽기의 즐거움과 교과 기초 어휘·표현력 다지기", href: PATHS.DetailVocab, tone: PAGE_TONE.vocab, covers: ["https://cdn.hanuribook.com/img/cover/level2_01.jpg", "https://cdn.hanuribook.com/img/cover/level2_02.jpg"] },
@@ -97,7 +112,13 @@ export function useMain() {
     };
   });
 
-  const progs = PROGRAMS[tab].map((p) => {
+  // 구분 탭은 해당 목록 그대로, 연령 탭은 정규 → 심화 → 특강 순으로 해당 연령 과정을 모음
+  const list =
+    tab === "regular" || tab === "advanced" || tab === "special"
+      ? PROGRAMS[tab]
+      : [...PROGRAMS.regular, ...PROGRAMS.advanced, ...PROGRAMS.special].filter((p) => AGE_MATCH[tab](p.age));
+
+  const progs = list.map((p) => {
     const stage = stageOf(p.age);
     return { ...p, stage, tone: p.tone ?? STAGE_TONE[stage] };
   });

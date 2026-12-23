@@ -2,7 +2,7 @@ import SmartLink from "@/components/common/SmartLink";
 import Link from "next/link";
 import { CourseIcon } from "@/views/Advanced/sections/CourseExplorerSection";
 import type { MainVals, ProgIcon } from "../useMain";
-import CoverCarousel from "./CoverCarousel";
+import CoverGrid from "./CoverGrid";
 
 type Props = Pick<MainVals, "progTabs" | "progs">;
 
@@ -37,14 +37,17 @@ export default function ProgramsSection({ progTabs, progs }: Props) {
         </div>
 
         <div
-          className="reveal mx-auto mt-0 mb-8 box-border grid w-full max-w-[520px] grid-cols-3 gap-1 rounded-full bg-white p-1.5 shadow-[0_6px_20px_rgba(230,69,15,0.10)] lg:mb-10"
+          // 탭 7개(정규 · 심화 · 특강 · 유아 · 초등 · 중등 · 고등)를 한 줄로 같은 폭
+          // 모바일: 탭 폭이 좁아 알약이 동그라미처럼 보이므로 둥근 사각 틀 + 둥근 사각 탭 / 데스크톱: 알약 모양
+          className="reveal mx-auto mt-0 mb-8 box-border grid w-full max-w-[760px] gap-0.5 rounded-[14px] bg-white p-1.5 shadow-[0_6px_20px_rgba(230,69,15,0.10)] lg:mb-10 lg:gap-1 lg:rounded-full"
+          style={{ gridTemplateColumns: `repeat(${progTabs.length}, minmax(0, 1fr))` }}
           role="tablist"
           aria-label="프로그램 분류"
         >
           {progTabs.map((t, i) => (
             <button
               key={i}
-              className="flex h-13.5 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 px-2.5 py-0 font-[family-name:inherit] text-[17px] tracking-[-0.02em] whitespace-nowrap transition-colors duration-300"
+              className="flex h-10 cursor-pointer items-center justify-center rounded-[10px] border-0 lg:rounded-full px-1 py-0 font-[family-name:inherit] text-[15px] tracking-[-0.02em] whitespace-nowrap transition-colors duration-300 lg:h-13.5 lg:text-[17px]"
               style={{ background: t.bg, color: t.fg, fontWeight: t.weight }}
               role="tab"
               aria-selected={t.sel}
@@ -55,9 +58,9 @@ export default function ProgramsSection({ progTabs, progs }: Props) {
           ))}
         </div>
 
-        {/* 정규 · 심화 · 특강 모두(카드에 교재 표지가 있으면): 표지가 큰 카드 2개씩 넘겨 보는 슬라이더 — 탭을 바꾸면 처음부터 / 표지가 없을 때만 목록형 카드 */}
+        {/* 모든 탭(카드에 교재 표지가 있으면): 고른 탭의 프로그램을 넘김 없이 모두 보여 주는 표지 카드 목록 / 표지가 없을 때만 목록형 카드 */}
         {progs.every((p) => p.covers) ? (
-          <CoverCarousel key={progs[0]?.title} progs={progs} label={progTabs.find((t) => t.sel)?.label ?? "프로그램"} />
+          <CoverGrid progs={progs} label={progTabs.find((t) => t.sel)?.label ?? "프로그램"} />
         ) : (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {progs.map((p, i) => (
