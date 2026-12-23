@@ -1,4 +1,6 @@
-// 초등심화 '프로그램 특징': 초등정규 '프로그램의 특징' 카드와 같은 디자인(번호 + 제목 + 설명), 2열
+import TitleIcon from "@/views/Program/sections/TitleIcon";
+
+// 초등심화 '프로그램 특징': 초등정규 '프로그램의 특징' 카드와 같은 디자인(주황 숫자 박스 + 큰 제목 → 설명), 2열
 const FEATURES = [
   {
     title: "과학 독서를 통한 과학 교과 배경지식 확장 및 과학 탐구력 향상",
@@ -24,25 +26,28 @@ export default function FeaturesSection() {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-10 pb-12 lg:gap-5 lg:pt-12 lg:pb-24"
       aria-labelledby="a-feat"
     >
-      <h2 className="m-0 flex items-center gap-2 font-pretendard text-[20px] font-extrabold tracking-[-0.02em] lg:text-[30px]" id="a-feat">
-        <span className="h-2 w-2 rounded-[50%] bg-[#F26522]" aria-hidden="true" />
+      <h2 className="m-0 flex items-center gap-2.5 text-[22px] font-extrabold lg:gap-3 lg:text-[30px]" id="a-feat">
+        {/* 제목 아이콘: 한우리선생님 '한우리 선생님의 특징'과 같은 주황 타일 + 별 */}
+        <TitleIcon kind="features" />
         프로그램 특징
       </h2>
-      <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:gap-5">
+      <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:gap-4">
         {FEATURES.map((f, i) => (
           <li
             key={f.title}
-            className="flex gap-3 rounded-[18px] border border-[#EFEFEF] bg-white p-5 lg:gap-4 lg:rounded-[24px] lg:p-8"
+            className="flex flex-col gap-3 rounded-[20px] border border-solid border-[#EFEFEF] bg-white p-5 lg:gap-4 lg:rounded-[24px] lg:p-7"
           >
-            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[9px] bg-[#F26522] text-[15px] font-extrabold text-white lg:h-10 lg:w-10 lg:rounded-[11px] lg:text-[18px]">
-              {i + 1}
-            </span>
-            <div>
-              <strong className="block text-[16px] leading-[1.4] break-keep lg:text-[19px]">{f.title}</strong>
-              <p className="mx-0 mt-1.5 mb-0 text-[15px] leading-[1.65] break-keep text-[#333333] lg:mt-2.5 lg:text-[16px]">
-                {f.desc}
-              </p>
-            </div>
+            <strong className="flex items-start gap-2 text-[19px] leading-[1.35] font-extrabold tracking-[-0.03em] break-keep text-[#1F1F1F] lg:gap-2.5 lg:text-[23px]">
+              {/* 포인트: 주황 숫자 박스(1~4, 제목 첫 줄 가운데 높이에 맞춤). 목록 번호(ol)와 같은 내용이라 화면 읽기에서 숨김 */}
+              <span
+                className="mt-[1px] flex h-6 w-6 flex-none items-center justify-center rounded-[7px] bg-[#F26522] text-[14px] leading-none font-extrabold tracking-normal text-white lg:mt-[1px] lg:h-[29px] lg:w-[29px] lg:rounded-[8px] lg:text-[16px]"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <span>{f.title}</span>
+            </strong>
+            <p className="m-0 text-[14px] leading-[1.7] break-keep text-[#555555] lg:text-[16px]">{f.desc}</p>
           </li>
         ))}
       </ol>
