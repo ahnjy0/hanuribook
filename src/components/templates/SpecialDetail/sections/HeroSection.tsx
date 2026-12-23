@@ -224,19 +224,21 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             ))}
           </div>
         ) : p.info.length <= 2 ? (
-          <dl className="mx-0 mt-3 mb-0 box-border grid w-full max-w-[520px] grid-cols-2 gap-2.5 lg:mt-5 lg:gap-4">
+          <dl className="mx-0 mt-3 mb-0 box-border grid w-full max-w-[520px] grid-cols-2 gap-2 lg:mt-5 lg:gap-4">
             {p.info.map(([k, v]) => (
               <div
                 key={k}
-                className="box-border flex items-center gap-3 rounded-[18px] bg-white px-4 py-3.5 text-left shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-4 lg:rounded-[22px] lg:px-6 lg:py-5"
+                // 모바일 · 데스크톱 같은 모양: 아이콘 왼쪽 · 글 오른쪽
+                // 좁은 모바일은 여백 · 아이콘 · 글자를 줄여 내용이 한 줄에 들어가게
+                className="box-border flex items-center gap-2 rounded-[18px] bg-white px-2.5 py-3.5 text-left shadow-[0_6px_16px_rgba(0,0,0,0.05)] sm:gap-3 sm:px-4 lg:gap-4 lg:rounded-[22px] lg:px-6 lg:py-5"
               >
                 <span
-                  className="flex h-10 w-10 flex-none items-center justify-center rounded-full lg:h-13 lg:w-13"
+                  className="flex h-8 w-8 flex-none items-center justify-center rounded-full sm:h-10 sm:w-10 lg:h-13 lg:w-13"
                   style={{ background: t.accent }}
                   aria-hidden="true"
                 >
                   <svg
-                    className="h-5 w-5 lg:h-6.5 lg:w-6.5"
+                    className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6.5 lg:w-6.5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke={onAccentOf(t)}
@@ -258,10 +260,11 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
                   </svg>
                 </span>
                 <div className="flex min-w-0 flex-col">
-                  <dt className="text-[15px] leading-[1.4] font-bold lg:text-[15px]" style={{ color: inkOf(t) }}>
+                  <dt className="text-[14px] leading-[1.4] font-bold sm:text-[15px]" style={{ color: inkOf(t) }}>
                     {k}
                   </dt>
-                  <dd className="m-0 text-[17px] leading-[1.3] font-extrabold break-keep text-[#1F1F1F] lg:text-[22px]">{v}</dd>
+                  {/* 내용은 줄바꿈 없이 한 줄로 */}
+                  <dd className="m-0 text-[15px] leading-[1.3] font-extrabold whitespace-nowrap text-[#1F1F1F] sm:text-[17px] lg:text-[22px]">{v}</dd>
                 </div>
               </div>
             ))}

@@ -114,6 +114,8 @@ type SpecialBlockBody =
       items: { text: string; em?: string; icon?: SpecialImage }[]; // em: 말풍선 안 강조 부분
       answer?: { title?: string; titleSub?: string; logo?: SpecialImage; kit?: string; text: string; em?: string; icon?: SpecialImage }; // title/titleSub: 설명 섹션 제목 · 괄호 속 보조 제목
     }
+  // 설명 섹션(따로): 고민 말풍선 없이 설명 박스만(고민 말풍선 아래 설명 박스와 같은 모양) — | 는 데스크톱에서만 줄바꿈
+  | { kind: "about"; title?: string; titleSub?: string; kit?: string; text: string; em?: string }
   // 학습 효과 띠: 진한 배경 띠 + 가운데 라벨 · 노란 제목 · 설명 + 노란 카드(카드 문장 속 em 부분을 굵게)
   // items.title: 카드 굵은 제목(있으면 번호 아래 · 설명 위) / em: 설명 안 굵게 할 부분(빈 문자열이면 없음)
   // eyebrow: 제목 위 작은 문구(없으면 생략)
@@ -707,7 +709,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     ],
     // 페이지 주요 색(히어로 배경 등): 단기특강 공통 베이지. 강조색은 한국사봄(주황)
     theme: { ...HIST_A_THEME, soft: "#F7F1E6" },
-    centered: false,
+    // 섹션 제목: 유아정규와 같은 가운데 라벨 + 제목
+    centered: true,
     // 받은 내용(과정 표 · 과정별 특징 4개)만으로 구성: 과정별 소개 띠(대상 · 과정명 · 핵심 문구 · 학습 기간) → 주요 특징(4개)
     // 수업 내용 · 수업 흐름 · 교재 구성 등은 받으면 문학 페이지처럼 블록을 더할 것
     blocks: [
@@ -916,8 +919,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     ],
     // 페이지 주요 색(히어로 배경 등): 단기특강 공통 베이지. 강조색은 별별(짙은 갈색)
     theme: { ...LIT_MIDDLE_THEME, soft: "#F7F1E6" },
-    // 중고등정규 중등(소크라테스) 페이지와 같은 구성: 섹션 제목은 왼쪽 정렬 + 타일 아이콘
-    centered: false,
+    // 섹션 제목: 유아정규와 같은 가운데 라벨 + 제목
+    centered: true,
     blocks: [
       // 학부모 고민 슬라이드(역사 특강과 같은 구성): 한 장에 학생 두 명을 좌우로(4개 고민 → 2장), 사라졌다 나타나는 넘김
       {
@@ -1089,6 +1092,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     // 제목 자리 로고 이미지(대체 글 = title)
     logo: { src: "https://cdn.hanuribook.com/img/hanuribook/logo_special4.png", w: 921, h: 277 },
     logoCls: "h-20 lg:h-[120px]",
+    // 섹션 제목: 유아정규와 같은 가운데 라벨 + 제목
+    centered: true,
     // 히어로 배경 패턴: 교재 표지를 45도 회전해 옅게(5%) 반복 — 다른 단기특강 히어로와 같은 방식
     heroBg: {
       src: "https://cdn.hanuribook.com/img/hanuribook/special4.png",
@@ -1110,16 +1115,24 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     badges: ["2022 개정 교육과정 적용", "2028 수능 <통합사회> 대비"],
     info: [
       ["대상", "예비고 · 고1"],
-      ["각 호 구성", "교재 · 필독서 · 별책 각 1권, 교재 내 별지 포함\n(수능형 문제, 완독 문답, 원고지)"],
-      ["학습 기간", "3개 호 구성(3개월 과정 · 총 12차시)"],
+      // 정보 타일 2개(다다어휘와 같은 모양) — 좁은 타일이라 짧게
+      ["학습 기간", "3개월(12차시)"],
     ],
     // 주요 색(accent): 로고 '소클'의 하늘색 #7FAFDE — 위 글자는 흰색 / 포인트 색(dark): 로고의 진회색 #595757
     // 흰 바탕 위 강조 글자(ink)는 읽기 쉽게 한 톤 진한 파랑
     theme: { accent: "#7FAFDE", onAccent: "#FFFFFF", ink: "#3F7FBF", dark: "#595757", soft: "#F7F1E6", hi: "#FFD28A" },
     blocks: [
+      // 설명 섹션: 다다어휘 설명 박스와 같은 모양 — 제목(강조 글자색) → 소개 글(| 는 데스크톱에서만 줄바꿈) → 교재 구성
+      {
+        kind: "about",
+        title: "소클 고등 통합사회는,",
+        text: "고등학교 1학년 공통과목인 《통합사회》의 |교과 개념을 확실하게 잡아 주는 개념 학습과 |사회 현상을 통합적으로 이해하도록 도와주는 |비판적 사고력 학습으로, 고등학교 내신과 |대입 수능 및 논\u2060·\u2060구술에 효과적으로 대비하는 |고등 사회 교과 프로그램입니다.",
+        kit: "교재 · 필독서 · 별책 각 1권, 교재 내 별지 포함(수능형 문제, 완독 문답, 원고지)",
+      },
       {
         kind: "points",
         title: "프로그램 특징",
+        heading: "고등학교 1학년 내신 준비를 탄탄하게!",
         items: [
           {
             label: "POINT 1",

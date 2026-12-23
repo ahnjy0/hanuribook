@@ -19,7 +19,7 @@ export type AdvancedCourse = {
   /** 히어로 교재 표지(있으면 교재 구성 세트 이미지 대신 표지를 부채꼴 배치 · 모션으로 보여 줌) */
   heroCovers?: { title: string; src: string; w: number; h: number }[];
   /** 프로그램 특징: 제목 두 줄(모바일 두 줄, 데스크톱 한 줄), 특징 3개와 각 아이콘 */
-  featTitle?: [string] | [string, string]; // 두 덩어리면 모바일 두 줄 / 데스크톱 한 줄. 없으면 제목 없이 라벨 + 카드만
+  featTitle?: [string] | [string, string]; // 두 덩어리면 첫째 줄 작은 보조 문구(회색) · 둘째 줄 큰 제목(유아정규 '주요 특징'과 같음). 없으면 제목 없이 라벨 + 카드만
   features: { sub?: string; text: string; icon: FeatureIcon }[]; // sub: 위 작은 보조 문구, text: 아래 강조 문구
   /** 교재 구성 */
   kitTitle: string;
@@ -211,7 +211,7 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
       { title: "세계 문화 지리 1", src: "https://cdn.hanuribook.com/img/cover/geo_01.jpg", w: 400, h: 533 },
       { title: "세계 문화 지리 2", src: "https://cdn.hanuribook.com/img/cover/geo_02.jpg", w: 400, h: 542 },
     ],
-    featTitle: ["세계 주요 나라 지리, 정치, 경제,", "사회, 문화 이해"],
+    featTitle: ["세계 주요 나라", "지리, 정치, 경제, 사회, 문화 이해"],
     features: [
       { text: "세계 여러 나라의 지리와 문화 이해", icon: "globe" },
       { text: "통합적 사고력과 문제 해결력 향상", icon: "mindmap" },

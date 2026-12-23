@@ -281,6 +281,82 @@ function withEm(text: string, em: string) {
   );
 }
 
+/** 설명 박스: 연한 바탕 둥근 박스, 가운데 정렬 — 제목(강조 글자색 굵게) → 설명글(em 부분 강조) → 교재 구성(있을 때) */
+function AnswerBox({ a, t }: { a: { title?: string; titleSub?: string; kit?: string; text: string; em?: string }; t: SpecialTheme }) {
+  const ink = inkOf(t);
+  return (
+    <div className="mt-2 flex w-full max-w-[840px] flex-col items-center lg:mt-4">
+      <figure
+        className="relative mx-0 mt-5 mb-0 box-border w-full rounded-[22px] px-6 py-8 text-center lg:mt-7 lg:rounded-[28px] lg:px-12 lg:py-11"
+        style={{ background: t.soft }}
+      >
+        <blockquote className="relative m-0 text-[16px] leading-[1.75] font-medium break-keep whitespace-pre-line text-[#333333] lg:text-[20px]">
+          {a.title && (
+            <b className="mb-1 block text-[19px] leading-[1.5] font-extrabold lg:mb-2 lg:text-[26px]" style={{ color: ink }}>
+              {a.title}
+              {a.titleSub && <span className="ml-1.5 text-[15px] font-bold text-[#6B6B6B] lg:text-[18px]">({a.titleSub})</span>}
+            </b>
+          )}
+          {/* 문구 속 \n 은 줄바꿈(whitespace-pre-line), | 는 데스크톱에서만 줄바꿈 */}
+          {a.em && a.text.includes(a.em) ? (
+            <>
+              {lgBreak(a.text.slice(0, a.text.indexOf(a.em)))}
+              <strong className="font-extrabold" style={{ color: ink }}>
+                {a.em}
+              </strong>
+              {lgBreak(a.text.slice(a.text.indexOf(a.em) + a.em.length))}
+            </>
+          ) : (
+            lgBreak(a.text)
+          )}
+        </blockquote>
+        {/* 교재 구성(있을 때): 흰 알약 줄 — 왼쪽 강조색 라벨 · 오른쪽 내용 (히어로 정보 박스와 같은 라벨 모양) */}
+        {a.kit && (
+          <dl className="relative mx-auto mt-5 mb-0 box-border flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-[16px] bg-white px-4 py-3 lg:mt-7 lg:gap-x-4 lg:rounded-full lg:px-6">
+            <dt
+              className="inline-flex flex-none items-center rounded-full px-3 py-0.5 text-[14px] leading-[1.5] font-bold lg:text-[15px]"
+              style={{ background: `${t.accent}26`, color: ink }}
+            >
+              교재 구성
+            </dt>
+            <dd className="m-0 text-[15px] leading-[1.5] font-semibold break-keep text-[#333333] lg:text-[17px]">{a.kit}</dd>
+          </dl>
+        )}
+      </figure>
+    </div>
+  );
+}
+
+/**
+ * 섹션 큰 제목: 유아정규 섹션 제목과 같은 모양(font-allimjang, 모바일 24px · 데스크톱 34px, 굵게, 가운데)
+ * 여러 줄(\n)이면 앞줄은 작고 얇은 회색 보조 문구(유아정규 '주요 특징' 첫째 줄과 같음), 마지막 줄이 큰 제목
+ */
+function KTitle({ text, id, onDark = false }: { text: string; id?: string; onDark?: boolean }) {
+  const ls = text.split("\n");
+  return (
+    <h2
+      className={`font-allimjang mx-0 my-1.5 text-center text-[24px] font-extrabold break-keep lg:text-[34px] ${onDark ? "text-white" : "text-[#1F1F1F]"}`}
+      id={id}
+    >
+      {ls.slice(0, -1).map((l, i) => (
+        <span key={i} className={`mb-0.5 block text-[17px] font-medium lg:mb-1 lg:text-[22px] ${onDark ? "text-white/85" : "text-[#555555]"}`}>
+          {l}
+        </span>
+      ))}
+      {ls[ls.length - 1]}
+    </h2>
+  );
+}
+
+/** 섹션 제목 아래 설명글: 유아정규 섹션 설명글과 같은 모양(모바일 15px · 데스크톱 18px, 진한 회색) */
+function KDesc({ children, onDark = false }: { children: ReactNode; onDark?: boolean }) {
+  return (
+    <p className={`m-0 text-center text-[15px] leading-[1.6] break-keep lg:text-[18px] ${onDark ? "text-white/90" : "text-[#333333]"}`}>
+      {children}
+    </p>
+  );
+}
+
 /**
  * 섹션 라벨은 초등정규 상세 페이지와 같은 공통 SectionLabel(가운데 둥근 알약, 강조 글자색 + 연한 바탕)
  * centered: 일반 블록(points · steps · flow · tables) 제목도 가운데 라벨로(아니면 왼쪽 정렬 타일 아이콘 제목)
@@ -307,7 +383,8 @@ export default function BlockSection({
   if (b.kind === "bubbles") {
     return (
       <section className="mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-6 px-5 pt-13 lg:gap-10 lg:pt-24" aria-labelledby={id}>
-        <h2 className="m-0 text-center text-[22px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[32px]" id={id}>
+        {/* 유아정규 섹션 제목과 같은 글꼴 · 크기(font-allimjang, 모바일 24px · 데스크톱 34px) */}
+        <h2 className="font-allimjang m-0 text-center text-[24px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[34px]" id={id}>
           {/* 줄마다 나누고, em 부분은 강조 글자색(밑줄 없음) */}
           {b.title.split("\n").map((l, li) => {
             const at = b.em ? l.indexOf(b.em) : -1;
@@ -450,47 +527,16 @@ export default function BlockSection({
         {/* 설명 섹션(예전 선생님 답변 말풍선 자리): 위 고민 말풍선과 이어지는 '답변 말풍선'
             고민 말풍선과 같은 둥근 모서리 · 연한 강조색 바탕 박스.
             가운데 정렬 — 제목(강조 글자색 굵게) → 설명글. 제목 없으면 설명글만. em 부분은 강조 */}
-        {b.answer && (
-          <div className="mt-2 flex w-full max-w-[840px] flex-col items-center lg:mt-4">
-            <figure
-              className="relative mx-0 mt-5 mb-0 box-border w-full rounded-[22px] px-6 py-8 text-center lg:mt-7 lg:rounded-[28px] lg:px-12 lg:py-11"
-              style={{ background: t.soft }}
-            >
-              <blockquote className="relative m-0 text-[16px] leading-[1.75] font-medium break-keep whitespace-pre-line text-[#333333] lg:text-[20px]">
-                {b.answer.title && (
-                  <b className="mb-1 block text-[19px] leading-[1.5] font-extrabold lg:mb-2 lg:text-[26px]" style={{ color: ink }}>
-                    {b.answer.title}
-                    {b.answer.titleSub && <span className="ml-1.5 text-[15px] font-bold text-[#6B6B6B] lg:text-[18px]">({b.answer.titleSub})</span>}
-                  </b>
-                )}
-                {/* 문구 속 \n 은 줄바꿈(whitespace-pre-line), | 는 데스크톱에서만 줄바꿈 */}
-                {b.answer.em && b.answer.text.includes(b.answer.em) ? (
-                  <>
-                    {lgBreak(b.answer.text.slice(0, b.answer.text.indexOf(b.answer.em)))}
-                    <strong className="font-extrabold" style={{ color: ink }}>
-                      {b.answer.em}
-                    </strong>
-                    {lgBreak(b.answer.text.slice(b.answer.text.indexOf(b.answer.em) + b.answer.em.length))}
-                  </>
-                ) : (
-                  lgBreak(b.answer.text)
-                )}
-              </blockquote>
-              {/* 교재 구성(있을 때): 흰 알약 줄 — 왼쪽 강조색 라벨 · 오른쪽 내용 (히어로 정보 박스와 같은 라벨 모양) */}
-              {b.answer.kit && (
-                <dl className="relative mx-auto mt-5 mb-0 box-border flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-[16px] bg-white px-4 py-3 lg:mt-7 lg:gap-x-4 lg:rounded-full lg:px-6">
-                  <dt
-                    className="inline-flex flex-none items-center rounded-full px-3 py-0.5 text-[14px] leading-[1.5] font-bold lg:text-[15px]"
-                    style={{ background: `${t.accent}26`, color: ink }}
-                  >
-                    교재 구성
-                  </dt>
-                  <dd className="m-0 text-[15px] leading-[1.5] font-semibold break-keep text-[#333333] lg:text-[17px]">{b.answer.kit}</dd>
-                </dl>
-              )}
-            </figure>
-          </div>
-        )}
+        {b.answer && <AnswerBox a={b.answer} t={t} />}
+      </section>
+    );
+  }
+
+  // 설명 섹션(따로): 고민 말풍선 없이 설명 박스만 — 고민 말풍선 아래 설명 박스와 같은 모양
+  if (b.kind === "about") {
+    return (
+      <section className="mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center px-5 pt-13 lg:pt-24" aria-label={b.title ?? "프로그램 소개"}>
+        <AnswerBox a={b} t={t} />
       </section>
     );
   }
@@ -518,7 +564,8 @@ export default function BlockSection({
           </SectionLabel>
           {b.eyebrow && <p className="m-0 -mb-2 text-[15px] font-bold break-keep text-white/90 lg:-mb-3 lg:text-[19px]">{b.eyebrow}</p>}
           {b.title ? (
-            <h2 className="font-allimjang m-0 text-[26px] font-extrabold break-keep text-white lg:text-[38px]" id={id}>
+            // 유아정규 섹션 제목과 같은 크기(모바일 24px · 데스크톱 34px), 진한 띠 위라 흰 글자
+            <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep text-white lg:text-[34px]" id={id}>
               {lines(b.title)}
             </h2>
           ) : (
@@ -617,19 +664,15 @@ export default function BlockSection({
   if (b.kind === "courseCards") {
     return (
       <section className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-11 lg:gap-5 lg:pt-24" aria-labelledby={id}>
-        {/* 제목 아이콘: 한 단계씩 올라가는 계단(과정 단계) */}
-        <SectionTitle
-          id={id}
-          color={ink}
-          icon={
-            <>
-              <path d="M3 20h4v-4h4v-4h4V8h4V4" />
-              <path d="M3 20h18" />
-            </>
-          }
-        >
-          {b.label}
-        </SectionTitle>
+        {/* 제목: 유아정규와 같은 가운데 라벨(화면 읽기용 제목은 라벨 글자) */}
+        <div className="flex flex-col items-center text-center">
+          <SectionLabel color={ink} bg={t.soft}>
+            {b.label}
+          </SectionLabel>
+          <h2 className="sr-only" id={id}>
+            {b.label}
+          </h2>
+        </div>
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {b.items.map((c) => (
             <article
@@ -874,16 +917,8 @@ export default function BlockSection({
         <SectionLabel color={ink} bg={t.soft}>
           {b.label}
         </SectionLabel>
-        {/* 라벨 아래 큰 제목(있을 때): 줄마다 나눔, 첫 줄은 강조 글자색 */}
-        {b.heading && (
-          <h2 className="font-allimjang m-0 text-center text-[22px] leading-[1.4] font-extrabold break-keep text-[#1F1F1F] lg:text-[32px]">
-            {b.heading.split("\n").map((l, li) => (
-              <span key={li} className="block" style={li === 0 && b.heading!.includes("\n") ? { color: ink } : undefined}>
-                {l}
-              </span>
-            ))}
-          </h2>
-        )}
+        {/* 라벨 아래 큰 제목(있을 때): 유아정규 섹션 제목과 같은 모양 */}
+        {b.heading && <KTitle text={b.heading} />}
         {withImg ? (
           // 지면 이미지가 있는 단계(예: 다다어휘): 카드 3열(모바일 1열) — 위 진한 띠(흰 동그라미 번호 + 단계명) + 아래 지면 이미지
           <ol className="m-0 mt-1 grid w-full list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-5">
@@ -1109,23 +1144,9 @@ export default function BlockSection({
           <SectionLabel color={ink} bg={band ? "#FFFFFF" : t.soft}>
             {b.title}
           </SectionLabel>
-          {/* 라벨 아래 큰 제목(points.heading): 첫 줄은 작은 검은 글자, 마지막 줄은 크고 강조 글자색 */}
-          {b.kind === "points" && b.heading && (
-            <h2 className="font-allimjang m-0 mt-1 flex flex-col items-center font-extrabold break-keep">
-              {b.heading.split("\n").map((l, li, arr) =>
-                li === arr.length - 1 && arr.length > 1 ? (
-                  <span key={li} className="text-[24px] leading-[1.35] lg:text-[36px]" style={{ color: ink }}>
-                    {l}
-                  </span>
-                ) : (
-                  <span key={li} className="text-[17px] leading-[1.45] text-[#1F1F1F] lg:text-[24px]">
-                    {l}
-                  </span>
-                )
-              )}
-            </h2>
-          )}
-          {b.sub && <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#555555] lg:text-[17px]">{b.sub}</p>}
+          {/* 라벨 아래 큰 제목(points.heading): 유아정규 섹션 제목과 같은 모양(앞줄 작은 회색 보조 문구 · 마지막 줄 크고 굵게) */}
+          {b.kind === "points" && b.heading && <KTitle text={b.heading} />}
+          {b.sub && <KDesc>{b.sub}</KDesc>}
         </div>
       ) : (
         <div className="flex flex-col gap-1.5 lg:gap-2">

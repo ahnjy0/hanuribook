@@ -78,14 +78,15 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
           프로그램 특징
         </SectionLabel>
         {d.featTitle ? (
+          // 유아정규 '주요 특징' 제목과 같은 모양: 두 덩어리면 첫째 줄 작고 얇게(보조, 회색) · 둘째 줄 크고 굵게(강조)
           <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-feat">
-            {/* 모바일·태블릿: 두 줄 / 데스크톱: 한 줄 */}
-            {d.featTitle[0]}
-            {d.featTitle[1] && (
+            {d.featTitle[1] ? (
               <>
-                {/* 둘째 줄: 과정 주요 색 */}
-                <br className="lg:hidden" /> <span style={{ color: d.accent }}>{d.featTitle[1]}</span>
+                <span className="mb-0.5 block text-[17px] font-medium text-[#555555] lg:mb-1 lg:text-[22px]">{d.featTitle[0]}</span>
+                {d.featTitle[1]}
               </>
+            ) : (
+              d.featTitle[0]
             )}
           </h2>
         ) : (
