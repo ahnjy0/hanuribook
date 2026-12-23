@@ -102,40 +102,33 @@ export default function FeaturesSection() {
       aria-labelledby="feat"
     >
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
-        {/* 제목: 유아정규 '학습 효과'(Kinder/sections/EffectsSection) 제목과 같은 스타일(라벨 없음) */}
         <div className="mb-2 text-center">
-          <h1 className="font-allimjang m-0 text-[28px] leading-[1.35] font-extrabold break-keep lg:text-[36px]" id="feat">
+          {/* 한우리선생님 히어로 제목(Teacher/sections/GreetingSection)과 같은 스타일:
+              기본 글꼴 28/36px 굵게 · 진한 글자색, 강조 부분은 주황(#D94E0F), 아래에서 떠오름 */}
+          <h1 className="m-0 animate-card-rise text-[28px] leading-[1.35] font-extrabold break-keep text-[#1F1F1F] motion-reduce:animate-none lg:text-[36px]" id="feat">
             글쓰기와 토론까지 한 번에!
             <br />
-            독서{"\u2060·\u2060"}토론{"\u2060·\u2060"}논술 전문 프로그램
+            <span className="text-[#D94E0F]">독서{"\u2060·\u2060"}토론{"\u2060·\u2060"}논술</span> 전문 프로그램
           </h1>
         </div>
         {/* 교재 표지 3단 겹침: 뒷줄 초등심화 · 고등 / 가운데 줄 독서 · 논리리더 · 중등 / 앞줄 유아정규 · 어휘리더 */}
         <CoverStack />
-        {/* 특징 3개: 숫자 박스 강조형 카드(초등정규 '프로그램의 특징' 카드와 같은 모양)
-            흰 카드 + 제목 앞 주황 숫자 박스 + 굵은 제목 + 회색 설명. 태블릿 이상 3열 / 모바일 위아래로 쌓음
+        {/* 특징 3개: 회사소개 사업 영역 '경영 이념' 카드(Company/sections/ValuesSection)와 같은 모양
+            얇은 테두리 둥근 카드 + 강조색 굵은 제목 → 설명. 색만 이 페이지에 맞춰 주황 계열(흰 바탕 · 연한 살구색 테두리 #F6DCC8 · 주황 제목)
+            태블릿 이상 3열 / 모바일 위아래로 쌓음
             모션: 표지가 절반쯤 나왔을 때(1초) 카드가 차례로 떠오름(0.15초 간격) */}
-        <ol className="m-0 grid w-full list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 lg:gap-5">
+        <ul className="m-0 grid w-full list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 lg:gap-4">
           {FEATURES.map((f, i) => (
             <li
               key={f.title}
-              className="box-border flex animate-card-rise flex-col gap-3 rounded-[20px] bg-white p-5 text-left motion-reduce:animate-none lg:gap-4 lg:rounded-[24px] lg:p-7"
+              className="box-border flex animate-card-rise flex-col gap-2 rounded-[18px] border border-solid border-[#F6DCC8] bg-white p-5 text-left motion-reduce:animate-none lg:gap-3 lg:p-7"
               style={{ animationDelay: `${1000 + i * 150}ms` }}
             >
-              <strong className="flex items-start gap-2 text-[19px] leading-[1.35] font-extrabold tracking-[-0.03em] break-keep text-[#1F1F1F] lg:gap-2.5 lg:text-[22px]">
-                {/* 주황 숫자 박스(제목 첫 줄 가운데 높이에 맞춤). 목록 번호(ol)와 같은 내용이라 화면 읽기에서 숨김 */}
-                <span
-                  className="mt-[1px] flex h-6 w-6 flex-none items-center justify-center rounded-[7px] bg-[#F26522] text-[14px] leading-none font-extrabold tracking-normal text-white lg:h-[28px] lg:w-[28px] lg:rounded-[8px] lg:text-[16px]"
-                  aria-hidden="true"
-                >
-                  {i + 1}
-                </span>
-                <span>{f.title}</span>
-              </strong>
-              <p className="m-0 text-[15px] leading-[1.7] break-keep text-[#555555] lg:text-[16px]">{f.desc}</p>
+              <strong className="text-[20px] font-extrabold tracking-[-0.01em] break-keep text-[#C2410C] lg:text-[24px]">{f.title}</strong>
+              <p className="m-0 text-[14px] leading-[1.65] break-keep text-[#444444] lg:text-[17px]">{f.desc}</p>
             </li>
           ))}
-        </ol>
+        </ul>
         {/* 누르면 전체 커리큘럼 이미지를 모달로 보여 줌 */}
         <OverviewModal />
       </div>
