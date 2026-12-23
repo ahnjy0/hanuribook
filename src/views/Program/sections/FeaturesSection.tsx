@@ -1,42 +1,12 @@
-import type { ReactNode } from "react";
 import OverviewModal from "./OverviewModal";
 
-type Feature = { title: string; desc: ReactNode };
+// desc: 강제 줄바꿈 없이 카드 폭에 맞춰 자연 줄바꿈(단어 단위)
+type Feature = { title: string; desc: string };
 
 const FEATURES: Feature[] = [
-  {
-    title: "학년별 교과 연계",
-    desc: (
-      <>
-        학년별 교과 주제를 이해하여
-        {" "}
-        <br className="hidden lg:inline" />
-        학습 역량을 향상시킬 수 있습니다.
-      </>
-    ),
-  },
-  {
-    title: "최신 평가 유형 반영",
-    desc: (
-      <>
-        최신 서술형 및 수행평가 유형을 반영하여
-        {" "}
-        <br className="hidden lg:inline" />
-        빠르게 대비할 수 있습니다.
-      </>
-    ),
-  },
-  {
-    title: "매달 새로운 교재",
-    desc: (
-      <>
-        매달 새롭게 개정되는 교재로
-        {" "}
-        <br className="hidden lg:inline" />
-        다양한 독서를 할 수 있습니다.
-      </>
-    ),
-  },
+  { title: "학년별 교과 연계", desc: "학년별 교과 주제를 이해하여 학습 역량을 향상시킬 수 있습니다." },
+  { title: "최신 평가 유형 반영", desc: "최신 서술형 및 수행평가 유형을 반영하여 빠르게 대비할 수 있습니다." },
+  { title: "매달 새로운 교재", desc: "매달 새롭게 개정되는 교재로 다양한 독서를 할 수 있습니다." },
 ];
 
 type Cover = { src: string; alt: string };
@@ -134,37 +104,38 @@ export default function FeaturesSection() {
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
         {/* 제목: 유아정규 '학습 효과'(Kinder/sections/EffectsSection) 제목과 같은 스타일(라벨 없음) */}
         <div className="mb-2 text-center">
-          <h1 className="font-allimjang m-0 text-[28px] leading-[1.35] font-extrabold lg:text-[36px]" id="feat">
-            읽기·독서·토론·논술로
+          <h1 className="font-allimjang m-0 text-[28px] leading-[1.35] font-extrabold break-keep lg:text-[36px]" id="feat">
+            글쓰기와 토론까지 한 번에!
             <br />
-            문해력을 탄탄하게!
+            독서{"\u2060·\u2060"}토론{"\u2060·\u2060"}논술 전문 프로그램
           </h1>
         </div>
-        {/* 교재 표지 3단 겹침: 뒷줄 초등심화 · 중고등정규 / 가운데 줄 초등정규 / 앞줄 유아정규 */}
+        {/* 교재 표지 3단 겹침: 뒷줄 초등심화 · 고등 / 가운데 줄 독서 · 논리리더 · 중등 / 앞줄 유아정규 · 어휘리더 */}
         <CoverStack />
-        <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 lg:gap-5">
+        {/* 특징 3개: 숫자 박스 강조형 카드(초등정규 '프로그램의 특징' 카드와 같은 모양)
+            흰 카드 + 제목 앞 주황 숫자 박스 + 굵은 제목 + 회색 설명. 태블릿 이상 3열 / 모바일 위아래로 쌓음
+            모션: 표지가 절반쯤 나왔을 때(1초) 카드가 차례로 떠오름(0.15초 간격) */}
+        <ol className="m-0 grid w-full list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 lg:gap-5">
           {FEATURES.map((f, i) => (
-            // 모션: 페이지가 열릴 때 카드가 차례로 떠오르기(0.15초 간격)
-            <div
+            <li
               key={f.title}
-              className="flex animate-card-rise motion-reduce:animate-none"
-              // 표지가 절반쯤 나왔을 때(1초) 카드가 이어서 떠오름
+              className="box-border flex animate-card-rise flex-col gap-3 rounded-[20px] bg-white p-5 text-left motion-reduce:animate-none lg:gap-4 lg:rounded-[24px] lg:p-7"
               style={{ animationDelay: `${1000 + i * 150}ms` }}
             >
-            <article
-              // 아이콘 없이 글만: 오른쪽 아이콘 자리 여백 · 아이콘용 최소 높이 없음
-              className="flex w-full flex-col rounded-[24px] bg-white px-6 py-5 text-left md:rounded-[28px] md:p-7 lg:p-8"
-            >
-              <div>
-                <strong className="text-[16px] text-[#C2410C]">{f.title}</strong>
-                <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#222222] md:text-[15px] md:leading-[1.7] lg:text-[16px]">
-                  {f.desc}
-                </p>
-              </div>
-            </article>
-            </div>
+              <strong className="flex items-start gap-2 text-[19px] leading-[1.35] font-extrabold tracking-[-0.03em] break-keep text-[#1F1F1F] lg:gap-2.5 lg:text-[22px]">
+                {/* 주황 숫자 박스(제목 첫 줄 가운데 높이에 맞춤). 목록 번호(ol)와 같은 내용이라 화면 읽기에서 숨김 */}
+                <span
+                  className="mt-[1px] flex h-6 w-6 flex-none items-center justify-center rounded-[7px] bg-[#F26522] text-[14px] leading-none font-extrabold tracking-normal text-white lg:h-[28px] lg:w-[28px] lg:rounded-[8px] lg:text-[16px]"
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <span>{f.title}</span>
+              </strong>
+              <p className="m-0 text-[15px] leading-[1.7] break-keep text-[#555555] lg:text-[16px]">{f.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
         {/* 누르면 전체 커리큘럼 이미지를 모달로 보여 줌 */}
         <OverviewModal />
       </div>
