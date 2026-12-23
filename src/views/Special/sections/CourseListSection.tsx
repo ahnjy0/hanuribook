@@ -25,14 +25,8 @@ export default function CourseListSection({ items }: Props) {
               style={{ border: "1.5px solid #8C6E4A40", background: c.tint }}
             >
               <div className="flex flex-col gap-2.5 px-5 pt-5 pb-4.5 lg:gap-3.5 lg:px-7 lg:pt-7 lg:pb-6">
-                {/* 라벨: 분야(맨 앞, 진한 특강색으로 채운 알약 + 흰 굵은 글자) → 대상(흰 알약 + 특강색 글자) */}
+                {/* 라벨: 대상(흰 알약 + 특강색 글자) */}
                 <div className="flex flex-wrap items-center gap-1.5 lg:gap-2">
-                  <span
-                    className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[15px] leading-[1.5] font-extrabold lg:px-4.5 lg:py-2 lg:text-[16px]"
-                    style={{ background: c.fieldBg ?? c.badge, color: c.fieldFg ?? c.badgeFg }}
-                  >
-                    {c.field}
-                  </span>
                   <span
                     className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[15px] leading-[1.5] font-bold lg:px-4.5 lg:py-2 lg:text-[16px]"
                     style={{ color: c.ink }}
@@ -40,9 +34,17 @@ export default function CourseListSection({ items }: Props) {
                     {c.age}
                   </span>
                 </div>
-                {/* 데스크톱 3열이라 카드 폭이 좁아 제목은 26px(초등심화 2열 카드는 32px) */}
-                <h2 className="m-0 font-pretendard text-[23px] leading-[1.25] font-extrabold tracking-[-0.03em] break-keep text-[#1F1F1F] lg:text-[26px]">
-                  {c.title}
+                {/* 제목: 분야 라벨(진한 특강색으로 채운 알약 + 흰 굵은 글자) → 특강명
+                    데스크톱 3열이라 카드 폭이 좁아 제목은 26px(초등심화 2열 카드는 32px) */}
+                <h2 className="m-0 flex items-center gap-2 font-pretendard text-[23px] leading-[1.25] font-extrabold tracking-[-0.03em] break-keep text-[#1F1F1F] lg:gap-2.5 lg:text-[26px]">
+                  <span
+                    // 분야 라벨: 모서리만 둥근 사각 박스(대상 라벨 알약과 구분)
+                    className="inline-flex flex-none items-center rounded-[6px] px-2.5 py-1 text-[14px] leading-[1.5] font-extrabold tracking-normal lg:rounded-[8px] lg:px-3 lg:text-[15px]"
+                    style={{ background: c.fieldBg ?? c.badge, color: c.fieldFg ?? c.badgeFg }}
+                  >
+                    {c.field}
+                  </span>
+                  <span className="min-w-0">{c.title}</span>
                 </h2>
               </div>
               {/* 아래쪽: 한 줄 설명(왼쪽) + 상세보기 버튼(오른쪽). 좁은 화면에서 넘치면 버튼이 다음 줄 오른쪽으로.

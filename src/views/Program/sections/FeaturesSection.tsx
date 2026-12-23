@@ -42,53 +42,54 @@ const FEATURES: Feature[] = [
 type Cover = { src: string; alt: string };
 const C = "https://cdn.hanuribook.com/img/cover/";
 
-/** 맨 앞줄(가장 크게, 가운데): 유아정규 교재 표지 */
+/** 첫째 줄(맨 앞, 가장 크게, 가운데): 유아정규 · 초등정규 어휘리더 교재 표지 */
 const FRONT: Cover[] = [
   { src: `${C}level1_01.jpg`, alt: "유아정규 꿈꾸는 새싹 교재 1" },
   { src: `${C}level1_02.jpg`, alt: "유아정규 꿈꾸는 새싹 교재 2" },
-];
-
-/** 가운데 줄: 초등정규 교재 표지 */
-const MIDDLE: Cover[] = [
   { src: `${C}level2_01.jpg`, alt: "초등정규 어휘리더 교재 1" },
   { src: `${C}level2_02.jpg`, alt: "초등정규 어휘리더 교재 2" },
+];
+
+/** 둘째 줄(가운데 줄): 초등정규 독서리더 · 논리리더 → 중등 교재 표지 */
+const MIDDLE: Cover[] = [
   { src: `${C}level3_01.jpg`, alt: "초등정규 독서리더 교재 1" },
   { src: `${C}level3_02.jpg`, alt: "초등정규 독서리더 교재 2" },
   { src: `${C}level4_01.jpg`, alt: "초등정규 논리리더 교재 1" },
   { src: `${C}level4_02.jpg`, alt: "초등정규 논리리더 교재 2" },
+  { src: `${C}level5_01.jpg`, alt: "중등 소크라테스 교재 1" },
+  { src: `${C}level5_02.jpg`, alt: "중등 소크라테스 교재 2" },
+  { src: `${C}level5_03.jpg`, alt: "중등 소크라테스 교재 3" },
 ];
 
-/** 맨 뒷줄(가장 작게, 윗부분만 보임): 초등심화 → 중고등정규 교재 표지 */
+/** 셋째 줄(맨 뒷줄, 윗부분만 보임): 초등심화(초등3 · 4 · 5 · 6 각 1권) → 고등 문학 교재 표지 */
 const BACK: Cover[] = [
   { src: `${C}science_01.jpg`, alt: "초등심화 과학탐탐 교재" },
   { src: `${C}history_01.jpg`, alt: "초등심화 똑똑 한국사 교재" },
   { src: `${C}geo_01.jpg`, alt: "초등심화 세계 문화 지리 교재" },
   { src: `${C}world_01.jpg`, alt: "초등심화 세계사 교재" },
-  { src: `${C}level5_01.jpg`, alt: "중등 소크라테스 교재 1" },
-  { src: `${C}level5_02.jpg`, alt: "중등 소크라테스 교재 2" },
-  { src: `${C}level5_03.jpg`, alt: "중등 소크라테스 교재 3" },
   { src: `${C}level6_01.jpg`, alt: "소클 고등 문학 교재" },
 ];
 
 /**
- * 교재 표지 3단 겹침(뒷줄 → 가운데 줄 → 앞줄, 앞줄일수록 크게): 앞줄이 뒷줄 아랫부분을 덮음
- * 모든 위치 · 크기는 상자 폭 기준 %(화면 크기에 따라 같은 비율로 커지고 작아짐)
- *   뒷줄 8권: 폭 13%, 왼쪽부터 12.43% 간격, 위 0
- *   가운데 줄 6권: 폭 17.2%, 16.56% 간격, 위 17.4%(뒷줄 표지의 아래 절반쯤을 덮음)
- *   앞줄 2권: 폭 21.5%, 가운데(28.5% · 50%), 위 38.1%(가운데 줄 표지의 아래 60%쯤을 덮음)
- *   상자 높이 = 폭 × 46.4%(앞줄 표지 아래 끝까지)
+ * 교재 표지 3단 겹침(뒷줄 → 가운데 줄 → 앞줄): 앞줄이 뒷줄 아랫부분을 덮음. 표지 크기는 모두 같음(폭 16.39%)
+ * 가로로도 조금씩 겹침: 간격 13.93% = 표지 폭의 85%(옆 표지가 15%쯤 덮음)
+ * 폭 · 왼쪽 위치는 상자 폭 기준 %, 위 위치는 상자 높이 기준 %(화면 크기에 따라 같은 비율로 커지고 작아짐)
+ *   뒷줄 5권: 가운데(13.94%부터), 위 0
+ *   가운데 줄 7권: 왼쪽 0부터(끝까지 꽉 차게), 위 26.3%(뒷줄 표지의 아래 절반을 덮음)
+ *   앞줄 4권: 가운데(20.91%부터 — 가운데 줄과 반 칸 어긋나게), 위 47.37%(가운데 줄 표지의 아래 60%를 덮음)
+ *   상자 높이 = 폭 × 41.5%(앞줄 표지 아래 끝까지)
  * 모션: 뒷줄 → 가운데 줄 → 앞줄 순서로 한 권씩 아래에서 떠오름(card-rise, 0.08초 간격). 동작 줄이기 설정 시 없음
  */
 const LAYERS: { covers: Cover[]; w: number; step: number; left0: number; top: number; z: number }[] = [
-  { covers: BACK, w: 13, step: 12.43, left0: 0, top: 0, z: 0 },
-  { covers: MIDDLE, w: 17.2, step: 16.56, left0: 0, top: 17.4, z: 10 },
-  { covers: FRONT, w: 21.5, step: 21.5, left0: 28.5, top: 38.1, z: 20 },
+  { covers: BACK, w: 16.39, step: 13.93, left0: 13.94, top: 0, z: 0 },
+  { covers: MIDDLE, w: 16.39, step: 13.93, left0: 0, top: 26.3, z: 10 },
+  { covers: FRONT, w: 16.39, step: 13.93, left0: 20.91, top: 47.37, z: 20 },
 ];
 
 function CoverStack() {
   let n = 0; // 모션 순번(뒷줄 첫 권부터)
   return (
-    <ul className="relative m-0 mb-2 aspect-[1000/464] w-full max-w-[860px] list-none p-0 md:mb-4 lg:mb-6" aria-label="한우리 정규 과정 교재">
+    <ul className="relative m-0 mb-2 aspect-[1000/415] w-full max-w-[860px] list-none p-0 md:mb-4 lg:mb-6" aria-label="한우리 정규 과정 교재">
       {LAYERS.flatMap((l) =>
         l.covers.map((c, i) => {
           const order = n++;
@@ -105,7 +106,7 @@ function CoverStack() {
               }}
             >
               <img
-                className="block aspect-[3/4] h-auto w-full rounded-[3px] border border-solid border-[rgba(0,0,0,0.08)] object-cover shadow-[0_6px_14px_rgba(120,60,20,0.22)] lg:rounded-[5px]"
+                className="block aspect-[3/4] h-auto w-full rounded-[3px] border border-solid border-[rgba(0,0,0,0.08)] object-cover shadow-[0_2px_5px_rgba(120,60,20,0.22)] lg:rounded-[5px]"
                 src={c.src}
                 width={400}
                 height={533}
