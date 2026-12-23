@@ -6,15 +6,15 @@ import { NAVY } from "./useCompany";
 
 /**
  * 아이 사진 배경: 책장 앞에서 책을 꺼내는 아이(아이는 오른쪽, 알록달록한 책장은 왼쪽)
- * 얼굴이 나오지 않게: 사진을 히어로 높이의 150%(모바일은 더 작게 100%)로 깔고 위쪽에 맞춤 → 책장 + 책을 꺼내는 손 · 팔 위주로 보임
- * 가로 위치: 사진 오른쪽 32%(얼굴이 있는 부분)를 화면 오른쪽 밖으로 밀어(right -Npx) 손 · 책이 화면 오른쪽 끝에 오게
- *   (히어로 높이가 화면별로 고정이라 사진 크기도 고정 → px 값 = 사진 폭 × 32%:
- *    모바일 190 · 태블릿 291 · 데스크톱 279 · 넓은 화면 314)
- * 사진 왼쪽(글 쪽)은 마스크로 서서히 투명하게 → 남색 바탕에 자연스럽게 스며듦
+ * 아이 얼굴까지 보이게: 사진 높이를 히어로 높이에 맞추고(100%) 오른쪽 위에 붙임 → 책을 꺼내는 손부터 얼굴까지 사진 전체 높이가 보임
+ *   (히어로 높이가 화면별로 고정이라 사진 폭도 고정: 모바일 594 · 태블릿 606 · 데스크톱 582 · 넓은 화면 654px)
+ * 사진 왼쪽(글 쪽)은 마스크로 서서히 투명하게 → 남색 바탕에 자연스럽게 스며듦. 오른쪽(얼굴 쪽)은 가리지 않음
+ * 큰 데스크톱(1280px~): 사업 영역 히어로와 같은 자리 — 화면 오른쪽 끝에서 40px(1440px~ 100px) 안쪽에 맞추고 양쪽 끝 스며듦 구간도 같게
+ *   사진은 히어로 높이의 170%(폭 약 990px)로 키우고 세로 75% 지점 → 얼굴 · 책을 꺼내는 팔이 보임
  */
 const EDU_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_child.jpg",
-  cls: "bg-[length:auto_100%] bg-[right_-190px_top] md:bg-[length:auto_150%] md:bg-[right_-291px_top] lg:bg-[right_-179px_top] 2xl:bg-[right_-214px_top] [mask-image:linear-gradient(to_left,#000_200px,transparent_400px)] md:[mask-image:linear-gradient(to_left,#000_340px,transparent_620px)] lg:[mask-image:linear-gradient(to_left,transparent_100px,#000_180px,#000_440px,transparent_720px)]",
+  cls: "bg-[length:auto_100%] bg-[right_top] [mask-image:linear-gradient(to_left,#000_220px,transparent_420px)] md:[mask-image:linear-gradient(to_left,#000_340px,transparent_600px)] xl:bg-[length:auto_170%] xl:bg-[right_40px_top_75%] xl:[mask-image:linear-gradient(to_left,transparent_40px,#000_120px,#000_660px,transparent_1000px)] min-[1440px]:bg-[right_100px_top_75%] min-[1440px]:[mask-image:linear-gradient(to_left,transparent_100px,#000_180px,#000_720px,transparent_1060px)] 2xl:[mask-image:linear-gradient(to_left,transparent_100px,#000_180px,#000_800px,transparent_1180px)]",
 };
 
 // 한우리의 다섯 가지 약속

@@ -11,10 +11,12 @@ import { HISTORY } from "./historyData";
  * 사진 크기: 히어로 높이의 110%로 아래 · 오른쪽(뒤집기 전 왼쪽)에 맞춤
  * 사진이 끝나는 가장자리는 마스크로 서서히 투명하게(뒤집기 전 기준이라 to_right = 화면에서는 글 쪽)
  * 투명해지는 구간은 사진 폭(= 히어로 높이 × 1.1 × 1.5)에 맞춰 px 로
+ * 큰 데스크톱(1280px~): 사업 영역 히어로와 같은 자리 — 화면 오른쪽 끝에서 40px(1440px~ 100px) 안쪽, 양쪽 끝 스며듦 구간도 같게
+ *   (뒤집혀 있어 left · to_right 가 화면에서는 오른쪽) 사진은 히어로 높이의 135%(폭 약 1000px)
  */
 const BOOK_BG: HeroBg = {
   src: "https://cdn.hanuribook.com/img/hanuribook/company_edu.jpg",
-  cls: "bg-[length:auto_110%] bg-[left_bottom] [mask-image:linear-gradient(to_right,#000_220px,transparent_440px)] md:[mask-image:linear-gradient(to_right,#000_260px,transparent_480px)] lg:bg-[left_100px_bottom] lg:[mask-image:linear-gradient(to_right,transparent_100px,#000_180px,#000_460px,transparent_760px)]",
+  cls: "bg-[length:auto_110%] bg-[left_bottom] [mask-image:linear-gradient(to_right,#000_220px,transparent_440px)] md:[mask-image:linear-gradient(to_right,#000_260px,transparent_480px)] lg:bg-[left_100px_bottom] lg:[mask-image:linear-gradient(to_right,transparent_100px,#000_180px,#000_460px,transparent_760px)] xl:bg-[length:auto_135%] xl:bg-[left_40px_bottom] xl:[mask-image:linear-gradient(to_right,transparent_40px,#000_120px,#000_660px,transparent_1000px)] min-[1440px]:bg-[left_100px_bottom] min-[1440px]:[mask-image:linear-gradient(to_right,transparent_100px,#000_180px,#000_720px,transparent_1060px)] 2xl:[mask-image:linear-gradient(to_right,transparent_100px,#000_180px,#000_800px,transparent_1180px)]",
   flip: true,
 };
 
