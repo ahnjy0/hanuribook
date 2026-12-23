@@ -4,8 +4,7 @@ import ReasonsSection from "./sections/ReasonsSection";
 import StepsSection from "./sections/StepsSection";
 import PromiseSection from "./sections/PromiseSection";
 import ApplySection from "./sections/ApplySection";
-import ProgramFaqSection from "@/components/common/ProgramFaqSection";
-import { TEACHER_FAQS } from "@/views/TeacherCourse/teacherFaqs";
+import FaqSection from "./sections/FaqSection";
 import Footer from "@/components/common/Footer/Footer";
 
 /**
@@ -21,7 +20,7 @@ export default function TeacherSpecial() {
         <StepsSection />
         <PromiseSection />
         <ApplySection />
-        <ProgramFaqSection items={TEACHER_FAQS} last />
+        <FaqSection />
       </main>
       <Footer />
     </div>

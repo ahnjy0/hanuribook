@@ -1,6 +1,6 @@
 import type { FaqItem } from "@/components/common/ProgramFaqSection";
 
-/** 한우리 지도교사 FAQ — 지도교사 입문과정 · 교사특별반 페이지에서 함께 씀(답변 안 \n 은 문단 나눔) */
+/** 한우리 지도교사 FAQ — 지도교사 입문과정 페이지(교사특별반은 TeacherSpecial/teacherSpecialFaqs.ts)(답변 안 \n 은 문단 나눔) */
 export const TEACHER_FAQS: FaqItem[] = [
   {
     q: "지도교사로 활동하려면 자격요건이 어떻게 되나요?",
