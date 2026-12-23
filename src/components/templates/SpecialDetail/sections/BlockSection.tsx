@@ -781,9 +781,9 @@ export default function BlockSection({
             </h2>
           </div>
           {b.titleSub && <p className="m-0 -mt-1 text-[15px] font-semibold break-keep text-[#555555] lg:text-[17px]">{b.titleSub}</p>}
-          <p className="m-0 text-[17px] leading-[1.45] font-extrabold break-keep text-[#1F1F1F] lg:text-[24px]">{b.slogan}</p>
-          {/* 소개글(있을 때): 핵심 문구 아래 보통 굵기 */}
-          {b.desc && (
+          {b.slogan && <p className="m-0 text-[17px] leading-[1.45] font-extrabold break-keep text-[#1F1F1F] lg:text-[24px]">{b.slogan}</p>}
+          {/* 소개글(있을 때): 핵심 문구 아래 보통 굵기 — descBox 면 아래 설명 박스 안에 */}
+          {b.desc && !b.descBox && (
             <p className="m-0 max-w-[720px] text-center text-[15px] leading-[1.65] break-keep text-[#444444] lg:text-[17px]">{b.desc}</p>
           )}
           {b.badges && (
@@ -800,7 +800,37 @@ export default function BlockSection({
               ))}
             </ul>
           )}
-          {/* 수업 정보: 히어로 정보 박스와 같은 모양 */}
+          {b.descBox ? (
+            // 설명 박스(다다어휘 설명 박스와 비슷한 모양): 흰 둥근 박스 안 가운데 정렬 소개글 → 수업 정보 알약 줄(왼쪽 강조색 라벨 · 오른쪽 내용)
+            // 연한 띠 위라 박스는 흰색, 알약 줄은 띠 색(soft)
+            <div className="mt-3 box-border w-full max-w-[840px] rounded-[22px] bg-white px-6 py-8 text-center lg:mt-4 lg:rounded-[28px] lg:px-12 lg:py-11">
+              {/* 제목(있을 때): 다다어휘 설명 박스 제목과 같은 모양(강조 글자색 굵게) */}
+              {b.descTitle && (
+                <b className="mb-1 block text-[19px] leading-[1.5] font-extrabold break-keep lg:mb-2 lg:text-[26px]" style={{ color: ink }}>
+                  {b.descTitle}
+                </b>
+              )}
+              {b.desc && (
+                <p className="m-0 text-[16px] leading-[1.75] font-medium break-keep text-[#333333] lg:text-[20px]">{b.desc}</p>
+              )}
+              {b.info.map(([k, v]) => (
+                <dl
+                  key={k}
+                  className="mx-auto mt-5 mb-0 box-border flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-[16px] px-4 py-3 lg:mt-7 lg:gap-x-4 lg:rounded-full lg:px-6"
+                  style={{ background: t.soft }}
+                >
+                  <dt
+                    className="inline-flex flex-none items-center rounded-full px-3 py-0.5 text-[14px] leading-[1.5] font-bold lg:text-[15px]"
+                    style={{ background: `${t.accent}26`, color: ink }}
+                  >
+                    {k}
+                  </dt>
+                  <dd className="m-0 text-[15px] leading-[1.5] font-semibold break-keep text-[#333333] lg:text-[17px]">{v.replace(/\n/g, " ")}</dd>
+                </dl>
+              ))}
+            </div>
+          ) : (
+          // 수업 정보: 히어로 정보 박스와 같은 모양
           <dl className="mx-0 mt-3 mb-0 box-border grid w-full max-w-[600px] grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 lg:mt-4 lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5">
             {b.info.map(([k, v]) => (
               <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
@@ -820,6 +850,7 @@ export default function BlockSection({
               </div>
             ))}
           </dl>
+          )}
           {/* 박스 안 블록들(children): 연한 띠 위라 라벨 · 카드 바탕(soft)을 흰색으로 바꿔서 그림
               제목은 페이지 방식을 따름(가운데 라벨 페이지면 가운데 라벨, 아니면 수업 내용처럼 왼쪽 정렬 타일 아이콘 제목) */}
           {b.children?.map((c, i) => (
@@ -1366,8 +1397,16 @@ export default function BlockSection({
                 <span className="rounded-full px-3.5 py-1 text-[15px] font-extrabold lg:text-[16px]" style={{ background: t.accent, color: onA }}>
                   {g.label}
                 </span>
+                {/* 부연 소제목(있을 때): 라벨 옆 강조 글자색 굵게 */}
+                {g.heading && (
+                  <strong className="text-[16px] font-extrabold break-keep lg:text-[18px]" style={{ color: ink }}>
+                    {g.heading}
+                  </strong>
+                )}
                 {g.note && <span className="text-[15px] text-[#6B6B6B] lg:text-[15px]">{g.note}</span>}
               </div>
+              {/* 부연 설명(있을 때): 라벨 줄 아래 회색 설명글 */}
+              {g.desc && <p className="m-0 -mt-0.5 text-[14px] leading-[1.65] break-keep text-[#555555] lg:text-[16px]">{g.desc}</p>}
               <ol
                 className={`m-0 grid list-none grid-cols-2 gap-2 p-0 lg:gap-3 ${g.items.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}
               >

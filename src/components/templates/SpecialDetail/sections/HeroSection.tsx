@@ -263,8 +263,12 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
                   <dt className="text-[14px] leading-[1.4] font-bold sm:text-[15px]" style={{ color: inkOf(t) }}>
                     {k}
                   </dt>
-                  {/* 내용은 줄바꿈 없이 한 줄로 */}
-                  <dd className="m-0 text-[15px] leading-[1.3] font-extrabold whitespace-nowrap text-[#1F1F1F] sm:text-[17px] lg:text-[22px]">{v}</dd>
+                  {/* 학습 기간은 줄바꿈 없이 한 줄로, 그 밖의 긴 내용은 타일 안에서 단어 단위로 줄바꿈 */}
+                  <dd
+                    className={`m-0 text-[15px] leading-[1.3] font-extrabold text-[#1F1F1F] sm:text-[17px] lg:text-[22px] ${k.includes("기간") ? "whitespace-nowrap" : "break-keep"}`}
+                  >
+                    {v}
+                  </dd>
                 </div>
               </div>
             ))}

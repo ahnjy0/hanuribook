@@ -71,8 +71,10 @@ type SpecialBlockBody =
       logoCls?: string; // 로고 높이(비율이 달라 과정마다)
       children?: SpecialBlockBody[]; // 소개 박스 안에 이어서 보여 줄 블록들(주요 특징 · 수업 흐름 등 — 박스 안이라 흰 바탕으로)
       titleSub?: string;
-      slogan: string;
+      slogan?: string; // 과정명 아래 핵심 문구(없으면 생략)
       desc?: string; // 핵심 문구 아래 소개글
+      descBox?: boolean; // true 면 소개글 + 수업 정보(교재 구성 등)를 흰 설명 박스 하나로 묶음(다다어휘 설명 박스와 비슷한 모양)
+      descTitle?: string; // 설명 박스 제목(강조 글자색 굵게, 소개글 위 — 다다어휘 '다다어휘는,'과 같은 모양)
       badges?: string[];
       info: [string, string][];
     }
@@ -95,7 +97,14 @@ type SpecialBlockBody =
   // items.em: true 면 그 단계 카드를 강조(강조색 바탕 + 흰 글자)
   | { kind: "steps"; title: string; sub?: string; items: { title: string; desc?: string; em?: boolean }[] }
   // boxed: true 면 단계를 › 로 잇는 대신 번호 붙은 박스로(순서별 박스)
-  | { kind: "flow"; title: string; sub?: string; boxed?: boolean; groups: { label: string; note?: string; items: string[] }[] }
+  // groups.heading · desc: 묶음(차시) 부연 설명 — 라벨 옆 굵은 소제목 + 아래 설명글(순서별 박스에서만)
+  | {
+      kind: "flow";
+      title: string;
+      sub?: string;
+      boxed?: boolean;
+      groups: { label: string; note?: string; heading?: string; desc?: string; items: string[] }[];
+    }
   // 고민 말풍선: 가운데 제목(\n 줄바꿈) + 채팅처럼 좌우 번갈아 놓는 말풍선(icon: 말하는 사람 아이콘)
   // em: 제목 속 강조할 부분(강조 글자색 + 형광펜 밑줄)
   // answer: 고민 말풍선 아래 선생님 답변 말풍선(em 부분은 강조)
@@ -557,11 +566,10 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
     ],
     slogan: "똑똑한 초등 비문학 독해 기본서",
     sloganEm: "비문학 독해",
-    heroInfoBorder: true,
+    // 히어로 정보: 참깨한글과 같은 정보 타일 2개(대상 · 학습 기간) — 교재 구성은 아래 설명 섹션 박스 안으로
     info: [
-      ["대상", "초등 고학년(4~6학년)"],
+      ["대상", "초등 4~6학년"],
       ["학습 기간", "3개월(12차시)"],
-      ["교재 구성", "워크북 3권, 필독서 3권"],
     ],
     // 주요 색: 로고의 주황 #F26532(accent · dark — 위 글자는 흰색) + 단기특강 공통 베이지 바탕(soft)
     // 흰 바탕 위 강조 글자(ink)는 한 톤 진한 주황
@@ -590,9 +598,11 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           { text: "다른 분야보다 사회, 과학, 경제 분야를 특히 힘들어해요." },
           { text: "고학년이 되면서 어려워지는 평가가 걱정돼요!" },
         ],
+        // 설명 섹션(참깨한글 · 다다어휘와 같은 설명 박스): 제목 → 소개글(| : 데스크톱에서만 줄바꿈) → 교재 구성
         answer: {
-          text: "비문학 지문을 정확하게 읽고, 깊이 탐구하고, 스스로 생각하는 힘을 기릅니다.",
-          em: "스스로 생각하는 힘",
+          title: "똑독해는,",
+          text: "11가지의 비문학 독해 원리와 전략을 이해하고 |사회 · 과학 · 경제 분야의 지문에 적용한 뒤, 교과 개념으로 확장하여 |독해력과 사고력을 한 번에 잡는 ‘초등 비문학 독해’ 기본서입니다.",
+          kit: "워크북 3권, 필독서 3권",
           icon: { src: "https://cdn.hanuribook.com/img/icon/teacher.png", w: 1024, h: 1024 },
         },
       },
@@ -601,10 +611,14 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
         title: "주요 특징",
         band: true,
         heading: "독해력과 사고력을 한 번에 잡는\n비문학 독해력 집중 향상 프로그램",
+        // 아이콘 카드(다다어휘와 같은 모양): 아이콘(옅은 동그라미) → 굵은 제목 → 설명, 가운데 정렬
+        center: true,
+        iconBg: true,
         items: [
-          { label: "Point.1", title: "비문학 독해 원리 학습", desc: "초등 고학년이 알아야 할 11가지 비문학 독해 원리를 학습합니다." },
-          { label: "Point.2", title: "서술형 평가 실전 연습", desc: "학교 평가에 대비해, 교과서 지문을 활용한 서술형 평가 실전 연습을 합니다." },
-          { label: "Point.3", title: "수능 대비 배경지식 습득", desc: "필독서 지문으로 2028년 개편 수능(통합사회·과학) 대비 배경지식을 습득합니다." },
+          // 아이콘: 읽기 = 책, 탐구 = 돋보기, 생각 = 전구
+          { label: "Point.1", icon: "book", title: "비문학 지문 읽기의 힘", desc: "필독서를 읽으며 ‘사회, 과학, 경제’ 영역의 글을 두루 살핍니다." },
+          { label: "Point.2", icon: "search", title: "독해 원리 탐구의 힘", desc: "초등학생이 알아야 할 비문학 독해 원리를 담았습니다." },
+          { label: "Point.3", icon: "bulb", title: "교과 개념과 연계한 생각의 힘", desc: "교과서 지문에 적용하여 사고를 확장하고 서술형 쓰기를 연습합니다." },
         ],
       },
       {
@@ -649,14 +663,12 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       {
         kind: "effects",
         label: "학습 효과",
-        // 섹션 제목: 아래 세 카드(읽기 · 탐구 · 생각의 힘)를 묶는 문구
-        title: "읽기 · 탐구 · 생각의 힘",
+        // 카드 3개: 아이콘 없이 큰 번호(01 · 02 · 03) → 짧은 선 → 설명(한글 · 어휘 페이지와 같은 모양)
+        numbered: true,
         items: [
-          // 항목 제목(읽기 · 탐구 · 생각의 힘) + 설명(굵게: 키워드) — 주요 특징 · 수업 내용(11가지 독해 원리) 기준
-          // 아이콘: 읽기 = 책, 탐구 = 돋보기, 생각 = 전구 (아이콘을 지정해서 번호는 생략)
-          { title: "읽기의 힘", icon: "book", text: "사회 · 과학 · 경제 분야의 비문학 지문을 읽으며 글의 중심 내용과 구조를 정확하게 파악합니다.", em: "비문학 지문" },
-          { title: "탐구의 힘", icon: "search", text: "11가지 독해 원리로 추론하고, 질문하고, 비판하며 글을 깊이 있게 탐구합니다.", em: "독해 원리" },
-          { title: "생각의 힘", icon: "bulb", text: "교과 개념과 연계한 필독서를 읽고 생각을 정리하며 서술형 평가와 2028년 개편 수능에 대비합니다.", em: "교과 개념과 연계한" },
+          { text: "초등 고학년이 알아야 할 11가지 비문학 독해 원리를 학습합니다.", em: "" },
+          { text: "학교 평가에 대비해, 교과서 지문을 활용한 서술형 평가 실전 연습을 합니다.", em: "" },
+          { text: "필독서 지문으로 2028년 개편 수능(통합사회·과학) 대비 배경지식을 습득합니다.", em: "" },
         ],
       },
     ],
@@ -959,12 +971,17 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           id: "lit-middle",
           tag: "예비 중1",
           name: "별별 문학 독해",
-          slogan: "중등 국어 교과서 수록 작품 분석",
+          // 핵심 문구('중등 문학 개념 완성')는 과정명 아래 대신 아래 '주요 특징' 제목으로
+          // 설명 + 교재 구성: 흰 설명 박스 하나로 묶음(다다어휘 설명 박스와 비슷한 모양)
+          descBox: true,
+          descTitle: "갈래별 주제별 문학 독해는,",
+          desc: "문학의 기본 개념을 익히고 교육과정 성취 기준을 달성하며 중학교 국어 교과에 대비하는 예비\u00A0중1을 위한 ‘문학 독해 프로그램’입니다.", // \u00A0: '예비 중1'이 두 줄로 갈라지지 않게
           info: [["교재 구성", "워크북 3권, 필독서 6권, 활동 자료(어휘력 · 문해력 별지/글쓰기 별지)"]],
           children: [
             {
               kind: "points",
               title: "주요 특징",
+              heading: "중등 문학 개념 완성",
               items: [
                 // 짧은 문구 카드(아이콘 + 문구) — 주요 정보 띠 안이라 BlockSection 의 nested 모양
                 { label: "Point.1", title: "중등 교과 수록 문학 읽기", icon: "book" },
@@ -1016,9 +1033,17 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           groups: [
             {
               label: "1~3차시",
+              heading: "문학의 개념",
+              desc: "갈래별로 익혀야 할 문학의 기본 개념을 살펴보고, 이를 적용하여 작품을 내재적 · 외재적 관점으로 감상 및 독해합니다.",
               items: ["문학 기본 개념 파악", "줄거리 정리", "깊이 이해(내재적 관점)", "적용 / 확장(외재적 관점)", "배운 내용 글로 정리"],
             },
-            { label: "4차시", note: "*1, 2호만 해당", items: ["갈래 비교", "비문학과 연결", "서술 · 논술", "배운 내용 글로 정리"] },
+            {
+              label: "4차시",
+              note: "*1, 2호만 해당",
+              heading: "문학의 확장",
+              desc: "다른 갈래의 작품을 주제별로 묶어서 살펴보며 각 갈래별 특징을 이해하고, 비문학 제시문과 문학 작품을 연계하여 독해 및 감상합니다.",
+              items: ["갈래 비교", "비문학과 연결", "서술 · 논술", "배운 내용 글로 정리"],
+            },
           ],
         },
         {
@@ -1040,17 +1065,19 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
           tag: "예비고",
           tagSub: "(중2~3)",
           name: "교과 문학 탐독",
-          slogan: "중등 교과 및 수능 연계 작품 독해",
-          desc: "국어 · 수능 연계 문학을 깊이 읽고, 조건 글쓰기 활동을 통해 수행평가와 국어 내신을 대비하고, 수능 문학 독해의 기초를 체계적으로 다집니다.",
-          badges: ["교과서, 수능 연계 작품 중심", "2022 개정 교육과정 성취기준 기반"],
+          // 핵심 문구('내신 및 수능 문학 집중 학습')는 과정명 아래 대신 아래 '주요 특징' 제목으로
+          // 설명 + 교재 구성: 흰 설명 박스 하나로 묶음(별별 문학 독해와 같은 모양)
+          descBox: true,
+          descTitle: "교과 문학 탐독은,",
+          desc: "교과서 수록작과 수능 필수 작품을 시대 · 사회적 맥락 속에서 비교 · 분석하며, 고등 국어 내신과 수능 문학 독해의 기초를 다지는 프로그램입니다.",
           info: [
             ["교재 구성", "교재, 필독서, 교재 내 별지 포함\n*수능 및 내신 대비 문항 별지 외 다수"],
-            ["필독서", "우소탐 개정증보판 1~3권 +\n교과서로 시작하는 고등학교 소설 읽기 2 (해냄에듀)"],
           ],
           children: [
             {
               kind: "points",
               title: "주요 특징",
+              heading: "내신 및 수능 문학 집중 학습",
               items: [
                 { label: "Point.1", title: "교과/수능 연계 문학 읽기", icon: "book" },
                 { label: "Point.2", title: "어휘 및 배경지식 확장", icon: "bulb" },
