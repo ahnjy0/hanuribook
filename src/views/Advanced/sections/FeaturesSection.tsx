@@ -1,4 +1,6 @@
-// 초등심화 '프로그램 특징': 초등정규 '프로그램의 특징' 카드와 같은 디자인(주황 숫자 박스 + 큰 제목 → 설명), 2열
+import TitleIcon from "@/views/Program/sections/TitleIcon";
+
+// 초등심화 '프로그램의 특징': 초등정규 '프로그램의 특징' 카드와 같은 디자인(주황 숫자 박스 + 큰 제목 → 설명), 2열
 const FEATURES = [
   {
     title: "과학 독서를 통한 과학 교과 배경지식 확장 및 과학 탐구력 향상",
@@ -24,15 +26,11 @@ export default function FeaturesSection() {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-10 pb-12 lg:gap-5 lg:pt-12 lg:pb-24"
       aria-labelledby="a-feat"
     >
-      {/* 타이틀: 유아정규 섹션 타이틀과 같은 모양(큰 제목, 첫째 줄은 작은 보조 문구) */}
-      <div className="text-center">
-        {/* '프로그램 특징' 라벨 없이 제목만 */}
-        <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="a-feat">
-          {/* 첫째 줄(보조): 이 페이지 주요색(주황) */}
-          <span className="mb-0.5 block text-[17px] font-medium text-[#C2410C] lg:mb-1 lg:text-[22px]">과학 · 역사 · 지리 주제별 독서로</span>
-          교과 배경지식과 사고력 확장
-        </h2>
-      </div>
+      {/* 타이틀: 초등정규 '프로그램의 특징'과 같은 모양(주황 타일 아이콘 + 제목) */}
+      <h2 className="m-0 flex items-center gap-2.5 text-[22px] font-extrabold lg:gap-3 lg:text-[30px]" id="a-feat">
+        <TitleIcon kind="features" />
+        프로그램의 특징
+      </h2>
       <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:gap-4">
         {FEATURES.map((f, i) => (
           <li

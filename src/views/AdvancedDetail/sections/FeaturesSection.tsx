@@ -1,3 +1,4 @@
+import TitleIcon from "@/views/Program/sections/TitleIcon";
 import type { AdvancedCourse, FeatureIcon } from "../advancedData";
 
 /** 특징 아이콘(강조색 선) */
@@ -72,14 +73,12 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-13 lg:gap-5 lg:pt-24"
       aria-labelledby="s-feat"
     >
-      <div className="text-center">
-        {/* '프로그램 특징' 라벨 없이 제목만 */}
-        {d.featTitle ? (
-          // 유아정규 '주요 특징' 제목과 같은 모양: 두 덩어리면 첫째 줄 작고 얇게(보조, 회색) · 둘째 줄 크고 굵게(강조)
+      {d.showFeatTitle && d.featTitle ? (
+        // 과정 고유 제목(예: 과학탐탐): 가운데 큰 제목, 두 덩어리면 첫째 줄은 작은 보조 문구(과정 주요색)
+        <div className="text-center">
           <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-feat">
             {d.featTitle[1] ? (
               <>
-                {/* 첫째 줄(보조): 과정 주요색 */}
                 <span className="mb-0.5 block text-[17px] font-medium lg:mb-1 lg:text-[22px]" style={{ color: d.accent }}>
                   {d.featTitle[0]}
                 </span>
@@ -89,13 +88,14 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
               d.featTitle[0]
             )}
           </h2>
-        ) : (
-          // 제목이 없는 과정(예: 과학탐탐): 화면에는 카드만, 화면 읽기 프로그램용 제목은 숨겨서 유지
-          <h2 className="sr-only" id="s-feat">
-            프로그램 특징
-          </h2>
-        )}
-      </div>
+        </div>
+      ) : (
+        // 타이틀: 초등정규 '프로그램의 특징'과 같은 모양(타일 아이콘 + 제목), 타일은 과정 주요색
+        <h2 className="m-0 flex items-center gap-2.5 text-[22px] font-extrabold lg:gap-3 lg:text-[30px]" id="s-feat">
+          <TitleIcon kind="features" color={d.accent} />
+          프로그램의 특징
+        </h2>
+      )}
       <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 lg:gap-5">
         {d.features.map((f, i) => (
           <li

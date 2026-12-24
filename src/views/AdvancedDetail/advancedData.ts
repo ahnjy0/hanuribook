@@ -19,6 +19,7 @@ export type AdvancedCourse = {
   /** 히어로 교재 표지(있으면 교재 구성 세트 이미지 대신 표지를 부채꼴 배치 · 모션으로 보여 줌) */
   heroCovers?: { title: string; src: string; w: number; h: number }[];
   /** 프로그램 특징: 제목 두 줄(모바일 두 줄, 데스크톱 한 줄), 특징 3개와 각 아이콘 */
+  showFeatTitle?: boolean; // true면 특징 섹션 제목을 '프로그램의 특징' 대신 featTitle로 표시
   featTitle?: [string] | [string, string]; // 두 덩어리면 첫째 줄 작은 보조 문구(회색) · 둘째 줄 큰 제목(유아정규 '주요 특징'과 같음). 없으면 제목 없이 라벨 + 카드만
   features: { sub?: string; text: string; icon: FeatureIcon }[]; // sub: 위 작은 보조 문구, text: 아래 강조 문구
   /** 교재 구성 */
@@ -66,11 +67,12 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
       { title: "과학탐탐 1", src: "https://cdn.hanuribook.com/img/cover/science_01.jpg", w: 400, h: 533 },
       { title: "과학탐탐 2", src: "https://cdn.hanuribook.com/img/cover/science_02.jpg", w: 400, h: 540 },
     ],
-    featTitle: ["비주얼씽킹을 통한", "과학 핵심 개념 및 어휘 이해"],
+    featTitle: ["과학 기초 개념을 탐색하고 탐구하는", "과학 독서 프로그램"],
+    showFeatTitle: true, // '프로그램의 특징' 대신 위 제목을 보여 줌
     features: [
-      { text: "과학 기초 개념과 용어 이해", icon: "mindmap" },
-      { text: "문제 해결력과 과학 탐구력 향상", icon: "search" },
-      { text: "초등 3학년 과학 교과 배경지식 확장", icon: "book" },
+      { text: "과학 기초 배경지식 확장", icon: "mindmap" },
+      { text: "비주얼씽킹을 통한 과학 핵심 개념 및 어휘 이해", icon: "search" },
+      { text: "교과 단원별 주제 탐구", icon: "book" },
     ],
     kitTitle: "매월 바뀌는 과학 필독서와 교재",
     kitDesc: ["과학 교과와 연계된 주제로", "매월 새로운 교재와 엄선된 과학 필독서로 수업합니다."],
@@ -137,11 +139,12 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
       { title: "똑똑 한국사 1", src: "https://cdn.hanuribook.com/img/cover/history_01.jpg", w: 400, h: 533 },
       { title: "똑똑 한국사 2", src: "https://cdn.hanuribook.com/img/cover/history_02.jpg", w: 400, h: 536 },
     ],
-    featTitle: ["초등5학년 한국사 진도 대비", "전체 역사 흐름 정복"],
+    featTitle: ["역사적 사고력 키워주는", "역사 독서 프로그램"],
+    showFeatTitle: true, // '프로그램의 특징' 대신 위 제목을 보여 줌
     features: [
-      { text: "역사 개념과 흐름 이해", icon: "timeline" },
-      { text: "재미있고 흥미로운 역사 토의 · 토론 활동", icon: "chat" },
-      { text: "초등 5~6학년 사회 교과 대비", icon: "book" },
+      { text: "시대별 인물·생활사 습득", icon: "timeline" },
+      { text: "역사 용어·개념 익히며 5학년 한국사 수업 대비", icon: "chat" },
+      { text: "다양한 역사 글쓰기·표현 활동으로 사고력 향상", icon: "book" },
     ],
     kitTitle: "매월 바뀌는 한국사 필독서와 교재",
     kitDesc: ["시대 흐름에 따라 구성된 주제로", "매월 새로운 교재와 엄선된 역사 필독서로 수업합니다."],
@@ -211,11 +214,12 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
       { title: "세계 문화 지리 1", src: "https://cdn.hanuribook.com/img/cover/geo_01.jpg", w: 400, h: 533 },
       { title: "세계 문화 지리 2", src: "https://cdn.hanuribook.com/img/cover/geo_02.jpg", w: 400, h: 542 },
     ],
-    featTitle: ["세계 주요 나라", "지리, 정치, 경제, 사회, 문화 이해"],
+    featTitle: ["세계 시민 의식 길러주는", "통합사회 프로그램"],
+    showFeatTitle: true, // '프로그램의 특징' 대신 위 제목을 보여 줌
     features: [
-      { text: "세계 여러 나라의 지리와 문화 이해", icon: "globe" },
-      { text: "통합적 사고력과 문제 해결력 향상", icon: "mindmap" },
-      { text: "초등 6학년 및 중등 사회 교과 연계", icon: "book" },
+      { text: "지리와 공간에 대한 개념 익히기", icon: "globe" },
+      { text: "세계 주요 나라 지리, 정치, 경제, 사회, 문화 이해", icon: "mindmap" },
+      { text: "미션 해결하며 지도 탐구", icon: "book" },
     ],
     kitTitle: "매월 바뀌는 지리 필독서와 교재",
     kitDesc: ["대륙과 나라별로 구성된 주제로", "매월 새로운 교재와 엄선된 지리 · 문화 필독서로 수업합니다."],
@@ -281,11 +285,12 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
       { title: "세계사 1", src: "https://cdn.hanuribook.com/img/cover/world_01.jpg", w: 400, h: 533 },
       { title: "세계사 2", src: "https://cdn.hanuribook.com/img/cover/world_02.jpg", w: 400, h: 537 },
     ],
-    featTitle: ["중학교 역사 교육 과정 반영", "세계 곳곳의 환경과 생활모습 이해"],
+    featTitle: ["올바른 역사 의식 길러주는", "통합사회 프로그램"],
+    showFeatTitle: true, // '프로그램의 특징' 대신 위 제목을 보여 줌
     features: [
-      { text: "세계 역사의 체계적 이해", icon: "globe" },
-      { text: "역사의식과 문제 해결력 향상", icon: "mindmap" },
-      { text: "중등 역사 교과 대비", icon: "book" },
+      { text: "중학교 역사 교육 과정 반영", icon: "globe" },
+      { text: "세계 곳곳의 환경과 생활모습 이해", icon: "mindmap" },
+      { text: "주제 중심의 통합 역사 학습", icon: "book" },
     ],
     kitTitle: "매월 바뀌는 세계사 필독서와 교재",
     kitDesc: ["문명과 시대 흐름에 따라 구성된 주제로", "매월 새로운 교재와 엄선된 세계사 필독서로 수업합니다."],
