@@ -1,12 +1,39 @@
+import type { ReactNode } from "react";
+import { CARD } from "@/views/TeacherSpecial/sections/Title";
 import OverviewModal from "./OverviewModal";
 
-// desc: 강제 줄바꿈 없이 카드 폭에 맞춰 자연 줄바꿈(단어 단위)
-type Feature = { title: string; desc: string };
+// desc: 강제 줄바꿈 없이 카드 폭에 맞춰 자연 줄바꿈(단어 단위) / icon: 흰 동그라미 안 주황 선 아이콘(24×24 그림)
+type Feature = { title: string; desc: string; icon: ReactNode };
 
 const FEATURES: Feature[] = [
-  { title: "학년별 교과 연계", desc: "학년별 교과 주제를 이해하여 학습 역량을 향상시킬 수 있습니다." },
-  { title: "최신 평가 유형 반영", desc: "최신 서술형 및 수행평가 유형을 반영하여 빠르게 대비할 수 있습니다." },
-  { title: "매달 새로운 교재", desc: "매달 새롭게 개정되는 교재로 다양한 독서를 할 수 있습니다." },
+  {
+    title: "학년별 교과 연계",
+    desc: "학년별 교과 주제를 이해하여 학습 역량을 향상시킬 수 있습니다.",
+    // 펼친 책
+    icon: <path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5zM12 6v13.5" />,
+  },
+  {
+    title: "최신 평가 유형 반영",
+    desc: "최신 서술형 및 수행평가 유형을 반영하여 빠르게 대비할 수 있습니다.",
+    // 체크 표시가 있는 클립보드
+    icon: (
+      <>
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4V3h6v1M9 13l2 2 4-4" />
+      </>
+    ),
+  },
+  {
+    title: "매달 새로운 교재",
+    desc: "매달 새롭게 개정되는 교재로 다양한 독서를 할 수 있습니다.",
+    // 달력
+    icon: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </>
+    ),
+  },
 ];
 
 type Cover = { src: string; alt: string };
@@ -113,19 +140,26 @@ export default function FeaturesSection() {
         </div>
         {/* 교재 표지 3단 겹침: 뒷줄 초등심화 · 고등 / 가운데 줄 독서 · 논리리더 · 중등 / 앞줄 유아정규 · 어휘리더 */}
         <CoverStack />
-        {/* 특징 3개: 회사소개 사업 영역 '경영 이념' 카드(Company/sections/ValuesSection)와 같은 모양
-            얇은 테두리 둥근 카드 + 강조색 굵은 제목 → 설명. 색만 이 페이지에 맞춰 주황 계열(흰 바탕 · 연한 살구색 테두리 #F6DCC8 · 주황 제목)
+        {/* 특징 3개: 한우리 선생님 페이지 '한우리 선생님의 특징' 카드(Teacher/sections/FeaturesSection)와 같은 모양
+            연한 살구색 카드(CARD) + 왼쪽 흰 동그라미 안 주황 선 아이콘 → 오른쪽 진한 굵은 제목 · 설명
             태블릿 이상 3열 / 모바일 위아래로 쌓음
             모션: 표지가 절반쯤 나왔을 때(1초) 카드가 차례로 떠오름(0.15초 간격) */}
         <ul className="m-0 grid w-full list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 lg:gap-4">
           {FEATURES.map((f, i) => (
             <li
               key={f.title}
-              className="box-border flex animate-card-rise flex-col gap-2 rounded-[18px] border border-solid border-[#F6DCC8] bg-white p-5 text-left motion-reduce:animate-none lg:gap-3 lg:p-7"
+              className={`${CARD} box-border flex animate-card-rise items-start gap-4 p-5 text-left motion-reduce:animate-none lg:p-6`}
               style={{ animationDelay: `${1000 + i * 150}ms` }}
             >
-              <strong className="text-[20px] font-extrabold tracking-[-0.01em] break-keep text-[#C2410C] lg:text-[24px]">{f.title}</strong>
-              <p className="m-0 text-[14px] leading-[1.65] break-keep text-[#444444] lg:text-[17px]">{f.desc}</p>
+              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-white" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F26522" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  {f.icon}
+                </svg>
+              </span>
+              <div className="flex flex-col gap-1.5">
+                <strong className="text-[16px] font-extrabold break-keep text-[#1F1F1F] lg:text-[19px]">{f.title}</strong>
+                <p className="m-0 text-[14px] leading-[1.65] break-keep text-[#444444] lg:text-[16px]">{f.desc}</p>
+              </div>
             </li>
           ))}
         </ul>
