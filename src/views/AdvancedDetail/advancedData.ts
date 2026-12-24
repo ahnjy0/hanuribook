@@ -222,6 +222,11 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#FDEEEA",
     strong: "#6B3A1E",
     heroKit: true,
+    about: {
+      title: "세계 문화 · 지리는,",
+      // | : 데스크톱에서만 줄바꿈
+      text: "2022 개정 교육 과정을 반영하여 초등학교 5~6학년 <사회> 교과서에서 접하게 될 |‘지도 학습’, ‘문화 학습’과 관련된 정보를 체계적이고 흥미롭게 배울 수 있는 |‘통합 사회 프로그램’입니다.",
+    },
     heroCovers: [
       { title: "세계 문화 지리 1", src: "https://cdn.hanuribook.com/img/cover/geo_01.jpg", w: 400, h: 533 },
       { title: "세계 문화 지리 2", src: "https://cdn.hanuribook.com/img/cover/geo_02.jpg", w: 400, h: 542 },
@@ -238,7 +243,7 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     kit: [
       { name: "워크북 1권" },
       { name: "필독서 3권", sub: "지리 / 비문학 / 문학" },
-      { name: "활동 자료", sub: "어휘 충전 / 별책 여권" },
+      { name: "활동 자료", sub: "여권 / 어휘활동지" },
       { name: "포트폴리오" },
     ],
     kitImg: { src: "https://cdn.hanuribook.com/img/program/advance3_set_6.png", w: 900, h: 399 },
@@ -293,6 +298,11 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#F1ECFA",
     strong: "#44287F",
     heroKit: true,
+    about: {
+      title: "세계사는,",
+      // | : 데스크톱에서만 줄바꿈
+      text: "고대부터 현대에 이르기까지 역사적인 주요 사건을 살펴보고, |과거와 현재, 우리나라와 세계의 역사가 어떤 연관성을 가지고 있는지 파악하며, |앞으로 다가올 다양한 문제 상황을 해결하기 위한 올바른 역사의식을 기를 수 있는 프로그램입니다.",
+    },
     heroCovers: [
       { title: "세계사 1", src: "https://cdn.hanuribook.com/img/cover/world_01.jpg", w: 400, h: 533 },
       { title: "세계사 2", src: "https://cdn.hanuribook.com/img/cover/world_02.jpg", w: 400, h: 537 },
