@@ -1159,6 +1159,8 @@ export default function BlockSection({
 
   // 배경 띠(points.band): 연한 색 전체 폭 띠 위에 — 라벨 · 카드는 흰 바탕
   const band = b.kind === "points" && !!b.band;
+  // '주요 특징' · '프로그램 특징' 라벨은 프로그램 카테고리 페이지 전체에서 보이지 않게(화면 읽기용 이름으로만 남김) — 제목 문구(heading)와 카드만
+  const hideLabel = b.kind === "points" && (b.title === "주요 특징" || b.title === "프로그램 특징");
   const body = (
     <section
       className={
@@ -1166,15 +1168,17 @@ export default function BlockSection({
           ? "m-0 box-border flex w-full flex-col gap-3.5 px-0 pt-9 text-left lg:gap-5 lg:pt-14"
           : `mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 lg:gap-5 ${band ? "" : "pt-13 lg:pt-24"}`
       }
-      aria-labelledby={centered ? undefined : id}
-      aria-label={centered ? b.title : undefined}
+      aria-labelledby={centered || hideLabel ? undefined : id}
+      aria-label={centered || hideLabel ? b.title : undefined}
     >
       {centered ? (
         // 가운데 라벨(초등정규 상세와 같은 SectionLabel) + 보조 문구
         <div className="flex flex-col items-center gap-1.5 text-center lg:gap-2">
-          <SectionLabel color={ink} bg={band ? "#FFFFFF" : t.soft}>
-            {b.title}
-          </SectionLabel>
+          {!hideLabel && (
+            <SectionLabel color={ink} bg={band ? "#FFFFFF" : t.soft}>
+              {b.title}
+            </SectionLabel>
+          )}
           {/* 라벨 아래 큰 제목(points.heading): 유아정규 섹션 제목과 같은 모양(앞줄 작은 회색 보조 문구 · 마지막 줄 크고 굵게) */}
           {b.kind === "points" && b.heading && <KTitle text={b.heading} />}
           {b.sub && <KDesc>{b.sub}</KDesc>}
@@ -1182,9 +1186,11 @@ export default function BlockSection({
       ) : (
         <div className="flex flex-col gap-1.5 lg:gap-2">
           {/* 제목 타일은 흰 아이콘이 얹히므로 진한 강조 글자색(ink) */}
-          <SectionTitle id={id} color={ink} icon={ICONS[b.kind]}>
-            <span className="break-keep">{b.title}</span>
-          </SectionTitle>
+          {!hideLabel && (
+            <SectionTitle id={id} color={ink} icon={ICONS[b.kind]}>
+              <span className="break-keep">{b.title}</span>
+            </SectionTitle>
+          )}
           {b.sub && <p className="m-0 text-[15px] leading-[1.6] break-keep text-[#555555] lg:text-[17px]">{b.sub}</p>}
           {/* 제목 아래 큰 문구(points.heading, 왼쪽 정렬): 첫 줄 검은 글자, 마지막 줄 강조 글자색 */}
           {b.kind === "points" && b.heading && (

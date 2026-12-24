@@ -68,23 +68,15 @@ export default function WhereSection() {
           </div>
         </div>
       </div>
+      {/* 버튼: 이 페이지 공통 모양(흰 바탕 + 주황 테두리 · 글자 + 오른쪽 화살표) */}
       <Link
-        className="flex h-13 items-center justify-center gap-2 rounded-[14px] lg:w-[360px] lg:self-center bg-[#475569] text-[15px] font-bold text-white no-underline"
+        className="box-border flex h-13 items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-solid border-[#F26522] bg-white text-[15px] font-bold text-[#C2410C] no-underline transition-colors duration-200 hover:bg-[#FFF1E7] lg:w-[360px] lg:self-center"
         href="/centers"
       >
-        <svg
-          aria-hidden="true"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        >
-          <path d="M3 11 22 2l-9 19-2-8-8-2z" />
-        </svg>
         센터 찾기
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
       </Link>
     </section>
   );

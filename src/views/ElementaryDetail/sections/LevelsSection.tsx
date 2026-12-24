@@ -1,4 +1,3 @@
-import SectionLabel from "@/components/common/SectionLabel";
 import CheckIcon from "@/components/common/CheckIcon";
 import type { ElementaryCourse } from "../elementaryData";
 
@@ -10,13 +9,12 @@ export default function LevelsSection({ d }: { d: ElementaryCourse }) {
       aria-labelledby="v-levels"
     >
       <div className="text-center">
-        <SectionLabel color={d.accent} bg={d.soft}>
-          주요 특징
-        </SectionLabel>
-        {/* 제목: 히어로 설명글(sloganSub · slogan)을 옮겨 옴(두 줄) */}
+        {/* 제목: 히어로 설명글(sloganSub · slogan)을 옮겨 옴(두 줄) — '주요 특징' 라벨 없이 제목만 */}
         <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="v-levels">
-          {/* 첫째 줄: 작고 얇게(보조) · 둘째 줄: 크고 굵게(강조) */}
-          <span className="mb-0.5 block text-[17px] font-medium text-[#555555] lg:mb-1 lg:text-[22px]">{d.sloganSub}</span>
+          {/* 첫째 줄: 작고 얇게(보조, 과정 주요색) · 둘째 줄: 크고 굵게(강조) */}
+          <span className="mb-0.5 block text-[17px] font-medium lg:mb-1 lg:text-[22px]" style={{ color: d.accent }}>
+            {d.sloganSub}
+          </span>
           {d.slogan}
         </h2>
       </div>

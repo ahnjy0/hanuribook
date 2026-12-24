@@ -1,4 +1,3 @@
-import SectionLabel from "@/components/common/SectionLabel";
 import type { AdvancedCourse, FeatureIcon } from "../advancedData";
 
 /** 특징 아이콘(강조색 선) */
@@ -74,15 +73,16 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
       aria-labelledby="s-feat"
     >
       <div className="text-center">
-        <SectionLabel color={d.accent} bg={d.soft}>
-          프로그램 특징
-        </SectionLabel>
+        {/* '프로그램 특징' 라벨 없이 제목만 */}
         {d.featTitle ? (
           // 유아정규 '주요 특징' 제목과 같은 모양: 두 덩어리면 첫째 줄 작고 얇게(보조, 회색) · 둘째 줄 크고 굵게(강조)
           <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="s-feat">
             {d.featTitle[1] ? (
               <>
-                <span className="mb-0.5 block text-[17px] font-medium text-[#555555] lg:mb-1 lg:text-[22px]">{d.featTitle[0]}</span>
+                {/* 첫째 줄(보조): 과정 주요색 */}
+                <span className="mb-0.5 block text-[17px] font-medium lg:mb-1 lg:text-[22px]" style={{ color: d.accent }}>
+                  {d.featTitle[0]}
+                </span>
                 {d.featTitle[1]}
               </>
             ) : (
@@ -90,7 +90,7 @@ export default function FeaturesSection({ d }: { d: AdvancedCourse }) {
             )}
           </h2>
         ) : (
-          // 제목이 없는 과정(예: 과학탐탐): 화면에는 라벨만, 화면 읽기 프로그램용 제목은 숨겨서 유지
+          // 제목이 없는 과정(예: 과학탐탐): 화면에는 카드만, 화면 읽기 프로그램용 제목은 숨겨서 유지
           <h2 className="sr-only" id="s-feat">
             프로그램 특징
           </h2>

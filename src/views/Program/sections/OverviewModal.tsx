@@ -228,13 +228,17 @@ export default function OverviewModal() {
 
   return (
     <>
+      {/* 버튼: 이 페이지 공통 모양(흰 바탕 + 주황 테두리 · 글자 + 오른쪽 화살표) */}
       <button
         type="button"
-        className="mt-1 flex h-13 w-full cursor-pointer items-center justify-center rounded-[14px] border-[1.5px] border-solid border-[#F26522] bg-white font-[family-name:inherit] text-[15px] font-bold text-[#C2410C] lg:w-[360px]"
+        className="mt-1 box-border flex h-13 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-solid border-[#F26522] bg-white font-[family-name:inherit] text-[15px] font-bold text-[#C2410C] transition-colors duration-200 hover:bg-[#FFF1E7] lg:w-[360px]"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
         프로그램 전체 보기
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
       </button>
       <dialog
         ref={ref}

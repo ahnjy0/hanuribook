@@ -1,5 +1,3 @@
-import SectionLabel from "@/components/common/SectionLabel";
-
 // 초등심화 '프로그램 특징': 초등정규 '프로그램의 특징' 카드와 같은 디자인(주황 숫자 박스 + 큰 제목 → 설명), 2열
 const FEATURES = [
   {
@@ -26,13 +24,12 @@ export default function FeaturesSection() {
       className="mx-auto my-0 box-border flex max-w-[1200px] flex-col gap-3.5 px-5 pt-10 pb-12 lg:gap-5 lg:pt-12 lg:pb-24"
       aria-labelledby="a-feat"
     >
-      {/* 타이틀: 유아정규 섹션 타이틀과 같은 모양(가운데 라벨 알약 + 큰 제목, 첫째 줄은 작은 보조 문구) — 라벨은 주황 */}
+      {/* 타이틀: 유아정규 섹션 타이틀과 같은 모양(큰 제목, 첫째 줄은 작은 보조 문구) */}
       <div className="text-center">
-        <SectionLabel color="#C2410C" bg="#FFEDE0">
-          프로그램 특징
-        </SectionLabel>
+        {/* '프로그램 특징' 라벨 없이 제목만 */}
         <h2 className="font-allimjang mx-0 my-1.5 text-[24px] font-extrabold break-keep lg:text-[34px]" id="a-feat">
-          <span className="mb-0.5 block text-[17px] font-medium text-[#555555] lg:mb-1 lg:text-[22px]">과학 · 역사 · 지리 주제별 독서로</span>
+          {/* 첫째 줄(보조): 이 페이지 주요색(주황) */}
+          <span className="mb-0.5 block text-[17px] font-medium text-[#C2410C] lg:mb-1 lg:text-[22px]">과학 · 역사 · 지리 주제별 독서로</span>
           교과 배경지식과 사고력 확장
         </h2>
       </div>
