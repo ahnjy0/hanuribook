@@ -142,6 +142,11 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#FFF1E0",
     strong: "#7C2D12",
     heroKit: true,
+    about: {
+      title: "똑똑 한국사는,",
+      // | : 데스크톱에서만 줄바꿈
+      text: "초등 5학년 <사회> 교과서에서 처음 한국사를 접하게 될 어린이들을 위하여 |역사를 흥미롭게 선행할 수 있는 ‘역사 독서 프로그램’입니다.",
+    },
     heroCovers: [
       { title: "똑똑 한국사 1", src: "https://cdn.hanuribook.com/img/cover/history_01.jpg", w: 400, h: 533 },
       { title: "똑똑 한국사 2", src: "https://cdn.hanuribook.com/img/cover/history_02.jpg", w: 400, h: 536 },

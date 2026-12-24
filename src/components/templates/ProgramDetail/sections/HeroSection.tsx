@@ -87,10 +87,16 @@ export default function HeroSection({ p, kit }: Props) {
             <dt className="text-[14px] leading-[1.4] font-bold sm:text-[15px]" style={{ color: kit?.strong ?? kit?.accent ?? "#6B6B6B" }}>
               {k}
             </dt>
-            <dd
-              className={`m-0 text-[15px] leading-[1.3] font-extrabold text-[#1F1F1F] sm:text-[17px] lg:text-[22px] ${k.includes("기간") ? "whitespace-nowrap" : "break-keep"}`}
-            >
-              {v}
+            {/* 값에 괄호 설명이 있으면(예: 12개월 (인물편 9개월, 통사편 3개월)) 괄호 부분은 아래 줄에 작은 회색 글자로 */}
+            <dd className="m-0 text-[15px] leading-[1.3] font-extrabold break-keep text-[#1F1F1F] sm:text-[17px] lg:text-[22px]">
+              {typeof v === "string" && v.includes(" (") ? (
+                <>
+                  {v.slice(0, v.indexOf(" ("))}
+                  <span className="block text-[13px] font-semibold text-[#555555] sm:text-[14px] lg:text-[15px]">{v.slice(v.indexOf(" (") + 1)}</span>
+                </>
+              ) : (
+                v
+              )}
             </dd>
           </div>
         </div>
