@@ -3,6 +3,7 @@ import ProgramFaqSection from "@/components/common/ProgramFaqSection";
 import ShareSection from "@/components/common/ShareSection";
 import HeroSection from "@/components/templates/ProgramDetail/sections/HeroSection";
 import { useProgramDetail } from "@/components/templates/ProgramDetail/useProgramDetail";
+import AboutSection from "./sections/AboutSection";
 import FeaturesSection from "./sections/FeaturesSection";
 import KitSection from "./sections/KitSection";
 import ClassSection from "./sections/ClassSection";
@@ -23,7 +24,12 @@ export default function AdvancedDetail({ program }: { program: AdvancedId }) {
     <div className="flex min-h-screen w-full flex-col bg-white font-pretendard tracking-[-0.02em] text-[#1F1F1F]">
       <Header active="program" sub={p.sub} crumbs={p.crumbs} />
       <main className="flex-[1_0_auto]">
-        <HeroSection p={p} kit={d.heroKit ? { items: d.kit, img: d.kitImg, covers: d.heroCovers, accent: d.accent, strong: d.strong } : undefined} />
+        {/* 설명 섹션이 있는 과정(about, 예: 과학탐탐)은 히어로 정보 박스에서 교재 구성 줄을 빼고 대상 · 학습 기간만 */}
+        <HeroSection
+          p={p}
+          kit={d.heroKit ? { items: d.kit, img: d.kitImg, covers: d.heroCovers, accent: d.accent, strong: d.strong, hideRow: !!d.about } : undefined}
+        />
+        <AboutSection d={d} />
         <FeaturesSection d={d} />
         {/* 교재 구성 섹션: 히어로에 교재 구성을 보여 주는 과정(heroKit, 예: 과학탐탐)은 중복이라 생략 */}
         {!d.heroKit && <KitSection d={d} />}

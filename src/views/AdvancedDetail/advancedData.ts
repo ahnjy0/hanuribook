@@ -16,6 +16,8 @@ export type AdvancedCourse = {
   strong: string;
   /** true 면 히어로에 표지 대신 교재 구성 이미지 + 교재 구성 상세 목록을 보여 줌(예: 과학탐탐) */
   heroKit?: boolean;
+  /** 설명 섹션(있으면 히어로 바로 아래에 설명 박스 + 교재 구성을 보여 주고, 히어로 정보 박스에서는 교재 구성 줄을 뺌) */
+  about?: { title: string; text: string };
   /** 히어로 교재 표지(있으면 교재 구성 세트 이미지 대신 표지를 부채꼴 배치 · 모션으로 보여 줌) */
   heroCovers?: { title: string; src: string; w: number; h: number }[];
   /** 프로그램 특징: 제목 두 줄(모바일 두 줄, 데스크톱 한 줄), 특징 3개와 각 아이콘 */
@@ -63,6 +65,11 @@ export const ADVANCED: Record<AdvancedId, AdvancedCourse> = {
     soft: "#E5F4F4",
     strong: "#1F5E60", // 진한 민트(핵심 문구 · 강조 카드 글자)
     heroKit: true,
+    about: {
+      title: "과학탐탐은,",
+      // | : 데스크톱에서만 줄바꿈
+      text: "과학 교과를 처음 배우는 3학년 어린이들이 3학년 과학 교과 단원의 주요 개념을 익히며 |과학의 기초를 탄탄히 다지고, 재미와 흥미를 느끼며 |과학적 탐구 역량을 꾸준히 키워 갈 수 있는 프로그램입니다.",
+    },
     heroCovers: [
       { title: "과학탐탐 1", src: "https://cdn.hanuribook.com/img/cover/science_01.jpg", w: 400, h: 533 },
       { title: "과학탐탐 2", src: "https://cdn.hanuribook.com/img/cover/science_02.jpg", w: 400, h: 540 },
