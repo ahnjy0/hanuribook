@@ -12,8 +12,8 @@ type Props = Pick<ProgramDetailVals, "p"> & {
     accent: string;
     /** 과정 강조색의 진한 톤(히어로 핵심 문구용) */
     strong?: string;
-    /** true면 수업 정보 박스에 '교재 구성' 줄을 넣지 않음(본문 설명 섹션에서 보여 주는 과정, 예: 과학탐탐) */
-    hideRow?: boolean;
+    /** true면 히어로에는 제목 + 교재 표지만 — 설명글 · 대상 · 학습 기간은 넣지 않음(본문 설명 섹션이 있는 초등심화 과정) */
+    bare?: boolean;
   };
 };
 
@@ -27,7 +27,7 @@ export default function HeroSection({ p, kit }: Props) {
   // - 줄마다 왼쪽: 항목명(과정 강조색 보통 굵기) / 오른쪽: 내용, 줄 사이 옅은 구분선
   const rows: [string, React.ReactNode][] = [
     ...(p.info ?? []),
-    ...(kit && !kit.hideRow
+    ...(kit && !kit.bare
       ? [
           [
             "교재 구성",
@@ -47,62 +47,6 @@ export default function HeroSection({ p, kit }: Props) {
         ]
       : []),
   ];
-  // 대상 · 학습 기간 타일(교재 구성 줄을 뺀 과정, 예: 과학탐탐): 단기특강 히어로와 같은 모양
-  // 가로로 나란한 흰 타일 2개 — 과정색 동그라미 아이콘(대상: 사람 / 기간: 달력) + 작은 라벨 + 큰 굵은 값
-  const infoTiles = (
-    <dl className="mx-0 mt-0 mb-0 box-border grid w-full max-w-[520px] animate-card-rise grid-cols-2 gap-2 [animation-delay:300ms] motion-reduce:animate-none lg:gap-4">
-      {rows.map(([k, v]) => (
-        <div
-          key={k}
-          className="box-border flex items-center gap-2 rounded-[18px] bg-white px-2.5 py-3.5 text-left shadow-[0_6px_16px_rgba(0,0,0,0.05)] sm:gap-3 sm:px-4 lg:gap-4 lg:rounded-[22px] lg:px-6 lg:py-5"
-        >
-          <span
-            className="flex h-8 w-8 flex-none items-center justify-center rounded-full sm:h-10 sm:w-10 lg:h-13 lg:w-13"
-            style={{ background: kit?.accent ?? "#6B6B6B" }}
-            aria-hidden="true"
-          >
-            <svg
-              className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6.5 lg:w-6.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {k.includes("기간") ? (
-                <>
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M3 10h18M8 3v4M16 3v4" />
-                </>
-              ) : (
-                <>
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4 21a8 8 0 0 1 16 0" />
-                </>
-              )}
-            </svg>
-          </span>
-          <div className="flex min-w-0 flex-col">
-            <dt className="text-[14px] leading-[1.4] font-bold sm:text-[15px]" style={{ color: kit?.strong ?? kit?.accent ?? "#6B6B6B" }}>
-              {k}
-            </dt>
-            {/* 값에 괄호 설명이 있으면(예: 12개월 (인물편 9개월, 통사편 3개월)) 괄호 부분은 아래 줄에 작은 회색 글자로 */}
-            <dd className="m-0 text-[15px] leading-[1.3] font-extrabold break-keep text-[#1F1F1F] sm:text-[17px] lg:text-[22px]">
-              {typeof v === "string" && v.includes(" (") ? (
-                <>
-                  {v.slice(0, v.indexOf(" ("))}
-                  <span className="block text-[13px] font-semibold text-[#555555] sm:text-[14px] lg:text-[15px]">{v.slice(v.indexOf(" (") + 1)}</span>
-                </>
-              ) : (
-                v
-              )}
-            </dd>
-          </div>
-        </div>
-      ))}
-    </dl>
-  );
   const infoBox = (cls: string) =>
     rows.length > 0 && (
       // box-border: 리셋(Preflight)이 없어 기본이 content-box → 폭 넘침 방지
@@ -308,7 +252,8 @@ export default function HeroSection({ p, kit }: Props) {
           ) : null}
           {kit?.covers ? (
             // 설명글: 교재 표지 바로 아래(과학탐탐) — 표지 묶음 아래 빈 공간만큼 위로 당겨 표지에 붙임
-            <div className="-mt-3 lg:-mt-10">{sloganBlock}</div>
+            // bare(초등심화): 설명글 없이 표지만
+            kit.bare ? null : <div className="-mt-3 lg:-mt-10">{sloganBlock}</div>
           ) : kit ? (
             // 교재 구성 세트 이미지(구성 상세는 대상·학습 기간과 같은 정보 카드에 표시). 모션은 표지와 같은 card-rise
             <div className="w-full max-w-[720px] animate-card-rise motion-reduce:animate-none" style={{ animationDelay: "300ms" }}>
@@ -338,8 +283,8 @@ export default function HeroSection({ p, kit }: Props) {
           )}
           {/* 수업 정보 — 모바일·태블릿: 교재 이미지 아래
               가운데 정렬(과학탐탐): 교재 이미지처럼 아래에서 떠오르며 나타남(card-rise) — 이미지(0.15초) 다음 0.3초 뒤 차례로. 동작 줄이기 설정 시 없음 */}
-          {center && kit?.hideRow && rows.length > 0 && rows.length <= 2
-            ? infoTiles
+          {kit?.bare
+            ? null
             : center
             ? infoBox("grid w-full max-w-[640px] animate-card-rise [animation-delay:300ms] motion-reduce:animate-none")
             : infoBox("grid lg:hidden")}

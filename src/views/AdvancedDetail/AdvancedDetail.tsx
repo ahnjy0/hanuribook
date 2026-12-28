@@ -24,12 +24,12 @@ export default function AdvancedDetail({ program }: { program: AdvancedId }) {
     <div className="flex min-h-screen w-full flex-col bg-white font-pretendard tracking-[-0.02em] text-[#1F1F1F]">
       <Header active="program" sub={p.sub} crumbs={p.crumbs} />
       <main className="flex-[1_0_auto]">
-        {/* 설명 섹션이 있는 과정(about, 예: 과학탐탐)은 히어로 정보 박스에서 교재 구성 줄을 빼고 대상 · 학습 기간만 */}
+        {/* 설명 섹션이 있는 과정(about)은 히어로에 제목 + 교재 표지만 — 대상 · 교재 구성은 아래 설명 섹션에 */}
         <HeroSection
           p={p}
-          kit={d.heroKit ? { items: d.kit, img: d.kitImg, covers: d.heroCovers, accent: d.accent, strong: d.strong, hideRow: !!d.about } : undefined}
+          kit={d.heroKit ? { items: d.kit, img: d.kitImg, covers: d.heroCovers, accent: d.accent, strong: d.strong, bare: !!d.about } : undefined}
         />
-        <AboutSection d={d} />
+        <AboutSection d={d} grade={p.grade} />
         <FeaturesSection d={d} />
         {/* 교재 구성 섹션: 히어로에 교재 구성을 보여 주는 과정(heroKit, 예: 과학탐탐)은 중복이라 생략 */}
         {!d.heroKit && <KitSection d={d} />}
