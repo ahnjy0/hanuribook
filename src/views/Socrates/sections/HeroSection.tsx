@@ -1,5 +1,6 @@
 /**
- * 중고등정규 히어로: 유아정규 히어로와 같은 정렬(가운데 정렬, 제목 → 설명글 → 교재 → 교재 구성 박스)
+ * 중고등정규 히어로: 유아정규 히어로와 같은 정렬(가운데 정렬, 제목 → 설명글 → 교재)
+ * 교재 구성은 아래 설명 섹션(AboutSection)으로 옮김
  * 색: 중등 페이지 주요 색 부드러운 퍼플 — 배경은 남보라 입체 도형 이미지(socrates_hero.jpg, 꽉 채움)를 원래 진하기 그대로, 흰 글자 · 강조는 밝은 보라
  */
 
@@ -9,9 +10,6 @@ const BOOKS = [
   { src: "https://cdn.hanuribook.com/img/cover/level5_02.jpg", w: 400, h: 533 },
   { src: "https://cdn.hanuribook.com/img/cover/level5_03.jpg", w: 400, h: 533 },
 ];
-
-// 교재 구성(예전 본문 '교재 구성' 섹션 내용 — 히어로 정보 박스로 옮김)
-const KIT = "워크북 1권, 필독서 2권, 보조 필독서(별매), 포트폴리오";
 
 export default function HeroSection() {
   return (
@@ -74,15 +72,6 @@ export default function HeroSection() {
             })}
           </div>
         </div>
-        {/* 교재 구성: 흰 박스 안에 왼쪽 알약 라벨 · 오른쪽 내용(단기특강 히어로 정보 박스와 같은 모양) */}
-        <dl className="mx-0 mt-3 mb-0 box-border grid w-full max-w-[600px] grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:mt-4 lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5">
-          <div className="box-border flex items-center gap-3 text-left lg:gap-4">
-            <dt className="box-border inline-flex w-[84px] flex-none items-center justify-center rounded-full bg-[#EFF0FA] py-1 text-[15px] leading-[1.5] font-bold text-[#494FAA] lg:w-[96px] lg:text-[15px]">
-              교재 구성
-            </dt>
-            <dd className="m-0 min-w-0 text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{KIT}</dd>
-          </div>
-        </dl>
       </div>
     </section>
   );

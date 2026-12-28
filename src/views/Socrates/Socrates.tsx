@@ -1,6 +1,7 @@
 import Header from "@/components/common/Header/Header";
 import ProgramFaqSection, { type FaqItem } from "@/components/common/ProgramFaqSection";
 import HeroSection from "./sections/HeroSection";
+import AboutSection from "./sections/AboutSection";
 import CoursesSection from "./sections/CoursesSection";
 import FeaturesSection from "./sections/FeaturesSection";
 import ClassSection from "./sections/ClassSection";
@@ -36,6 +37,8 @@ export default function Socrates() {
       <Header active="program" sub="중고등정규" crumbs={"프로그램 > 중고등정규 > 소크라테스"} />
       <main className="flex-[1_0_auto]">
         <HeroSection />
+        {/* 설명 섹션: 설명글 + 대상 · 교재 구성(교재 구성은 히어로에서 옮겨 옴) */}
+        <AboutSection />
         <CoursesSection />
         <FeaturesSection />
         <ClassSection />
