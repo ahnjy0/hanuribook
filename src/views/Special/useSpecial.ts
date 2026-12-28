@@ -34,7 +34,7 @@ const ITEMS: {
   href: string;
 }[] = [
   // 참깨한글 분야 라벨: 페이지 주요 색(로고 '참깨'의 살구 핑크, theme.dark) + 흰 글자
-  { id: "hangul", age: "유아", field: "한글", title: "참깨한글", desc: "책을 읽으며 한글을 재미있게 깨치는 한글 프로그램", ...toneOf("hangul"), fieldBg: SPECIAL_PROGRAMS.hangul.theme.dark, fieldFg: "#FFFFFF", href: PATHS.SpecialHangul },
+  { id: "hangul", age: "유아", field: "한글", title: "참깨한글", desc: "5 · 6 · 7세 한글 프로그램", ...toneOf("hangul"), fieldBg: SPECIAL_PROGRAMS.hangul.theme.dark, fieldFg: "#FFFFFF", href: PATHS.SpecialHangul },
   { id: "vocab", age: "초등", field: "어휘", title: "다다어휘", desc: "교과서 필수 어휘 집중 학습", ...toneOf("vocab"), href: PATHS.SpecialVocab },
   { id: "nonfiction", age: "초등", field: "비문학", title: "똑독해", desc: "사회, 과학, 경제 11가지 비문학 독해 원리 학습", ...toneOf("nonfiction"), href: PATHS.SpecialNonfiction },
   { id: "history", age: "초·중등", field: "역사", title: "한국사봄 | 한국사람", desc: "한국사 집중 대비", ...toneOf("history"), href: PATHS.SpecialHistory },

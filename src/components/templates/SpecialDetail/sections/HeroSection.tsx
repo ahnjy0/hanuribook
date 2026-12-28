@@ -80,10 +80,10 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
         {/* 설명글(로고 바로 아래): 보조 문구(titleSub, 있으면) + 핵심 문구
             핵심 문구: 크고 굵은 글자, 전체를 페이지 주요 색(강조 글자색)으로(밑줄 · 형광펜 없음)
             줄바꿈: 핵심 문구 안 \n 위치에서 모바일만 줄바꿈(데스크톱은 한 줄, 띄어쓰기로)
-            라운드 박스: 흰 바탕 + 강조색 옅은 테두리(2px) — 모바일 두 줄일 때도 둥근 모서리(50px) */}
+            라운드 박스: 연한 강조색 바탕(강조 글자색 ink 15% — #RRGGBB + 26) + 강조색 글자, 테두리 없음 — 모바일 두 줄일 때도 둥근 모서리(50px) */}
         <p
-          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 border-2 border-solid bg-white px-5 py-2.5 break-keep lg:gap-1.5 lg:px-8 lg:py-3"
-          style={{ borderRadius: 50, borderColor: `${inkOf(t)}40` }}
+          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 px-4 py-1.5 break-keep lg:gap-1.5 lg:px-6 lg:py-2"
+          style={{ borderRadius: 50, background: `${inkOf(t)}26` }}
         >
           {p.titleSub && <span className="text-[14px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[16px]">{p.titleSub}</span>}
           <span className="text-[16px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[22px]" style={{ color: inkOf(t) }}>
@@ -98,10 +98,7 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
                 {p.sloganEm && line.includes(p.sloganEm) ? (
                   <>
                     {line.split(p.sloganEm)[0]}
-                    <span
-                      className="whitespace-nowrap"
-                      style={{ color: inkOf(t) }}
-                    >
+                    <span className="whitespace-nowrap">
                       {p.sloganEm}
                     </span>
                     {line.split(p.sloganEm).slice(1).join(p.sloganEm)}

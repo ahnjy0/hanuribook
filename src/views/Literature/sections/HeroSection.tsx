@@ -34,7 +34,7 @@ export default function HeroSection() {
         </h1>
         {/* 설명글: 라운드 박스(반투명 흰 바탕 + 옅은 하늘빛 테두리)로 감싸 짙은 배경 위에서 돋보이게 */}
         <p
-          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 border border-solid px-5 py-2.5 break-keep lg:gap-1.5 lg:px-8 lg:py-3"
+          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 border border-solid px-4 py-1.5 break-keep lg:gap-1.5 lg:px-6 lg:py-2"
           style={{ borderRadius: 50, background: "rgba(255,255,255,0.1)", borderColor: "rgba(169,193,245,0.45)" }}
         >
           <span className="text-[16px] leading-[1.4] font-bold tracking-[-0.03em] text-[#A9C1F5] lg:text-[22px]">

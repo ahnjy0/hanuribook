@@ -454,8 +454,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/special6_01.jpg", w: 400, h: 552 },
       { src: "https://cdn.hanuribook.com/img/cover/special6_02.jpg", w: 400, h: 551 },
     ],
-    slogan: "초등 어휘력 향상 프로그램",
-    sloganEm: "어휘력 향상",
+    slogan: "교과서 필수 어휘 집중 학습",
     info: [
       ["대상", "초등 2~4학년"],
       ["학습 기간", "2개월(8차시)"],
@@ -565,8 +564,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/special3_02.jpg", w: 260, h: 345 },
       { src: "https://cdn.hanuribook.com/img/cover/special3_03.jpg", w: 400, h: 544 },
     ],
-    slogan: "똑똑한 초등 비문학 독해 기본서",
-    sloganEm: "비문학 독해",
+    slogan: "사회, 과학, 경제 11가지 비문학 독해 원리 학습",
     // 히어로 정보: 참깨한글과 같은 정보 타일 2개(대상 · 학습 기간) — 교재 구성은 아래 설명 섹션 박스 안으로
     info: [
       ["대상", "초등 4~6학년"],
@@ -1138,8 +1136,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/special4_02.jpg", w: 400, h: 575 },
       { src: "https://cdn.hanuribook.com/img/cover/special4_03.jpg", w: 400, h: 577 },
     ],
-    slogan: "고등 사회 교과 프로그램",
-    sloganEm: "사회 교과",
+    slogan: "통합사회 교과 대비",
     info: [
       ["대상", "예비고 · 고1"],
       // 정보 타일 2개(다다어휘와 같은 모양) — 좁은 타일이라 짧게
