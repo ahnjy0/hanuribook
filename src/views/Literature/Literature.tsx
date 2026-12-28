@@ -3,6 +3,7 @@ import ProgramFaqSection, { type FaqItem } from "@/components/common/ProgramFaqS
 import ShareSection from "@/components/common/ShareSection";
 import { LIT } from "./theme";
 import HeroSection from "./sections/HeroSection";
+import AboutSection from "./sections/AboutSection";
 import FeaturesSection from "./sections/FeaturesSection";
 import ClassSection from "./sections/ClassSection";
 import EffectsSection from "./sections/EffectsSection";
@@ -40,6 +41,8 @@ export default function Literature() {
       <Header active="program" sub="중고등정규" crumbs={"프로그램 > 중고등정규 > 소클 고등 문학"} />
       <main className="flex-[1_0_auto]">
         <HeroSection />
+        {/* 설명 섹션: 설명글 + 대상 · 교재 구성(히어로에서 옮겨 옴) */}
+        <AboutSection />
         <FeaturesSection />
         <ClassSection />
         <EffectsSection />

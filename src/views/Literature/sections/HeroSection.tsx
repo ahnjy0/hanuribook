@@ -1,26 +1,12 @@
-import { LIT } from "../theme";
-
 /**
  * 고등 문학 히어로: 중등 소크라테스 히어로와 같은 구성(가운데 정렬, 라벨 → 로고 제목 → 핵심 문구 → 교재 표지)
- * + 맨 아래 수업 정보 박스(대상 · 교재 구성)
+ * 대상 · 교재 구성은 아래 설명 섹션(AboutSection)으로 옮김
  * 로고 이미지(846×257)가 검정 글자 + 투명 배경이라, 진한 남색 대신 밝은 하늘빛 남색 배경에 진한 글자를 씀
  */
 // 히어로 교재 2권(소클 고등 문학 1 · 2 표지)
 const BOOKS = [
   { src: "https://cdn.hanuribook.com/img/cover/level6_01.jpg", w: 400, h: 550 },
   { src: "https://cdn.hanuribook.com/img/cover/level6_02.jpg", w: 400, h: 541 },
-];
-
-// 수업 정보: [항목명, 내용]
-const INFO: [string, React.ReactNode][] = [
-  ["대상", "(중3~) 고등학생"],
-  [
-    "교재 구성",
-    <>
-      교재 1권, 필독서 1권 + 교재 내 별지
-      <span className="ml-1 text-[15px] font-normal text-[#6B6B6B] lg:text-[15px]">(수능형 문제 및 수행평가 활동지 등)</span>
-    </>,
-  ],
 ];
 
 export default function HeroSection() {
@@ -83,21 +69,6 @@ export default function HeroSection() {
             })}
           </div>
         </div>
-        {/* 수업 정보(대상 · 교재 구성): 다른 상세 페이지 히어로 정보 박스와 같은 모양
-            흰 박스 안에 줄마다 왼쪽 알약 라벨(남색 글자 + 남색 10% 바탕) · 오른쪽 내용 */}
-        <dl className="mx-0 mt-2 mb-0 box-border grid w-full max-w-[560px] grid-cols-1 gap-2.5 rounded-[18px] bg-white px-4 py-4 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[20px] lg:px-6 lg:py-5">
-          {INFO.map(([k, v]) => (
-            <div key={k} className="box-border flex items-center gap-3 text-left lg:gap-4">
-              <dt
-                className="box-border inline-flex w-[78px] flex-none items-center justify-center rounded-full py-1 text-[15px] leading-[1.5] font-bold lg:w-[88px] lg:text-[15px]"
-                style={{ color: LIT.accent, background: `${LIT.accent}1A` }}
-              >
-                {k}
-              </dt>
-              <dd className="m-0 min-w-0 text-[15px] leading-[1.5] font-medium break-keep text-[#333333] lg:text-[15px]">{v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
