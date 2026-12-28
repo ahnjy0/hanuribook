@@ -27,21 +27,23 @@ export default function ClassSection() {
           주제 통합 활동을 체계적으로 진행합니다.
         </p>
       </div>
-      {/* 차시 카드(세로형 번호 카드 — 초등정규 상세와 같은 모양, 유아정규 분홍):
-          흰 바탕 + 연분홍 테두리, 위쪽 큰 번호 '1'과 '차시' → 짧은 구분선 → 제목 → 설명. 모바일 2열 / 태블릿 이상 4열 */}
-      <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-4 lg:gap-4">
+      {/* 차시 카드(중등 소크라테스 수업 내용 카드와 같은 모양, 유아정규 분홍):
+          위 연분홍 머리 띠('N차시' 배지 + 차시명) + 아래 흰 바탕 설명. 모바일 1열 / 데스크톱 2열 */}
+      <ol className="mx-0 mt-1.5 mb-0 grid list-none grid-cols-1 gap-2.5 p-0 text-left lg:grid-cols-2 lg:gap-4">
         {LESSONS.map((l, i) => (
           <li
             key={l.title}
-            className="flex flex-col gap-2.5 rounded-[20px] border-[1.5px] border-solid border-[#F3C3D7] bg-white p-4 text-left lg:gap-3 lg:rounded-[24px] lg:p-6"
+            className="flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-solid border-[#F3C3D7] bg-white lg:rounded-[22px]"
           >
-            <span className="flex items-baseline gap-1.5 text-[#D63F7C]">
-              <span className="text-[30px] leading-none font-extrabold tracking-[-0.03em] lg:text-[40px]">{i + 1}</span>
-              <span className="text-[15px] font-bold lg:text-[15px]">차시</span>
-            </span>
-            <span className="h-[2px] w-6 rounded-full bg-[#D63F7C]" aria-hidden="true" />
-            <strong className="text-[16px] break-keep text-[#1F1F1F] lg:text-[19px]">{l.title}</strong>
-            <span className="text-[15px] leading-[1.55] break-keep text-[#333333] lg:text-[15px]">{l.desc}</span>
+            <div className="flex items-center gap-2.5 bg-[#FDEEF4] px-5 pt-4.5 pb-4 lg:px-7 lg:pt-6 lg:pb-5">
+              <span className="inline-flex h-7 flex-none items-center rounded-full bg-[#D63F7C] px-3 text-[15px] font-extrabold whitespace-nowrap text-white lg:h-8 lg:px-3.5 lg:text-[15px]">
+                {i + 1}차시
+              </span>
+              <strong className="text-[18px] font-extrabold break-keep text-[#1F1F1F] lg:text-[21px]">{l.title}</strong>
+            </div>
+            <div className="flex flex-1 flex-col px-5 pt-4 pb-5 lg:px-7 lg:pt-5 lg:pb-7">
+              <p className="m-0 text-[15px] leading-[1.65] break-keep text-[#333333] lg:text-[16px]">{l.desc}</p>
+            </div>
           </li>
         ))}
       </ol>
