@@ -37,7 +37,7 @@ export default function HeroSection({ d }: { d: ElementaryCourse }) {
           // 교재 표지 겹침(유아정규 히어로와 같은 부채꼴 배치 · 모션): 왼쪽 1권이 앞, 두 권이 바깥쪽으로 기울어 조금씩 겹침
           // 모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음
           // 교재별 대상 · 목표는 주요 특징 섹션 카드에서 보여 줌
-          <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+          <div className="mx-auto my-1 w-full max-w-[480px] lg:my-2 lg:max-w-[620px]">
             <div className="relative pt-[64%]">
               {d.books.map((b, i) => {
                 const n = d.books.length;

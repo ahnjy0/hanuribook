@@ -34,16 +34,20 @@ export default function HeroSection() {
             alt="소크라테스"
           />
         </h1>
-        {/* 설명글: 핵심 문구(크고 굵게) — 다른 프로그램 히어로 설명글과 같은 스타일 */}
-        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#b6bdfb] lg:text-[28px]">
+        {/* 설명글: 핵심 문구(크고 굵게) — 라운드 박스(반투명 흰 바탕 + 옅은 흰 테두리)로 감싸 짙은 배경 위에서 돋보이게 */}
+        <p
+          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 border border-solid px-5 py-2.5 break-keep lg:gap-1.5 lg:px-8 lg:py-3"
+          style={{ borderRadius: 50, background: "rgba(255,255,255,0.1)", borderColor: "rgba(182,189,251,0.45)" }}
+        >
+          <span className="text-[16px] leading-[1.4] font-bold tracking-[-0.03em] text-[#b6bdfb] lg:text-[22px]">
             중등 내신 대비 단계별 독해 훈련
           </span>
         </p>
         {/* 교재 나열: 단기특강 비문학(똑독해) 히어로와 같음 — 눕힌 표지를 부채꼴로 펼쳐 겹침
             가운데 권(2단계)이 맨 앞 · 똑바로, 양옆 권은 아래 가운데를 축으로 바깥쪽으로 기울고(±10도) 조금 낮게
             모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
-        <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+        {/* 표지 3권: 양옆 권이 기울어 화면 끝에 닿지 않도록 모바일 폭을 90%로(좌우 여백 확보) */}
+        <div className="mx-auto my-1 w-[90%] max-w-[480px] lg:my-2 lg:max-w-[620px]">
           <div className="relative pt-[64%]">
             {BOOKS.map((b, i) => {
               const n = BOOKS.length;

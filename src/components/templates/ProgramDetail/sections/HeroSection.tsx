@@ -220,7 +220,7 @@ export default function HeroSection({ p, kit }: Props) {
           {kit?.covers ? (
             // 교재 표지(과학탐탐): 유아정규 · 초등정규 히어로와 같은 부채꼴 배치 · 모션
             // 오른쪽에서 미끄러지며 나타남(book-in, 1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음
-            <div className="relative mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+            <div className="relative mx-auto my-1 w-full max-w-[480px] lg:my-2 lg:max-w-[620px]">
               <div className="relative pt-[64%]">
                 {kit.covers.map((b, i, all) => {
                   const n = all.length;

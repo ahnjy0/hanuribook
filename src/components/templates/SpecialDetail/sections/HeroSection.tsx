@@ -79,10 +79,14 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
         </h1>
         {/* 설명글(로고 바로 아래): 보조 문구(titleSub, 있으면) + 핵심 문구
             핵심 문구: 크고 굵은 글자, 전체를 페이지 주요 색(강조 글자색)으로(밑줄 · 형광펜 없음)
-            줄바꿈: 핵심 문구 안 \n 위치에서 모바일만 줄바꿈(데스크톱은 한 줄, 띄어쓰기로) */}
-        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-          {p.titleSub && <span className="text-[15px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[18px]">{p.titleSub}</span>}
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[28px]" style={{ color: inkOf(t) }}>
+            줄바꿈: 핵심 문구 안 \n 위치에서 모바일만 줄바꿈(데스크톱은 한 줄, 띄어쓰기로)
+            라운드 박스: 흰 바탕 + 강조색 옅은 테두리(2px) — 모바일 두 줄일 때도 둥근 모서리(50px) */}
+        <p
+          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 border-2 border-solid bg-white px-5 py-2.5 break-keep lg:gap-1.5 lg:px-8 lg:py-3"
+          style={{ borderRadius: 50, borderColor: `${inkOf(t)}40` }}
+        >
+          {p.titleSub && <span className="text-[14px] leading-[1.4] font-semibold text-[#4A4A4A] lg:text-[16px]">{p.titleSub}</span>}
+          <span className="text-[16px] leading-[1.4] font-bold tracking-[-0.03em] lg:text-[22px]" style={{ color: inkOf(t) }}>
             {p.slogan.split("\n").map((line, li) => (
               <Fragment key={li}>
                 {li > 0 && (
@@ -114,7 +118,8 @@ export default function HeroSection({ p }: { p: SpecialProgram }) {
             그림자: 바닥 그림자 없이, 가운데 권 양옆(겹친 부분)에만 옅게
             모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
         {p.heroBooks && (
-          <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+          // 표지 3권 이상: 양옆 권이 기울어 화면 끝에 닿지 않도록 모바일 폭을 90%로(좌우 여백 확보)
+          <div className={`mx-auto my-1 ${p.heroBooks.length >= 3 ? "w-[90%]" : "w-full"} max-w-[480px] lg:my-2 lg:max-w-[620px]`}>
             <div className="relative pt-[64%]">
               {p.heroBooks.map((b, i) => {
                 const n = p.heroBooks!.length;

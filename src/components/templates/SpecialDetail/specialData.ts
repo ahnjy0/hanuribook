@@ -261,8 +261,7 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       { src: "https://cdn.hanuribook.com/img/cover/ko_02.png", w: 452, h: 598 },
       { src: "https://cdn.hanuribook.com/img/cover/ko_03.png", w: 448, h: 597 },
     ],
-    slogan: "책을 읽으며\n한글을 재미있게 깨치는 한글 프로그램",
-    sloganEm: "한글을 재미있게 깨치는",
+    slogan: "5 · 6 · 7세 한글 프로그램",
     info: [
       ["대상", "5~7세"],
       ["학습 기간", "3개월"],
@@ -330,6 +329,8 @@ export const SPECIAL_PROGRAMS: Record<SpecialProgramId, SpecialProgram> = {
       {
         kind: "points",
         title: "주요 특징",
+        // 특징 섹션 타이틀(두 줄 — 마지막 줄 강조 글자색)
+        heading: "책을 읽으며 한글을 재미있게 깨치는\n한글 프로그램",
         iconBg: true,
         items: [
           // icon: 카드 위 아이콘(책 · 전구 · 층)

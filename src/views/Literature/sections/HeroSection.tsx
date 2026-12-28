@@ -32,15 +32,19 @@ export default function HeroSection() {
             alt="소클 고등 문학"
           />
         </h1>
-        <p className="mx-0 -mt-1 mb-2 flex flex-col items-center gap-1 break-keep lg:gap-1.5">
-          <span className="text-[18px] leading-[1.4] font-bold tracking-[-0.03em] text-[#A9C1F5] lg:text-[28px]">
+        {/* 설명글: 라운드 박스(반투명 흰 바탕 + 옅은 하늘빛 테두리)로 감싸 짙은 배경 위에서 돋보이게 */}
+        <p
+          className="mx-0 -mt-1 mb-2 box-border flex flex-col items-center gap-1 border border-solid px-5 py-2.5 break-keep lg:gap-1.5 lg:px-8 lg:py-3"
+          style={{ borderRadius: 50, background: "rgba(255,255,255,0.1)", borderColor: "rgba(169,193,245,0.45)" }}
+        >
+          <span className="text-[16px] leading-[1.4] font-bold tracking-[-0.03em] text-[#A9C1F5] lg:text-[22px]">
             심층 독서 · 논구술로 내신 · 입시 대비
           </span>
         </p>
         {/* 교재 2권: 중등 소크라테스 · 단기특강 히어로와 같은 부채꼴 배치 · 모션
             2권이라 왼쪽(1권)이 앞, 두 권이 바깥쪽으로 ±5도 기울어 조금씩 겹침
             모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
-        <div className="mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+        <div className="mx-auto my-1 w-full max-w-[480px] lg:my-2 lg:max-w-[620px]">
           <div className="relative pt-[64%]">
             {BOOKS.map((b, i) => {
               const n = BOOKS.length;

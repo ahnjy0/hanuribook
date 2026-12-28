@@ -31,7 +31,7 @@ export default function HeroSection() {
         {/* 설명글(상상력과 언어 감각 키워주는 창의독서 프로그램)은 '주요 특징' 섹션 제목으로 옮김 */}
         {/* 교재 2권: 부채꼴로 겹쳐 놓음(왼쪽 1권이 앞, 두 권이 바깥쪽으로 ±5도 기울어 조금씩 겹침)
             모션: 오른쪽에서 미끄러지며 나타남(1초) — 0.5초 간격으로 차례로. 동작 줄이기 설정 시 없음 */}
-        <div className="relative mx-auto my-1 w-[90%] max-w-[420px] lg:my-2 lg:max-w-[540px]">
+        <div className="relative mx-auto my-1 w-full max-w-[480px] lg:my-2 lg:max-w-[620px]">
           {/* 교재 왼쪽 아래 캐릭터(kinder_cha_04): 통통 튀며 착지할 때 살짝 찌그러지는 반복 모션(way-float-c)
               1권 표지 왼쪽 아래 모서리에 살짝 걸치게. 장식이라 화면 읽기에서 숨김, 동작 줄이기 설정 시 멈춤 */}
           <img
