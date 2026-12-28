@@ -6,6 +6,7 @@ import PromiseSection from "./sections/PromiseSection";
 import ApplySection from "./sections/ApplySection";
 import FaqSection from "./sections/FaqSection";
 import Footer from "@/components/common/Footer/Footer";
+import BottomNav from "@/components/common/BottomNav/BottomNav";
 
 /**
  * 교사특별반: 히어로(한우리 지도교사 소개 + 사진) → 한우리에서 시작해야 하는 이유 7가지 → 되는 방법(단계) → 약속 → 상담 신청서 → FAQ
@@ -23,6 +24,10 @@ export default function TeacherSpecial() {
         <FaqSection />
       </main>
       <Footer />
+      {/* 하단 고정 배너: 센터모집과 같은 BottomNav — 센터찾기 없이 '교사특별반 상담 신청' 버튼 하나, 누르면 상담 신청서로 이동 */}
+      <div className="sticky bottom-0 z-20">
+        <BottomNav label="교사특별반 상담 신청" ctaHref="#ts-apply" ctaOnly />
+      </div>
     </div>
   );
 }
