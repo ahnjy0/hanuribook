@@ -1,5 +1,23 @@
 import SectionLabel from "@/components/common/SectionLabel";
 
+const EFFECTS = [
+  {
+    title: "균형 있는 언어 활동",
+    desc: "듣기, 읽기의 이해 영역과 말하기, 쓰기의 표현 영역의 균형 있는 국어 활동을 통하여 언어를 효과적으로 익힙니다.",
+  },
+  {
+    title: "그림책 깊이 읽기",
+    desc: "작가의 그림 표현에 대한 이해, 장면의 흐름에서 읽어낼 수 있는 그림책의 특징 등을 파악하여 그림책을 보다 깊이 읽고 감상합니다.",
+  },
+  {
+    title: "인성 교육 활동",
+    desc: "옛이야기에 담긴 다양한 주제를 이해하고, 이를 바탕으로 마음이 건강한 어린이로 자라는 데에 꼭 필요한 인성을 기릅니다.",
+  },
+  {
+    title: "어휘력 확장 활동",
+    desc: "상황별 · 주제별 다양한 어휘를 익히고 활용하는 연습을 통해 일상에서 응용할 수 있는 어휘력을 기릅니다.",
+  },
+];
 export default function EffectsSection() {
   return (
     <section className="relative mt-13 bg-[#FDEEF4] px-0 py-10 lg:mt-24 lg:pt-16 lg:pb-20" aria-labelledby="k-eff">
@@ -26,45 +44,63 @@ export default function EffectsSection() {
             아이의 첫 학업 습관을 단단히 완성합니다.
           </p>
         </div>
-        <ul className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 md:grid-cols-2">
-          <li className="flex items-center gap-3.5 rounded-full bg-white px-4 py-3.5">
-            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-[15px] font-extrabold text-white lg:h-14 lg:w-14 lg:text-[16px]">
-              독서
-            </span>
-            <span className="text-[15px] leading-[1.5] text-[#333333] lg:text-[16px]">
-              {"매달 문학·정보 그림책, 옛이야기를 읽으며 "}
-              <strong className="text-[#1F1F1F]">다양한 책에 관심과 흥미</strong>를 키웁니다.
-            </span>
-          </li>
-          <li className="flex items-center gap-3.5 rounded-full bg-white px-4 py-3.5">
-            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-[15px] font-extrabold text-white lg:h-14 lg:w-14 lg:text-[16px]">
-              습관
-            </span>
-            <span className="text-[15px] leading-[1.5] text-[#333333] lg:text-[16px]">
-              {"옛이야기를 읽으며 "}
-              <strong className="text-[#1F1F1F]">바른 독서 습관과 가치관</strong>을 형성합니다.
-            </span>
-          </li>
-          <li className="flex items-center gap-3.5 rounded-full bg-white px-4 py-3.5">
-            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-[15px] font-extrabold text-white lg:h-14 lg:w-14 lg:text-[16px]">
-              언어
-            </span>
-            <span className="text-[15px] leading-[1.5] text-[#333333] lg:text-[16px]">
-              {"듣기, 읽기, 쓰기, 말하기 활동을 통해 "}
-              <strong className="text-[#1F1F1F]">균형 잡힌 언어 발달</strong>을 돕습니다.
-            </span>
-          </li>
-          <li className="flex items-center gap-3.5 rounded-full bg-white px-4 py-3.5">
-            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-[15px] font-extrabold text-white lg:h-14 lg:w-14 lg:text-[16px]">
-              교과
-            </span>
-            <span className="text-[15px] leading-[1.5] text-[#333333] lg:text-[16px]">
-              {"누리과정 연계, 초등 교과 연계 활동으로 "}
-              <strong className="text-[#1F1F1F]">초등 교육 과정</strong>을 준비합니다.
-            </span>
-          </li>
-        </ul>
+        {/* 학습 효과 카드: 위 분홍 원 아이콘 + 가운데 정렬 제목·설명. 모바일 1열(세로) / 데스크톱 4열 */}
+        <ol className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-center lg:grid-cols-4 lg:gap-4">
+          {EFFECTS.map((it, i) => (
+            <li
+              key={it.title}
+              className="box-border flex flex-col items-center gap-2.5 rounded-[18px] bg-white px-3.5 pt-5 pb-5 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[22px] lg:px-6 lg:pt-8 lg:pb-8"
+            >
+              <span className="flex h-14 w-14 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-white lg:h-18 lg:w-18">
+                <EffectIcon n={i} />
+              </span>
+              <strong className="mt-1 text-[17px] font-extrabold break-keep text-[#1F1F1F] lg:text-[20px]">{it.title}</strong>
+              <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[16px]">{it.desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
+  );
+}
+
+// 학습 효과 아이콘(흰 선): 0 말풍선(언어) · 1 펼친 책(그림책) · 2 하트(인성) · 3 자음 'ㄱㄴ'(어휘)
+function EffectIcon({ n }: { n: number }) {
+  const common = {
+    className: "block h-7 w-7 lg:h-9 lg:w-9",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (n === 0)
+    return (
+      <svg {...common}>
+        <path d="M4 5h16v10H9l-5 4z" />
+        <path d="M8 9h8M8 12h5" />
+      </svg>
+    );
+  if (n === 1)
+    return (
+      <svg {...common}>
+        <path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z" />
+        <path d="M12 6v13" />
+      </svg>
+    );
+  if (n === 2)
+    return (
+      <svg {...common}>
+        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+      </svg>
+    );
+  return (
+    <svg {...common} strokeWidth={2.4}>
+      {/* 자음 ㄱ · ㄴ 을 선으로 그림(글꼴의 자모 글자는 작게 렌더링되어 사용하지 않음) */}
+      <path d="M3 6.5h7.5v11" />
+      <path d="M13.5 6.5v11H21" />
+    </svg>
   );
 }
