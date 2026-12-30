@@ -31,10 +31,13 @@ export default function KitSection() {
           alt="매월 1세트 교재 구성: 워크북 1권, 필독서 3권, 활동 자료"
           loading="lazy"
         />
-        <div className="relative">
-        {/* 장식 캐릭터: 카드 오른쪽 아래 구석. 글자 뒤에 깔림 */}
+        <div className="flex flex-col">
+        {/* 장식 캐릭터
+            - 모바일: 글자와 겹치지 않도록 목록 아래(order-last) 오른쪽 끝에 따로 배치
+            - 데스크톱: 회색 카드 전체의 오른쪽 아래 모서리(카드 안쪽 여백 위)에 absolute — 감싸개에 relative를 두지 않아 기준이 카드가 됨.
+              목록보다 오른쪽 · 아래로 비켜 있어 좁은 데스크톱(1024px)에서도 글자를 가리지 않음 */}
         <img
-          className="pointer-events-none absolute right-0 bottom-0 block h-20 w-auto select-none lg:h-32"
+          className="pointer-events-none order-last mt-1 ml-auto block h-20 w-auto select-none lg:absolute lg:right-0 lg:bottom-0 lg:order-none lg:m-0 lg:h-32"
           src="https://cdn.hanuribook.com/img/icon/kinder_cha_01.png"
           width={589}
           height={610}
