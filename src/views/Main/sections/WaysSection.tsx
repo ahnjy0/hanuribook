@@ -18,7 +18,7 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="reveal m-0 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] lg:text-[28px]"
+              className="m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep lg:gap-3 lg:text-[30px] text-[#D94E0F]"
               id="w-read"
             >
               한우리의 읽기

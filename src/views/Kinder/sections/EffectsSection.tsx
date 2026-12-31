@@ -18,6 +18,23 @@ const EFFECTS = [
     desc: "상황별 · 주제별 다양한 어휘를 익히고 활용하는 연습을 통해 일상에서 응용할 수 있는 어휘력을 기릅니다.",
   },
 ];
+// 사진 아이콘(카드 번호별): 원 안에 필요한 부분만 보이도록 배경 확대(size)·위치(pos) 지정
+const PHOTOS: Record<number, { src: string; alt: string; size: string; pos: string }> = {
+  // 균형 있는 언어 활동: 사진(1200x800)에서 연필 잡은 손 부분(약 300px 정사각형)
+  0: {
+    src: "https://cdn.hanuribook.com/img/hanuribook/teacher_02.jpg",
+    alt: "연필을 잡고 글을 쓰는 아이의 손",
+    size: "400% auto",
+    pos: "17.8% 100%",
+  },
+  // 그림책 깊이 읽기: 사진(800x533)에서 펼친 책 부분. 책이 사진 아래쪽 끝에 있어 원 아래쪽에 맞춰 최대한 가운데로
+  1: {
+    src: "https://cdn.hanuribook.com/img/hanuribook/reading_01.jpg",
+    alt: "펼친 그림책을 읽는 아이",
+    size: "348% auto",
+    pos: "57% 100%",
+  },
+};
 export default function EffectsSection() {
   return (
     <section className="relative mt-13 bg-[#FDEEF4] px-0 py-10 lg:mt-24 lg:pt-16 lg:pb-20" aria-labelledby="k-eff">
@@ -51,9 +68,23 @@ export default function EffectsSection() {
               key={it.title}
               className="box-border flex flex-col items-center gap-2.5 rounded-[18px] bg-white px-3.5 pt-5 pb-5 shadow-[0_6px_16px_rgba(0,0,0,0.05)] lg:gap-3 lg:rounded-[22px] lg:px-6 lg:pt-8 lg:pb-8"
             >
-              <span className="flex h-14 w-14 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-white lg:h-18 lg:w-18">
-                <EffectIcon n={i} />
-              </span>
+              {PHOTOS[i] ? (
+                <span
+                  className="block h-28 w-28 flex-none rounded-[50%] bg-[#D63F7C] lg:h-36 lg:w-36"
+                  role="img"
+                  aria-label={PHOTOS[i].alt}
+                  style={{
+                    backgroundImage: `url(${PHOTOS[i].src})`,
+                    backgroundSize: PHOTOS[i].size,
+                    backgroundPosition: PHOTOS[i].pos,
+                    backgroundRepeat: "no-repeat",
+                  }}
+                />
+              ) : (
+                <span className="flex h-28 w-28 flex-none items-center justify-center rounded-[50%] bg-[#D63F7C] text-white lg:h-36 lg:w-36">
+                  <EffectIcon n={i} />
+                </span>
+              )}
               <strong className="mt-1 text-[17px] font-extrabold break-keep text-[#1F1F1F] lg:text-[20px]">{it.title}</strong>
               <p className="m-0 text-[14px] leading-[1.6] break-keep text-[#333333] lg:text-[16px]">{it.desc}</p>
             </li>
@@ -67,7 +98,7 @@ export default function EffectsSection() {
 // 학습 효과 아이콘(흰 선): 0 말풍선(언어) · 1 펼친 책(그림책) · 2 하트(인성) · 3 자음 'ㄱㄴ'(어휘)
 function EffectIcon({ n }: { n: number }) {
   const common = {
-    className: "block h-7 w-7 lg:h-9 lg:w-9",
+    className: "block h-14 w-14 lg:h-18 lg:w-18",
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
