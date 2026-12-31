@@ -89,8 +89,21 @@ export default function FeaturesSection() {
   return (
     <section
       className="relative overflow-hidden rounded-t-none rounded-b-[32px] bg-[#FFEDE0] px-0 pt-9 pb-10 lg:pt-16 lg:pb-20"
+      // 배경: 선형 그라데이션(위 아주 연한 살구 → 아래 진한 살구)
+      style={{ background: "linear-gradient(180deg, #FFF6EF 0%, #FFE9DA 55%, #FFD7BF 100%)" }}
       aria-labelledby="feat"
     >
+      {/* 큰 원 무늬: 상담 신청 배너처럼 반투명 흰 원 2개(오른쪽 위 · 왼쪽 아래), 테두리는 흐리게(blur). 크기는 화면 폭에 맞춰 커지고 작아짐 */}
+      <span
+        className="pointer-events-none absolute rounded-full"
+        style={{ top: "12%", right: "-12%", width: "clamp(280px, 48vw, 720px)", aspectRatio: "1", background: "rgba(255,255,255,0.3)", filter: "blur(24px)" }}
+        aria-hidden="true"
+      />
+      <span
+        className="pointer-events-none absolute rounded-full"
+        style={{ bottom: "-28%", left: "-9%", width: "clamp(240px, 38vw, 560px)", aspectRatio: "1", background: "rgba(255,255,255,0.25)", filter: "blur(24px)" }}
+        aria-hidden="true"
+      />
       <div className="relative mx-auto my-0 box-border flex max-w-[1200px] flex-col items-center gap-4 px-5 text-center lg:gap-5">
         <div className="mb-2 text-center">
           {/* 한우리선생님 히어로 제목(Teacher/sections/GreetingSection)과 같은 스타일:
