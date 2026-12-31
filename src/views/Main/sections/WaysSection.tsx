@@ -18,13 +18,13 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep lg:gap-3 lg:text-[30px] text-[#D94E0F]"
+              className="font-pretendard m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep text-[#D94E0F] lg:gap-3 lg:text-[30px]"
               id="w-read"
             >
               한우리의 읽기
             </h2>
-            {/* 모바일에서도 한 줄: 화면 폭(좌우 여백 40px 제외)에 맞춰 글자 크기를 최대 23px까지 줄임 */}
-            <p className="reveal m-0 text-[length:min(23px,calc((100vw_-_40px)/16.4))] leading-[1.4] font-extrabold tracking-[-0.045em] whitespace-nowrap text-[#1F1F1F] underline decoration-[#FFD9C2] decoration-[12px] underline-offset-[-6px] [text-decoration-skip-ink:none] lg:text-[30px] lg:leading-[1.35] lg:decoration-[16px] lg:underline-offset-[-8px]">
+            {/* 섹션 타이틀: 프로그램 페이지 섹션 제목과 같은 서체·크기(22/30px) */}
+            <p className="font-allimjang reveal m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep text-[#1F1F1F] lg:gap-3 lg:text-[30px]">
               무작정 많이 읽는 것은 진짜 읽기가 아닙니다.
             </p>
             <ul className="m-0 mt-1 flex list-none flex-col gap-2 p-0 pt-3 lg:gap-2.5 lg:pt-4">
@@ -64,12 +64,12 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="reveal m-0 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] lg:text-[28px]"
+              className="font-pretendard reveal m-0 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] lg:text-[28px]"
               id="w-write"
             >
               한우리의 쓰기
             </h2>
-            <p className="reveal m-0 text-[23px] leading-[1.4] font-extrabold tracking-[-0.045em] text-[#1F1F1F] underline decoration-[#FFD9C2] decoration-[12px] underline-offset-[-6px] [text-decoration-skip-ink:none] lg:text-[30px] lg:leading-[1.35] lg:decoration-[16px] lg:underline-offset-[-8px] xl:whitespace-nowrap">
+            <p className="font-allimjang reveal m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep text-[#1F1F1F] lg:gap-3 lg:text-[30px]">
               연결성을 갖춘 긴 글 쓰기만이 <br className="lg:hidden" />사고력을 확장합니다.
             </p>
             <ul className="m-0 mt-1 flex list-none flex-col gap-2 p-0 pt-3 lg:gap-2.5 lg:pt-4">
@@ -109,12 +109,12 @@ export default function WaysSection() {
           </div>
           <div className="flex flex-col gap-3.5">
             <h2
-              className="reveal m-0 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] lg:text-[28px]"
+              className="font-pretendard reveal m-0 text-[21px] font-extrabold tracking-[0.01em] text-[#D94E0F] lg:text-[28px]"
               id="w-speak"
             >
               한우리의 말하기
             </h2>
-            <p className="reveal m-0 text-[23px] leading-[1.4] font-extrabold tracking-[-0.045em] text-[#1F1F1F] underline decoration-[#FFD9C2] decoration-[12px] underline-offset-[-6px] [text-decoration-skip-ink:none] lg:text-[30px] lg:leading-[1.35] lg:decoration-[16px] lg:underline-offset-[-8px] whitespace-nowrap">
+            <p className="font-allimjang reveal m-0 flex items-center gap-2.5 text-[22px] font-extrabold break-keep text-[#1F1F1F] lg:gap-3 lg:text-[30px]">
               한우리에는 틀린 답이 없습니다.
             </p>
             <ul className="m-0 mt-1 flex list-none flex-col gap-2 p-0 pt-3 lg:gap-2.5 lg:pt-4">

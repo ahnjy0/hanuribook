@@ -65,7 +65,8 @@ export default function StartSection() {
         <span className="pointer-events-none absolute -bottom-20 left-[35%] h-40 w-40 rounded-full bg-white/10" aria-hidden="true" />
         <div className="relative flex flex-col gap-1.5 lg:gap-2">
           <p className="m-0 text-[15px] font-bold break-keep text-white/85 lg:text-[18px]">독서력 진단부터 선생님 배정까지, 상담은 무료입니다</p>
-          <strong className="text-[23px] leading-[1.4] font-extrabold break-keep lg:text-[32px]">
+          {/* 배너 타이틀: 다른 페이지 주황 배너(h2)와 같은 학교안심 알림장 서체 */}
+          <strong className="font-allimjang m-0 text-[23px] leading-[1.4] font-extrabold break-keep lg:text-[32px]">
             우리 아이에게 맞는 수업,
             <br className="lg:hidden" /> 지금 상담받아 보세요
           </strong>

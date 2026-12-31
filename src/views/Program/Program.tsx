@@ -1,5 +1,6 @@
 import Header from "@/components/common/Header/Header";
 import FeaturesSection from "./sections/FeaturesSection";
+import PointsSection from "./sections/PointsSection";
 import HowSection from "./sections/HowSection";
 import WhoSection from "./sections/WhoSection";
 import WhereSection from "./sections/WhereSection";
@@ -14,6 +15,7 @@ export default function Program() {
       <Header active="program" sub="소개" crumbs={"프로그램 > 소개"} />
       <main className="flex-[1_0_auto]">
         <FeaturesSection />
+        <PointsSection />
         <HowSection />
         <WhoSection />
         <WhereSection />
