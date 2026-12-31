@@ -11,7 +11,7 @@ export default function IntroSection() {
         <br />
         {/* 핵심어 포인트 칼라: 단기특강 전체 타이틀과 같은 스타일 */}
         <span className="text-[#D94E0F]">중 · 고등</span>
-        {" 독서토론논술 프로그램"}
+        {" 독서토론논술"}
       </h1>
       <p className="m-0 text-[15px] leading-[1.7] text-[#333333]">
         중등 소크라테스부터 고등 문학까지, 원리 이해부터 수능형 지문까지 단계별로 독해력과 논리적 사고력을 완성합니다.

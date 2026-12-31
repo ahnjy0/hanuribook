@@ -11,7 +11,7 @@ export default function IntroSection() {
         <br />
         {/* 핵심어 포인트 칼라: 단기특강 전체 타이틀과 같은 스타일 */}
         <span className="text-[#D94E0F]">초등정규</span>
-        {" 독서토론논술 프로그램"}
+        {" 독서토론논술"}
       </h1>
       <p className="m-0 text-[15px] leading-[1.7] text-[#333333]">
         학년별 발달 단계에 맞춘 필독서와 교재로 어휘력부터 논리적
